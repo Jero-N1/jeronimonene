@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var fnLinkEls = document.querySelectorAll('.fn-link[data-section]');
     var indicator = document.getElementById('fnIndicator');
-    var sections = ['inicio', 'servicios', 'visualizacion', 'proyectos', 'flipbook']
+    var sections = ['inicio', 'servicios', 'visualizacion', 'servicios-diseno', 'proyectos', 'flipbook']
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
 
@@ -412,6 +412,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var visualizationRect = visualizationSection && visualizationSection.getBoundingClientRect();
       var visualizationNavActive = visualizationRect && visualizationRect.top <= projectsNavCover && visualizationRect.bottom > projectsNavCover;
       floatingNav.classList.toggle('visualization-section-active', Boolean(visualizationNavActive));
+      floatingNav.classList.toggle('design-section-active', Boolean(projectsNavActive));
+      var sectionTitle = floatingNav.querySelector('.fn-section-title');
+      var nextTitle = projectsNavActive ? 'Diseño' : 'Visualización';
+      if (sectionTitle && sectionTitle.textContent !== nextTitle) sectionTitle.textContent = nextTitle;
     }
 
     var ticking = false;
@@ -436,28 +440,21 @@ document.addEventListener('DOMContentLoaded', function () {
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion && window.gsap && window.ScrollTrigger) {
       window.gsap.registerPlugin(window.ScrollTrigger);
-      var transitionFrames = document.querySelectorAll('#servicios .transition-frames img');
-      var transitionTimeline = window.gsap.timeline({
-        scrollTrigger: { trigger: '#servicios', start: 'top 72%', once: true }
+      ['#servicios', '#servicios-diseno'].forEach(function (selector) {
+        var transitionFrames = document.querySelectorAll(selector + ' .transition-frames img');
+        window.gsap.fromTo(transitionFrames, { autoAlpha: 0, scale: 0.94, y: 18 }, {
+          autoAlpha: 0.82, scale: 1, y: 0, duration: 0.42, stagger: 0.055, ease: 'power2.out',
+          scrollTrigger: { trigger: selector, start: 'top 72%', toggleActions: 'restart none restart none' }
+        });
       });
-      transitionTimeline
-        .fromTo(transitionFrames, { autoAlpha: 0, scale: 0.94, y: 18 }, {
-          autoAlpha: 0.86, scale: 1, y: 0, duration: 0.42, stagger: 0.055, ease: 'power2.out'
-        })
-        .to(transitionFrames, { autoAlpha: 0, scale: 1.025, duration: 0.2, stagger: 0.035, ease: 'power1.in' }, '+=0.14');
       window.gsap.fromTo('#visualizacion .visualization-card',
         { y: 34, autoAlpha: 0.72 },
         { y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.09, ease: 'power2.out',
           scrollTrigger: { trigger: '#visualizacion .visualization-grid', start: 'top 76%', once: true } }
       );
-      document.querySelectorAll('#proyectos .project-stage').forEach(function (stage) {
-        window.gsap.fromTo(stage, { y: 24, autoAlpha: 0.9 }, {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.75,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: stage, start: 'top 88%', once: true }
-        });
+      window.gsap.fromTo('#proyectos .design-card', { y: 30, autoAlpha: 0.72 }, {
+        y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.085, ease: 'power2.out',
+        scrollTrigger: { trigger: '#proyectos .design-grid', start: 'top 76%', once: true }
       });
     }
     function onScroll() {
