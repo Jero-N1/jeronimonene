@@ -8,7 +8,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var menuToggle = document.getElementById('fnToggle');
   var menuClose = document.getElementById('menuClose');
   var menu = document.getElementById('portfolioMenu');
-  var menuItems = menu ? menu.querySelectorAll('.menu-primary-link, .menu-project-card, .portfolio-menu-footer > *') : [];
+  var menuItems = menu ? menu.querySelectorAll('.menu-wordmark, .menu-contact, .menu-close, .menu-primary-link, .menu-project-card, .portfolio-menu-footer > *') : [];
+  var menuTopItems = menu ? menu.querySelectorAll('.menu-wordmark, .menu-contact, .menu-close') : [];
+  var menuLinks = menu ? menu.querySelectorAll('.menu-primary-link') : [];
+  var menuProjects = menu ? menu.querySelectorAll('.menu-project-card') : [];
+  var menuFooterItems = menu ? menu.querySelectorAll('.portfolio-menu-footer > *') : [];
   var menuOpen = false, menuTimeline = null, previousFocus = null, previousBodyOverflow = '', previousRootOverflow = '';
   var menuMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   function setMenuExpanded(expanded) {
@@ -20,17 +24,20 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!menu || !menuOpen) return;
     menuOpen = false; setMenuExpanded(false);
     if ((menuMotion && menuMotion.matches) || !window.gsap) {
-      menu.hidden = true; menu.classList.remove('is-open'); document.body.style.overflow = previousBodyOverflow; document.documentElement.style.overflow = previousRootOverflow;
+      menu.hidden = true; menu.classList.remove('is-open'); menu.style.clipPath = ''; document.body.style.overflow = previousBodyOverflow; document.documentElement.style.overflow = previousRootOverflow;
       if (restoreFocus && previousFocus && previousFocus.focus) previousFocus.focus();
       return;
     }
     if (menuTimeline) menuTimeline.kill();
     menuTimeline = window.gsap.timeline({ onComplete: function () {
-      menu.hidden = true; menu.classList.remove('is-open'); document.body.style.overflow = previousBodyOverflow; document.documentElement.style.overflow = previousRootOverflow;
+      menu.hidden = true; menu.classList.remove('is-open'); menu.style.clipPath = ''; document.body.style.overflow = previousBodyOverflow; document.documentElement.style.overflow = previousRootOverflow;
       if (restoreFocus && previousFocus && previousFocus.focus) previousFocus.focus();
     }});
-    menuTimeline.to(menuItems, { autoAlpha: 0, y: -10, duration: 0.16, stagger: 0.018, ease: 'power1.in' });
-    menuTimeline.to(menu, { scaleY: 0, duration: 0.32, ease: 'power2.inOut' }, '-=0.08');
+    menuTimeline.to(menuFooterItems, { autoAlpha: 0, y: 16, duration: 0.14, stagger: 0.015, ease: 'power1.in' });
+    menuTimeline.to(menuProjects, { autoAlpha: 0, y: 12, duration: 0.14, stagger: 0.018, ease: 'power1.in' }, '-=0.1');
+    menuTimeline.to(menuLinks, { autoAlpha: 0, y: -10, duration: 0.14, stagger: 0.014, ease: 'power1.in' }, '-=0.1');
+    menuTimeline.to(menuTopItems, { autoAlpha: 0, y: -14, duration: 0.14, stagger: 0.018, ease: 'power1.in' }, '-=0.1');
+    menuTimeline.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.3, ease: 'power2.inOut' }, '-=0.08');
   }
   function openPortfolioMenu() {
     if (!menu || menuOpen) return;
@@ -38,15 +45,21 @@ document.addEventListener('DOMContentLoaded', function () {
     previousBodyOverflow = document.body.style.overflow; previousRootOverflow = document.documentElement.style.overflow; document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';
     menu.hidden = false; menu.classList.add('is-open'); setMenuExpanded(true);
     if ((menuMotion && menuMotion.matches) || !window.gsap) {
-      menu.style.transform = 'none';
+      menu.style.clipPath = 'none';
       menuItems.forEach(function (item) { item.style.opacity = '1'; item.style.visibility = 'visible'; item.style.transform = 'none'; });
     } else {
       if (menuTimeline) menuTimeline.kill();
-      window.gsap.set(menu, { scaleY: 0, transformOrigin: 'top center' });
-      window.gsap.set(menuItems, { autoAlpha: 0, y: 18 });
+      window.gsap.set(menu, { clipPath: 'inset(0 0 100% 0)', transformOrigin: 'top center' });
+      window.gsap.set(menuTopItems, { autoAlpha: 0, y: -22 });
+      window.gsap.set(menuLinks, { autoAlpha: 0, y: 16 });
+      window.gsap.set(menuProjects, { autoAlpha: 0, y: 24 });
+      window.gsap.set(menuFooterItems, { autoAlpha: 0, y: 20 });
       menuTimeline = window.gsap.timeline();
-      menuTimeline.to(menu, { scaleY: 1, duration: 0.52, ease: 'power3.out' });
-      menuTimeline.to(menuItems, { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.055, ease: 'power2.out' }, '-=0.18');
+      menuTimeline.to(menu, { clipPath: 'inset(0 0 0% 0)', duration: 0.48, ease: 'power3.out' });
+      menuTimeline.to(menuTopItems, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.045, ease: 'power2.out' }, '-=0.26');
+      menuTimeline.to(menuLinks, { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.055, ease: 'power2.out' }, '-=0.12');
+      menuTimeline.to(menuProjects, { autoAlpha: 1, y: 0, duration: 0.38, stagger: 0.065, ease: 'power2.out' }, '-=0.25');
+      menuTimeline.to(menuFooterItems, { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.04, ease: 'power2.out' }, '-=0.23');
     }
     if (menuClose) menuClose.focus();
   }
