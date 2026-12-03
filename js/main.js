@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
           incoming.src = heroSlides[nextIndex].src;
           if (incoming.complete && incoming.naturalWidth) dissolveHeroSlide();
           else if (incoming.decode) incoming.decode().then(dissolveHeroSlide).catch(function () {});
-        }, 7200);
+        }, 9000);
       }
     }
 
