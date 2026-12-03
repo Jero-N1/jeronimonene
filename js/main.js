@@ -4,15 +4,67 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* ---------- Menú móvil (páginas internas: .main-nav) ---------- */
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.main-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      nav.classList.toggle('open');
+  /* ---------- Menú global de pantalla completa ---------- */
+  var menuToggle = document.getElementById('fnToggle');
+  var menuClose = document.getElementById('menuClose');
+  var menu = document.getElementById('portfolioMenu');
+  var menuItems = menu ? menu.querySelectorAll('.menu-primary-link, .menu-project-card, .portfolio-menu-footer > *') : [];
+  var menuOpen = false, menuTimeline = null, previousFocus = null, previousBodyOverflow = '', previousRootOverflow = '';
+  var menuMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function setMenuExpanded(expanded) {
+    if (!menuToggle) return;
+    menuToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', expanded ? 'Cerrar menú' : 'Abrir menú');
+  }
+  function closePortfolioMenu(restoreFocus) {
+    if (!menu || !menuOpen) return;
+    menuOpen = false; setMenuExpanded(false);
+    if ((menuMotion && menuMotion.matches) || !window.gsap) {
+      menu.hidden = true; menu.classList.remove('is-open'); document.body.style.overflow = previousBodyOverflow; document.documentElement.style.overflow = previousRootOverflow;
+      if (restoreFocus && previousFocus && previousFocus.focus) previousFocus.focus();
+      return;
+    }
+    if (menuTimeline) menuTimeline.kill();
+    menuTimeline = window.gsap.timeline({ onComplete: function () {
+      menu.hidden = true; menu.classList.remove('is-open'); document.body.style.overflow = previousBodyOverflow; document.documentElement.style.overflow = previousRootOverflow;
+      if (restoreFocus && previousFocus && previousFocus.focus) previousFocus.focus();
+    }});
+    menuTimeline.to(menuItems, { autoAlpha: 0, y: -10, duration: 0.16, stagger: 0.018, ease: 'power1.in' });
+    menuTimeline.to(menu, { scaleY: 0, duration: 0.32, ease: 'power2.inOut' }, '-=0.08');
+  }
+  function openPortfolioMenu() {
+    if (!menu || menuOpen) return;
+    menuOpen = true; previousFocus = document.activeElement;
+    previousBodyOverflow = document.body.style.overflow; previousRootOverflow = document.documentElement.style.overflow; document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';
+    menu.hidden = false; menu.classList.add('is-open'); setMenuExpanded(true);
+    if ((menuMotion && menuMotion.matches) || !window.gsap) {
+      menu.style.transform = 'none';
+      menuItems.forEach(function (item) { item.style.opacity = '1'; item.style.visibility = 'visible'; item.style.transform = 'none'; });
+    } else {
+      if (menuTimeline) menuTimeline.kill();
+      window.gsap.set(menu, { scaleY: 0, transformOrigin: 'top center' });
+      window.gsap.set(menuItems, { autoAlpha: 0, y: 18 });
+      menuTimeline = window.gsap.timeline();
+      menuTimeline.to(menu, { scaleY: 1, duration: 0.52, ease: 'power3.out' });
+      menuTimeline.to(menuItems, { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.055, ease: 'power2.out' }, '-=0.18');
+    }
+    if (menuClose) menuClose.focus();
+  }
+  if (menuToggle) menuToggle.addEventListener('click', function () { if (menuOpen) closePortfolioMenu(false); else openPortfolioMenu(); });
+  if (menuClose) menuClose.addEventListener('click', function () { closePortfolioMenu(true); });
+  if (menu) {
+    menu.addEventListener('click', function (event) { if (event.target === menu) closePortfolioMenu(true); });
+    menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { closePortfolioMenu(false); }); });
+    menu.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { event.preventDefault(); closePortfolioMenu(true); return; }
+      if (event.key !== 'Tab') return;
+      var focusable = Array.prototype.slice.call(menu.querySelectorAll('a[href],button:not([disabled])'));
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
   }
-
   /* ---------- Hotspots interactivos (si existen en la página) ---------- */
   var hotspots = document.querySelectorAll('.hotspot');
   var bubbles = document.querySelectorAll('.bubble');
@@ -68,76 +120,6 @@ document.addEventListener('DOMContentLoaded', function () {
         fnToggle.setAttribute('aria-expanded', fnLinks.classList.contains('open') ? 'true' : 'false');
       });
     }
-
-    var subnavPanel = document.getElementById('fnSubnav');
-    var subnavTriggers = floatingNav.querySelectorAll('[data-subnav]');
-    var subnavLists = subnavPanel ? subnavPanel.querySelectorAll('[data-subnav-list]') : [];
-
-    var activeSubnavTrigger = null;
-
-    function positionSubnav(trigger) {
-      if (!subnavPanel || !trigger) return;
-      var triggerRect = trigger.getBoundingClientRect();
-      var panelWidth = subnavPanel.getBoundingClientRect().width || 240;
-      var minCenter = Math.min(window.innerWidth / 2, 16 + panelWidth / 2);
-      var maxCenter = Math.max(window.innerWidth / 2, window.innerWidth - 16 - panelWidth / 2);
-      var center = Math.max(minCenter, Math.min(maxCenter, triggerRect.left + triggerRect.width / 2));
-      subnavPanel.style.left = center + 'px';
-      subnavPanel.style.right = 'auto';
-      subnavPanel.style.top = Math.max(12, triggerRect.bottom + 8) + 'px';
-      subnavPanel.style.transform = 'translateX(-50%)';
-    }
-
-    function closeSubnav() {
-      if (!subnavPanel) return;
-      subnavPanel.hidden = true;
-      activeSubnavTrigger = null;
-      subnavTriggers.forEach(function (trigger) {
-        trigger.setAttribute('aria-expanded', 'false');
-      });
-      subnavLists.forEach(function (list) { list.hidden = true; });
-    }
-
-    subnavTriggers.forEach(function (trigger) {
-      trigger.addEventListener('click', function () {
-        if (!subnavPanel) return;
-        var group = trigger.getAttribute('data-subnav');
-        var wasOpen = trigger.getAttribute('aria-expanded') === 'true';
-        closeSubnav();
-        if (wasOpen) return;
-
-        activeSubnavTrigger = trigger;
-        subnavPanel.hidden = false;
-        trigger.setAttribute('aria-expanded', 'true');
-        subnavLists.forEach(function (list) {
-          list.hidden = list.getAttribute('data-subnav-list') !== group;
-        });
-        positionSubnav(trigger);
-
-        var mobileNav = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
-        if (mobileNav && fnLinks) {
-          fnLinks.classList.remove('open');
-          if (fnToggle) fnToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
-
-    window.addEventListener('resize', function () {
-      if (!subnavPanel || subnavPanel.hidden) return;
-      if (activeSubnavTrigger && activeSubnavTrigger.getClientRects().length) positionSubnav(activeSubnavTrigger);
-      else closeSubnav();
-    });
-
-    document.addEventListener('click', function (event) {
-      if (subnavPanel && !subnavPanel.hidden &&
-          !subnavPanel.contains(event.target) &&
-          !event.target.closest('[data-subnav]')) {
-        closeSubnav();
-      }
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeSubnav();
-    });
 
     // #inicio existe solo en index.html. En páginas interiores (proyecto, trabajo)
     // usamos .pd-hero si existe, y el nav queda visible desde el inicio (no oculto).
