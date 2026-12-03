@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function () {
     menuTimeline.to(menuProjects, { autoAlpha: 0, y: 12, duration: 0.14, stagger: 0.018, ease: 'power1.in' }, '-=0.1');
     menuTimeline.to(menuLinks, { autoAlpha: 0, y: -10, duration: 0.14, stagger: 0.014, ease: 'power1.in' }, '-=0.1');
     menuTimeline.to(menuTopItems, { autoAlpha: 0, y: -14, duration: 0.14, stagger: 0.018, ease: 'power1.in' }, '-=0.1');
-    menuTimeline.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.3, ease: 'power2.inOut' }, '-=0.08');
+    menuTimeline.to(menu, { clipPath: 'inset(0 0 100% 0 round 0 0 24px 24px)', duration: 0.32, ease: 'power3.inOut' }, '-=0.08');
   }
   function openPortfolioMenu() {
     if (!menu || menuOpen) return;
@@ -49,17 +49,17 @@ document.addEventListener('DOMContentLoaded', function () {
       menuItems.forEach(function (item) { item.style.opacity = '1'; item.style.visibility = 'visible'; item.style.transform = 'none'; });
     } else {
       if (menuTimeline) menuTimeline.kill();
-      window.gsap.set(menu, { clipPath: 'inset(0 0 100% 0)', transformOrigin: 'top center' });
-      window.gsap.set(menuTopItems, { autoAlpha: 0, y: -22 });
-      window.gsap.set(menuLinks, { autoAlpha: 0, y: 16 });
-      window.gsap.set(menuProjects, { autoAlpha: 0, y: 24 });
-      window.gsap.set(menuFooterItems, { autoAlpha: 0, y: 20 });
+      window.gsap.set(menu, { clipPath: 'inset(0 0 100% 0 round 0 0 24px 24px)', transformOrigin: 'top center' });
+      window.gsap.set(menuTopItems, { autoAlpha: 0, y: -14 });
+      window.gsap.set(menuLinks, { autoAlpha: 0, y: 12 });
+      window.gsap.set(menuProjects, { autoAlpha: 0, y: 16 });
+      window.gsap.set(menuFooterItems, { autoAlpha: 0, y: 14 });
       menuTimeline = window.gsap.timeline();
-      menuTimeline.to(menu, { clipPath: 'inset(0 0 0% 0)', duration: 0.48, ease: 'power3.out' });
-      menuTimeline.to(menuTopItems, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.045, ease: 'power2.out' }, '-=0.26');
-      menuTimeline.to(menuLinks, { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.055, ease: 'power2.out' }, '-=0.12');
-      menuTimeline.to(menuProjects, { autoAlpha: 1, y: 0, duration: 0.38, stagger: 0.065, ease: 'power2.out' }, '-=0.25');
-      menuTimeline.to(menuFooterItems, { autoAlpha: 1, y: 0, duration: 0.28, stagger: 0.04, ease: 'power2.out' }, '-=0.23');
+      menuTimeline.to(menu, { clipPath: 'inset(0 0 0% 0 round 0)', duration: 0.42, ease: 'power4.out' });
+      menuTimeline.to(menuTopItems, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.035, ease: 'power3.out' }, '-=0.23');
+      menuTimeline.to(menuLinks, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.045, ease: 'power3.out' }, '-=0.1');
+      menuTimeline.to(menuProjects, { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.055, ease: 'power3.out' }, '-=0.21');
+      menuTimeline.to(menuFooterItems, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.035, ease: 'power3.out' }, '-=0.19');
     }
     if (menuClose) menuClose.focus();
   }
@@ -175,6 +175,13 @@ document.addEventListener('DOMContentLoaded', function () {
             incoming.onerror = null;
             if (window.gsap) {
               window.gsap.killTweensOf([incoming, outgoing]);
+              if (heroTitle) {
+                window.gsap.killTweensOf(heroTitle);
+                window.gsap.to(heroTitle, { autoAlpha: 0, y: 4, duration: 0.18, delay: 0.5, ease: 'power2.in', onComplete: function () {
+                  heroTitle.textContent = heroSlides[nextIndex].title;
+                  window.gsap.fromTo(heroTitle, { autoAlpha: 0, y: -4 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out' });
+                }});
+              }
               window.gsap.set(incoming, { opacity: 0 });
               window.gsap.to(incoming, { opacity: 1, duration: 1.05, ease: 'power1.inOut' });
               window.gsap.to(outgoing, {
@@ -186,7 +193,6 @@ document.addEventListener('DOMContentLoaded', function () {
                   outgoing.style.removeProperty('opacity');
                   incoming.classList.add('is-active');
                   incoming.style.removeProperty('opacity');
-                  if (heroTitle) heroTitle.textContent = heroSlides[nextIndex].title;
                 }
               });
             } else {
