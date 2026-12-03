@@ -140,12 +140,86 @@ document.addEventListener('DOMContentLoaded', function () {
     var heroEl = hero || document.querySelector('.pd-hero');
     var alwaysVisible = !hero;
 
+    if (hero) {
+      var heroImages = hero.querySelectorAll('.hi-bg');
+      var heroTitle = document.getElementById('heroProjectTitle');
+      var heroSlides = [
+        { src: 'img/tayrona-main.jpg', title: 'Pabellón Tayrona' },
+        { src: 'img/funcion-main.jpg', title: 'Sol Fernández High School' },
+        { src: 'img/entre-main.jpg', title: 'Interwind Pavillion' },
+        { src: 'img/tg-main.jpg', title: 'Habitabilidad del espacio público de Génova' },
+        { src: 'img/enea-main.jpg', title: 'Complejo residencial La Enea' },
+        { src: 'img/P7-MAIN.jpg', title: 'Plan Parcial Malicia La Paz' }
+      ];
+      var heroSlideIndex = 0;
+      var heroActiveLayer = 0;
+      var heroSlideLoading = false;
+      var reducedHeroMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (heroImages.length > 1 && !reducedHeroMotion) {
+        var preloadHeroSlide = new Image();
+        preloadHeroSlide.src = heroSlides[1].src;
+
+        window.setInterval(function () {
+          if (heroSlideLoading) return;
+          heroSlideLoading = true;
+          var nextIndex = (heroSlideIndex + 1) % heroSlides.length;
+          var incoming = heroImages[1 - heroActiveLayer];
+          var outgoing = heroImages[heroActiveLayer];
+          var finishedLoading = false;
+
+          function dissolveHeroSlide() {
+            if (finishedLoading) return;
+            finishedLoading = true;
+            incoming.onload = null;
+            incoming.onerror = null;
+            if (window.gsap) {
+              window.gsap.killTweensOf([incoming, outgoing]);
+              window.gsap.set(incoming, { opacity: 0 });
+              window.gsap.to(incoming, { opacity: 1, duration: 1.05, ease: 'power1.inOut' });
+              window.gsap.to(outgoing, {
+                opacity: 0,
+                duration: 1.05,
+                ease: 'power1.inOut',
+                onComplete: function () {
+                  outgoing.classList.remove('is-active');
+                  outgoing.style.removeProperty('opacity');
+                  incoming.classList.add('is-active');
+                  incoming.style.removeProperty('opacity');
+                  if (heroTitle) heroTitle.textContent = heroSlides[nextIndex].title;
+                }
+              });
+            } else {
+              outgoing.classList.remove('is-active');
+              incoming.classList.add('is-active');
+            }
+            heroSlideIndex = nextIndex;
+            heroActiveLayer = 1 - heroActiveLayer;
+            if (!window.gsap && heroTitle) heroTitle.textContent = heroSlides[nextIndex].title;
+            heroSlideLoading = false;
+            preloadHeroSlide.src = heroSlides[(nextIndex + 1) % heroSlides.length].src;
+          }
+
+          incoming.onload = dissolveHeroSlide;
+          incoming.onerror = function () {
+            incoming.onload = null;
+            incoming.onerror = null;
+            heroSlideLoading = false;
+          };
+          incoming.src = heroSlides[nextIndex].src;
+          if (incoming.complete && incoming.naturalWidth) dissolveHeroSlide();
+          else if (incoming.decode) incoming.decode().then(dissolveHeroSlide).catch(function () {});
+        }, 7200);
+      }
+    }
+
     var navTransferItems = [];
     var navTransferClones = [];
     var navTransferWidth = 0;
     var navTransferHeight = 0;
     var navTransferEnabled = Boolean(
       hero &&
+      hero.querySelector('.hero-nav') &&
       window.matchMedia &&
       window.matchMedia('(min-width: 901px)').matches &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
