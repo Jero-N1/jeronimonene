@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var fnLinkEls = document.querySelectorAll('.fn-link[data-section]');
     var indicator = document.getElementById('fnIndicator');
-    var sections = ['inicio', 'servicios', 'proyectos', 'flipbook']
+    var sections = ['inicio', 'servicios', 'visualizacion', 'proyectos', 'flipbook']
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
 
@@ -408,6 +408,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var projectsNavActive = projectsRect && projectsRect.top <= projectsNavCover && projectsRect.bottom > 0;
       floatingNav.classList.toggle('projects-section-active', Boolean(projectsNavActive));
       if (projectsSection) projectsSection.classList.toggle('projects-cover-active', Boolean(projectsNavActive));
+      var visualizationSection = document.getElementById('visualizacion');
+      var visualizationRect = visualizationSection && visualizationSection.getBoundingClientRect();
+      var visualizationNavActive = visualizationRect && visualizationRect.top <= projectsNavCover && visualizationRect.bottom > projectsNavCover;
+      floatingNav.classList.toggle('visualization-section-active', Boolean(visualizationNavActive));
     }
 
     var ticking = false;
@@ -427,21 +431,24 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    // Mejora progresiva: la composición se entiende y se puede recorrer sin GSAP.
-    // ScrollTrigger solo añade entradas suaves y una escala editorial muy sutil.
+    // La transición funciona como un destello visual breve antes de la galería.
+    // La galería conserva su lectura si GSAP no está disponible o hay movimiento reducido.
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion && window.gsap && window.ScrollTrigger) {
       window.gsap.registerPlugin(window.ScrollTrigger);
-      window.gsap.fromTo('#servicios .work-tile',
-        { y: 28, autoAlpha: 0.84 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: '#servicios .work-tiles', start: 'top 82%', once: true }
-        }
+      var transitionFrames = document.querySelectorAll('#servicios .transition-frames img');
+      var transitionTimeline = window.gsap.timeline({
+        scrollTrigger: { trigger: '#servicios', start: 'top 72%', once: true }
+      });
+      transitionTimeline
+        .fromTo(transitionFrames, { autoAlpha: 0, scale: 0.94, y: 18 }, {
+          autoAlpha: 0.86, scale: 1, y: 0, duration: 0.42, stagger: 0.055, ease: 'power2.out'
+        })
+        .to(transitionFrames, { autoAlpha: 0, scale: 1.025, duration: 0.2, stagger: 0.035, ease: 'power1.in' }, '+=0.14');
+      window.gsap.fromTo('#visualizacion .visualization-card',
+        { y: 34, autoAlpha: 0.72 },
+        { y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.09, ease: 'power2.out',
+          scrollTrigger: { trigger: '#visualizacion .visualization-grid', start: 'top 76%', once: true } }
       );
       document.querySelectorAll('#proyectos .project-stage').forEach(function (stage) {
         window.gsap.fromTo(stage, { y: 24, autoAlpha: 0.9 }, {
@@ -823,6 +830,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 });
+
 
 
 
