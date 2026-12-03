@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 31955)
-Total output lines: 3464
-
 /* ============================================
    Jerónimo Nene Toro — Portafolio de Arquitectura
    Hoja de estilos compartida
@@ -2165,7 +2162,293 @@ body.page-contacto .floating-nav{ right:28px; left:auto; }
   display:flex;
   align-items:center;
   justify-content:center;
-  g…1955 tokens truncated…otion-ready .project-stage.project-stage-active .big-media img{
+  gap:18px;
+  isolation:isolate;
+}
+.services-transition::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg, transparent 0 12%, rgba(184,184,2,.14) 12.1%, transparent 12.2% 100%),
+    linear-gradient(180deg, transparent 0 49%, rgba(255,255,255,.10) 49.2%, transparent 49.6%);
+  transform:translateY(calc((1 - var(--services-p, 0)) * 35px));
+  opacity:calc(.35 + var(--services-p, 0) * .65);
+  pointer-events:none;
+}
+.services-transition::after{
+  content:"";
+  position:absolute;
+  left:-20%;
+  top:50%;
+  width:34%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--olive), #fff, transparent);
+  transform:translateX(calc(var(--services-p, 0) * 390%));
+  opacity:.85;
+}
+.st-line{
+  width:34px;
+  height:1px;
+  background:var(--olive);
+  transform-origin:left;
+  transform:scaleX(calc(.2 + var(--services-p, 0) * .8));
+}
+.st-number,
+.st-label{
+  position:relative;
+  z-index:2;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  font-size:10px;
+  font-weight:600;
+}
+.st-number{ color:var(--olive); }
+.st-label{ color:rgba(255,255,255,.72); }
+
+.services-title{
+  position:relative;
+  display:block;
+  padding:76px 0 38px;
+  transform:translateY(calc((1 - var(--services-p, 0)) * 34px));
+  opacity:calc(.25 + var(--services-p, 0) * .75);
+}
+.services-title .services-kicker{
+  display:block;
+  margin-bottom:12px;
+  color:var(--red);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.services-title .ch-title{
+  transform:translateX(calc((1 - var(--services-p, 0)) * -38px));
+}
+
+/* Los tres servicios aparecen como láminas que salen del plano */
+.work-tiles{
+  position:relative;
+  z-index:2;
+  perspective:1100px;
+}
+.work-tile{
+  opacity:calc(.35 + var(--services-p, 0) * .65);
+  transform:
+    translateY(calc((1 - var(--services-p, 0)) * 90px))
+    scale(calc(.94 + var(--services-p, 0) * .06));
+  clip-path:inset(calc((1 - var(--services-p, 0)) * 13%) 0 0 0);
+  transition:none;
+}
+.work-tile:nth-child(1){
+  transition-delay:0ms;
+}
+.work-tile:nth-child(2){
+  transform:
+    translateY(calc((1 - var(--services-p, 0)) * 115px))
+    scale(calc(.93 + var(--services-p, 0) * .07));
+}
+.work-tile:nth-child(3){
+  transform:
+    translateY(calc((1 - var(--services-p, 0)) * 140px))
+    scale(calc(.92 + var(--services-p, 0) * .08));
+}
+
+/* Una línea fina "cose" las tres piezas al llegar */
+.work-tiles::after{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--red), var(--olive), transparent);
+  transform:scaleX(var(--services-p, 0));
+  transform-origin:left;
+  opacity:var(--services-p, 0);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .services-transition,
+  .services-title,
+  .work-tile{
+    transform:none !important;
+    opacity:1 !important;
+    clip-path:none !important;
+  }
+  .services-transition::before,
+  .services-transition::after,
+  .work-tiles::after{
+    transform:none !important;
+    opacity:1 !important;
+  }
+}
+
+@media (max-width:760px){
+  .services-transition{ height:104px; }
+  .services-title{ padding-top:58px; }
+  .work-tile,
+  .work-tile:nth-child(2),
+  .work-tile:nth-child(3){
+    transform:translateY(calc((1 - var(--services-p, 0)) * 55px)) scale(.97);
+  }
+}
+
+
+/* Ajustes solicitados: quitar la franja bajo el hero y la línea bajo Servicios */
+.services-transition{display:none;}
+.work-tiles::after{display:none;}
+
+
+
+
+/* Transición principal: el panel de Servicios acelera sobre el hero */
+.hero-immersive{
+  position:sticky;
+  top:0;
+  z-index:0;
+}
+#servicios,
+.model-section-immersive,
+.flipbook-section{
+  position:relative;
+  z-index:1;
+}
+#servicios{
+  transform:translate3d(0, calc(var(--panel-progress, 0) * -14vh), 0) scale(calc(.97 + var(--panel-progress, 0) * .03));
+  transform-origin:50% 0;
+}
+
+/* El título se mantiene estable mientras las tarjetas se revelan */
+.services-title,
+.services-title .ch-title{
+  opacity:1;
+  transform:none;
+}
+.services-title{ padding-top:64px; }
+
+/* Las tarjetas esperan fuera de vista y aparecen en secuencia */
+.work-tile,
+.work-tile:nth-child(1),
+.work-tile:nth-child(2),
+.work-tile:nth-child(3){
+  opacity:1;
+  transform:none;
+  clip-path:none;
+}
+#servicios.cards-motion-enhanced:not(.cards-motion-visible) .work-tile{
+  opacity:0;
+  visibility:hidden;
+  transform:translate3d(0,72px,0) scale(.91);
+}
+#servicios.cards-motion-enhanced.cards-motion-visible .work-tile{
+  visibility:visible;
+  animation:serviceCardEnter .86s cubic-bezier(.2,.78,.18,1) both;
+}
+#servicios.cards-motion-enhanced.cards-motion-visible .work-tile:nth-child(1){ animation-delay:0s; }
+#servicios.cards-motion-enhanced.cards-motion-visible .work-tile:nth-child(2){ animation-delay:.18s; }
+#servicios.cards-motion-enhanced.cards-motion-visible .work-tile:nth-child(3){ animation-delay:.36s; }
+@keyframes serviceCardEnter{
+  0%{ opacity:0; transform:translate3d(0,72px,0) scale(.91); }
+  72%{ opacity:1; transform:translate3d(0,-5px,0) scale(1.015); }
+  100%{ opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+
+/* Mantiene el movimiento sutil de las tarjetas al pasar el cursor */
+.work-tile img{ transition:transform .7s cubic-bezier(.22,1,.36,1); }
+.work-tile:hover img{ transform:scale(1.06); }
+
+@media (prefers-reduced-motion: reduce){
+  .hero-immersive{ position:relative; }
+  .hi-strip-track{ animation:none !important; }
+  #servicios{ transform:none; }
+  #servicios.cards-motion-enhanced .work-tile{
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    animation:none;
+  }
+  .work-tile img{ transition:none; }
+}
+
+
+/* Servicios: compensa el desplazamiento de entrada para alinear el ancla bajo la barra. */
+#servicios{
+  scroll-margin-top:calc(14vh + 64px);
+}
+.work-section{ padding-top:42px; }
+.services-title{ padding:38px 0 36px; }
+.work-tile{ aspect-ratio:1/1; }
+.work-tile img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+
+
+/* Proyectos: una sola imagen flotante y un solo rótulo por tramo */
+#proyectos{
+  position:relative;
+  z-index:2;
+  margin-top:-110px;
+  padding-top:110px;
+  top:calc(var(--projects-panel-progress, 0) * -14vh);
+  margin-bottom:calc(var(--projects-panel-progress, 0) * -14vh);
+  background:var(--paper);
+  scroll-margin-top:76px;
+}
+#proyectos .project-section-heading{
+  position:sticky;
+  top:76px;
+  z-index:20;
+  background:var(--paper);
+}
+#proyectos::before{
+  content:"";
+  position:absolute;
+  z-index:10;
+  top:-160px;
+  left:0;
+  right:0;
+  height:160px;
+  background:var(--paper);
+  opacity:0;
+  transition:opacity .2s ease;
+  pointer-events:none;
+}
+#proyectos.projects-cover-active::before{ opacity:1; }
+#proyectos .project-stage{
+  position:relative;
+  align-items:flex-start;
+  padding-top:20px;
+  padding-bottom:var(--project-runway, 0px);
+  margin-bottom:0;
+}
+#proyectos .project-stage:first-child{ padding-top:0; }
+#proyectos .project-stage.project-stage-active{ z-index:5; }
+
+#proyectos.projects-motion-ready .project-stage .big-media{
+  flex:0 0 var(--project-image-width);
+  width:var(--project-image-width);
+  height:var(--project-image-height);
+  overflow:visible;
+}
+#proyectos .project-stage .big-media img{
+  aspect-ratio:2/1;
+}
+#proyectos.projects-motion-ready .project-stage .big-media img{
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  object-fit:cover;
+}
+#proyectos.projects-motion-ready .project-stage.project-image-obscured .big-media img{
+  clip-path:inset(var(--project-clip-top, 0px) 0 var(--project-clip-bottom, 0px) 0);
+}
+#proyectos.projects-motion-ready .project-stage.project-stage-active .big-media img{
   position:fixed;
   top:var(--project-image-top-active, var(--project-image-top));
   left:var(--project-image-left);
