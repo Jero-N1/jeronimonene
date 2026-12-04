@@ -4,15 +4,80 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* ---------- Menú móvil (páginas internas: .main-nav) ---------- */
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.main-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      nav.classList.toggle('open');
+  /* ---------- Menú global de pantalla completa ---------- */
+  var menuToggle = document.getElementById('fnToggle');
+  var menuClose = document.getElementById('menuClose');
+  var menu = document.getElementById('portfolioMenu');
+  var menuItems = menu ? menu.querySelectorAll('.menu-wordmark, .menu-contact, .menu-close, .menu-primary-link, .menu-project-card, .portfolio-menu-footer > *') : [];
+  var menuTopItems = menu ? menu.querySelectorAll('.menu-wordmark, .menu-contact, .menu-close') : [];
+  var menuLinks = menu ? menu.querySelectorAll('.menu-primary-link') : [];
+  var menuProjects = menu ? menu.querySelectorAll('.menu-project-card') : [];
+  var menuFooterItems = menu ? menu.querySelectorAll('.portfolio-menu-footer > *') : [];
+  var menuOpen = false, menuTimeline = null, previousFocus = null, previousBodyOverflow = '', previousRootOverflow = '';
+  var menuMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function setMenuExpanded(expanded) {
+    if (!menuToggle) return;
+    menuToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', expanded ? 'Cerrar menú' : 'Abrir menú');
+  }
+  function closePortfolioMenu(restoreFocus) {
+    if (!menu || !menuOpen) return;
+    menuOpen = false; setMenuExpanded(false);
+    if ((menuMotion && menuMotion.matches) || !window.gsap) {
+      menu.hidden = true; menu.classList.remove('is-open'); menu.style.clipPath = ''; document.body.style.overflow = previousBodyOverflow; document.documentElement.style.overflow = previousRootOverflow;
+      if (restoreFocus && previousFocus && previousFocus.focus) previousFocus.focus();
+      return;
+    }
+    if (menuTimeline) menuTimeline.kill();
+    menuTimeline = window.gsap.timeline({ onComplete: function () {
+      menu.hidden = true; menu.classList.remove('is-open'); menu.style.clipPath = ''; document.body.style.overflow = previousBodyOverflow; document.documentElement.style.overflow = previousRootOverflow;
+      if (restoreFocus && previousFocus && previousFocus.focus) previousFocus.focus();
+    }});
+    menuTimeline.to(menuFooterItems, { autoAlpha: 0, y: 16, duration: 0.14, stagger: 0.015, ease: 'power1.in' });
+    menuTimeline.to(menuProjects, { autoAlpha: 0, y: 12, duration: 0.14, stagger: 0.018, ease: 'power1.in' }, '-=0.1');
+    menuTimeline.to(menuLinks, { autoAlpha: 0, y: -10, duration: 0.14, stagger: 0.014, ease: 'power1.in' }, '-=0.1');
+    menuTimeline.to(menuTopItems, { autoAlpha: 0, y: -14, duration: 0.14, stagger: 0.018, ease: 'power1.in' }, '-=0.1');
+    menuTimeline.to(menu, { clipPath: 'inset(0 0 100% 0 round 0 0 24px 24px)', duration: 0.32, ease: 'power3.inOut' }, '-=0.08');
+  }
+  function openPortfolioMenu() {
+    if (!menu || menuOpen) return;
+    menuOpen = true; previousFocus = document.activeElement;
+    previousBodyOverflow = document.body.style.overflow; previousRootOverflow = document.documentElement.style.overflow; document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';
+    menu.hidden = false; menu.classList.add('is-open'); setMenuExpanded(true);
+    if ((menuMotion && menuMotion.matches) || !window.gsap) {
+      menu.style.clipPath = 'none';
+      menuItems.forEach(function (item) { item.style.opacity = '1'; item.style.visibility = 'visible'; item.style.transform = 'none'; });
+    } else {
+      if (menuTimeline) menuTimeline.kill();
+      window.gsap.set(menu, { clipPath: 'inset(0 0 100% 0 round 0 0 24px 24px)', transformOrigin: 'top center' });
+      window.gsap.set(menuTopItems, { autoAlpha: 0, y: -14 });
+      window.gsap.set(menuLinks, { autoAlpha: 0, y: 12 });
+      window.gsap.set(menuProjects, { autoAlpha: 0, y: 16 });
+      window.gsap.set(menuFooterItems, { autoAlpha: 0, y: 14 });
+      menuTimeline = window.gsap.timeline();
+      menuTimeline.to(menu, { clipPath: 'inset(0 0 0% 0 round 0)', duration: 0.42, ease: 'power4.out' });
+      menuTimeline.to(menuTopItems, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.035, ease: 'power3.out' }, '-=0.23');
+      menuTimeline.to(menuLinks, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.045, ease: 'power3.out' }, '-=0.1');
+      menuTimeline.to(menuProjects, { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.055, ease: 'power3.out' }, '-=0.21');
+      menuTimeline.to(menuFooterItems, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.035, ease: 'power3.out' }, '-=0.19');
+    }
+    if (menuClose) menuClose.focus();
+  }
+  if (menuToggle) menuToggle.addEventListener('click', function () { if (menuOpen) closePortfolioMenu(false); else openPortfolioMenu(); });
+  if (menuClose) menuClose.addEventListener('click', function () { closePortfolioMenu(true); });
+  if (menu) {
+    menu.addEventListener('click', function (event) { if (event.target === menu) closePortfolioMenu(true); });
+    menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { closePortfolioMenu(false); }); });
+    menu.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { event.preventDefault(); closePortfolioMenu(true); return; }
+      if (event.key !== 'Tab') return;
+      var focusable = Array.prototype.slice.call(menu.querySelectorAll('a[href],button:not([disabled])'));
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
   }
-
   /* ---------- Hotspots interactivos (si existen en la página) ---------- */
   var hotspots = document.querySelectorAll('.hotspot');
   var bubbles = document.querySelectorAll('.bubble');
@@ -69,81 +134,91 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    var subnavPanel = document.getElementById('fnSubnav');
-    var subnavTriggers = floatingNav.querySelectorAll('[data-subnav]');
-    var subnavLists = subnavPanel ? subnavPanel.querySelectorAll('[data-subnav-list]') : [];
-
-    var activeSubnavTrigger = null;
-
-    function positionSubnav(trigger) {
-      if (!subnavPanel || !trigger) return;
-      var triggerRect = trigger.getBoundingClientRect();
-      var panelWidth = subnavPanel.getBoundingClientRect().width || 240;
-      var minCenter = Math.min(window.innerWidth / 2, 16 + panelWidth / 2);
-      var maxCenter = Math.max(window.innerWidth / 2, window.innerWidth - 16 - panelWidth / 2);
-      var center = Math.max(minCenter, Math.min(maxCenter, triggerRect.left + triggerRect.width / 2));
-      subnavPanel.style.left = center + 'px';
-      subnavPanel.style.right = 'auto';
-      subnavPanel.style.top = Math.max(12, triggerRect.bottom + 8) + 'px';
-      subnavPanel.style.transform = 'translateX(-50%)';
-    }
-
-    function closeSubnav() {
-      if (!subnavPanel) return;
-      subnavPanel.hidden = true;
-      activeSubnavTrigger = null;
-      subnavTriggers.forEach(function (trigger) {
-        trigger.setAttribute('aria-expanded', 'false');
-      });
-      subnavLists.forEach(function (list) { list.hidden = true; });
-    }
-
-    subnavTriggers.forEach(function (trigger) {
-      trigger.addEventListener('click', function () {
-        if (!subnavPanel) return;
-        var group = trigger.getAttribute('data-subnav');
-        var wasOpen = trigger.getAttribute('aria-expanded') === 'true';
-        closeSubnav();
-        if (wasOpen) return;
-
-        activeSubnavTrigger = trigger;
-        subnavPanel.hidden = false;
-        trigger.setAttribute('aria-expanded', 'true');
-        subnavLists.forEach(function (list) {
-          list.hidden = list.getAttribute('data-subnav-list') !== group;
-        });
-        positionSubnav(trigger);
-
-        var mobileNav = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
-        if (mobileNav && fnLinks) {
-          fnLinks.classList.remove('open');
-          if (fnToggle) fnToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
-
-    window.addEventListener('resize', function () {
-      if (!subnavPanel || subnavPanel.hidden) return;
-      if (activeSubnavTrigger && activeSubnavTrigger.getClientRects().length) positionSubnav(activeSubnavTrigger);
-      else closeSubnav();
-    });
-
-    document.addEventListener('click', function (event) {
-      if (subnavPanel && !subnavPanel.hidden &&
-          !subnavPanel.contains(event.target) &&
-          !event.target.closest('[data-subnav]')) {
-        closeSubnav();
-      }
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeSubnav();
-    });
-
     // #inicio existe solo en index.html. En páginas interiores (proyecto, trabajo)
     // usamos .pd-hero si existe, y el nav queda visible desde el inicio (no oculto).
     var hero = document.getElementById('inicio');
     var heroEl = hero || document.querySelector('.pd-hero');
     var alwaysVisible = !hero;
+
+    if (hero) {
+      var heroImages = hero.querySelectorAll('.hi-bg');
+      var heroTitle = document.getElementById('heroProjectTitle');
+      var heroSlides = [
+        { src: 'img/d1-restaurante-bahia-aerea.jpg', title: 'Restaurante Bahía' },
+        { src: 'img/d2-studio.jpg', title: 'Studio Pilates' },
+        { src: 'img/d3-sol-fernandez-salon.jpg', title: 'Sol Fernández' },
+        { src: 'img/d4-enea-habitaciones.jpg', title: 'Complejo residencial La Enea' },
+        { src: 'img/d5-tayrona-ilustracion.jpg', title: 'Pabellón Tayrona' },
+        { src: 'img/v1-renovacion-vivienda-sala.jpg', title: 'Renovación de vivienda' },
+        { src: 'img/v2-vivienda-rural-fachada.jpg', title: 'Vivienda rural' }
+      ];
+      var heroSlideIndex = 0;
+      var heroActiveLayer = 0;
+      var heroSlideLoading = false;
+      var reducedHeroMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (heroImages.length > 1 && !reducedHeroMotion) {
+        var preloadHeroSlide = new Image();
+        preloadHeroSlide.src = heroSlides[1].src;
+
+        window.setInterval(function () {
+          if (heroSlideLoading) return;
+          heroSlideLoading = true;
+          var nextIndex = (heroSlideIndex + 1) % heroSlides.length;
+          var incoming = heroImages[1 - heroActiveLayer];
+          var outgoing = heroImages[heroActiveLayer];
+          var finishedLoading = false;
+
+          function dissolveHeroSlide() {
+            if (finishedLoading) return;
+            finishedLoading = true;
+            incoming.onload = null;
+            incoming.onerror = null;
+            if (window.gsap) {
+              window.gsap.killTweensOf([incoming, outgoing]);
+              if (heroTitle) {
+                window.gsap.killTweensOf(heroTitle);
+                window.gsap.to(heroTitle, { autoAlpha: 0, y: 4, duration: 0.18, delay: 0.5, ease: 'power2.in', onComplete: function () {
+                  heroTitle.textContent = heroSlides[nextIndex].title;
+                  window.gsap.fromTo(heroTitle, { autoAlpha: 0, y: -4 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out' });
+                }});
+              }
+              window.gsap.set(incoming, { opacity: 0 });
+              window.gsap.to(incoming, { opacity: 1, duration: 1.05, ease: 'power1.inOut' });
+              window.gsap.to(outgoing, {
+                opacity: 0,
+                duration: 1.05,
+                ease: 'power1.inOut',
+                onComplete: function () {
+                  outgoing.classList.remove('is-active');
+                  outgoing.style.removeProperty('opacity');
+                  incoming.classList.add('is-active');
+                  incoming.style.removeProperty('opacity');
+                }
+              });
+            } else {
+              outgoing.classList.remove('is-active');
+              incoming.classList.add('is-active');
+            }
+            heroSlideIndex = nextIndex;
+            heroActiveLayer = 1 - heroActiveLayer;
+            if (!window.gsap && heroTitle) heroTitle.textContent = heroSlides[nextIndex].title;
+            heroSlideLoading = false;
+            preloadHeroSlide.src = heroSlides[(nextIndex + 1) % heroSlides.length].src;
+          }
+
+          incoming.onload = dissolveHeroSlide;
+          incoming.onerror = function () {
+            incoming.onload = null;
+            incoming.onerror = null;
+            heroSlideLoading = false;
+          };
+          incoming.src = heroSlides[nextIndex].src;
+          if (incoming.complete && incoming.naturalWidth) dissolveHeroSlide();
+          else if (incoming.decode) incoming.decode().then(dissolveHeroSlide).catch(function () {});
+        }, 9000);
+      }
+    }
 
     var navTransferItems = [];
     var navTransferClones = [];
@@ -151,6 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var navTransferHeight = 0;
     var navTransferEnabled = Boolean(
       hero &&
+      hero.querySelector('.hero-nav') &&
       window.matchMedia &&
       window.matchMedia('(min-width: 901px)').matches &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -298,7 +374,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var fnLinkEls = document.querySelectorAll('.fn-link[data-section]');
     var indicator = document.getElementById('fnIndicator');
-    var sections = ['inicio', 'servicios', 'proyectos', 'flipbook']
+    var sections = ['inicio', 'servicios', 'visualizacion', 'servicios-diseno', 'proyectos', 'flipbook']
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
 
@@ -333,6 +409,14 @@ document.addEventListener('DOMContentLoaded', function () {
       var projectsNavActive = projectsRect && projectsRect.top <= projectsNavCover && projectsRect.bottom > 0;
       floatingNav.classList.toggle('projects-section-active', Boolean(projectsNavActive));
       if (projectsSection) projectsSection.classList.toggle('projects-cover-active', Boolean(projectsNavActive));
+      var visualizationSection = document.getElementById('visualizacion');
+      var visualizationRect = visualizationSection && visualizationSection.getBoundingClientRect();
+      var visualizationNavActive = visualizationRect && visualizationRect.top <= projectsNavCover && visualizationRect.bottom > projectsNavCover;
+      floatingNav.classList.toggle('visualization-section-active', Boolean(visualizationNavActive));
+      floatingNav.classList.toggle('design-section-active', Boolean(projectsNavActive));
+      var sectionTitle = floatingNav.querySelector('.fn-section-title');
+      var nextTitle = projectsNavActive ? 'Diseño' : 'Visualización';
+      if (sectionTitle && sectionTitle.textContent !== nextTitle) sectionTitle.textContent = nextTitle;
     }
 
     var ticking = false;
@@ -352,30 +436,26 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    // Mejora progresiva: la composición se entiende y se puede recorrer sin GSAP.
-    // ScrollTrigger solo añade entradas suaves y una escala editorial muy sutil.
+    // La transición funciona como un destello visual breve antes de la galería.
+    // La galería conserva su lectura si GSAP no está disponible o hay movimiento reducido.
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion && window.gsap && window.ScrollTrigger) {
       window.gsap.registerPlugin(window.ScrollTrigger);
-      window.gsap.fromTo('#servicios .work-tile',
-        { y: 28, autoAlpha: 0.84 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: '#servicios .work-tiles', start: 'top 82%', once: true }
-        }
-      );
-      document.querySelectorAll('#proyectos .project-stage').forEach(function (stage) {
-        window.gsap.fromTo(stage, { y: 24, autoAlpha: 0.9 }, {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.75,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: stage, start: 'top 88%', once: true }
+      ['#servicios', '#servicios-diseno'].forEach(function (selector) {
+        var transitionFrames = document.querySelectorAll(selector + ' .transition-frames img');
+        window.gsap.fromTo(transitionFrames, { autoAlpha: 0, scale: 0.94, y: 18 }, {
+          autoAlpha: 0.82, scale: 1, y: 0, duration: 0.42, stagger: 0.055, ease: 'power2.out',
+          scrollTrigger: { trigger: selector, start: 'top 72%', toggleActions: 'restart none restart none' }
         });
+      });
+      window.gsap.fromTo('#visualizacion .visualization-card',
+        { y: 34, autoAlpha: 0.72 },
+        { y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.09, ease: 'power2.out',
+          scrollTrigger: { trigger: '#visualizacion .visualization-grid', start: 'top 76%', once: true } }
+      );
+      window.gsap.fromTo('#proyectos .design-card', { y: 30, autoAlpha: 0.72 }, {
+        y: 0, autoAlpha: 1, duration: 0.72, stagger: 0.085, ease: 'power2.out',
+        scrollTrigger: { trigger: '#proyectos .design-grid', start: 'top 76%', once: true }
       });
     }
     function onScroll() {
@@ -748,6 +828,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 });
+
 
 
 

@@ -5,58 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Restaurante Bahía — Jerónimo Nene Toro</title>
 <meta name="description" content="Diseño de espacios para el Restaurante Bahía. La galería reúne vistas de cabañas, habitación y vista aérea.">
-<link rel="stylesheet" href="../css/style.css?v=projects-hero-04">
+<link rel="stylesheet" href="../css/style.css?v=menu-fullscreen-04">
 </head>
 <body class="project-page work-menu-page project-detail-page">
 
 <!-- Nav flotante — igual que en inicio, visible desde el arranque en páginas interiores -->
-<nav class="floating-nav" id="floatingNav">
-  <a href="../index.html" class="fn-logo-link" aria-label="Jerónimo Nene Toro — Inicio">
-    <img src="../img/logo-nene.png" alt="Jerónimo Nene Toro" class="fn-logo" decoding="async" fetchpriority="low">
-  </a>
-  <div class="fn-links" id="fnLinks">
-    <a href="../index.html" class="fn-link">Inicio</a>
-    <button type="button" class="fn-link fn-menu-trigger" data-subnav="servicios" aria-expanded="false" aria-controls="fnSubnav">
-      <span>Servicios</span><span class="fn-plus" aria-hidden="true">+</span>
-    </button>
-    <button type="button" class="fn-link fn-menu-trigger" data-subnav="proyectos" aria-expanded="false" aria-controls="fnSubnav">
-      <span>Proyectos</span><span class="fn-plus" aria-hidden="true">+</span>
-    </button>
-    <a href="../index.html#flipbook" class="fn-link">Flipbook</a>
-  </div>
-  <a href="../contacto.html" class="fn-contact">Contacto</a>
-  <button class="fn-toggle" id="fnToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-</nav>
-<div class="fn-subnav" id="fnSubnav" aria-label="Enlaces de navegación" hidden>
-  <div class="fn-subnav-list" data-subnav-list="servicios" hidden>
-    <a href="../trabajo/visualizacion.html" class="fn-subnav-link">Visualización</a>
-    <a href="../trabajo/planos.html" class="fn-subnav-link">Planos</a>
-    <a href="../trabajo/diseno-interior.html" class="fn-subnav-link">Diseño interior</a>
-  </div>
-  <div class="fn-subnav-list" data-subnav-list="proyectos" hidden>
-    <a href="tayrona.html" class="fn-subnav-link">Pabellón Tayrona</a>
-    <a href="sol-fernandez.html" class="fn-subnav-link">Sol Fernández</a>
-    <a href="interwind.html" class="fn-subnav-link">Interwind</a>
-    <a href="genova.html" class="fn-subnav-link">Genova’s Habitability</a>
-    <a href="eneas-complex.html" class="fn-subnav-link">Enea’s Complex</a>
-    <a href="malicia-la-paz.html" class="fn-subnav-link">Malicia La Paz</a>
-  </div>
+<nav class="floating-nav visible" id="floatingNav" aria-label="Navegación principal"><a href="../index.html" class="fn-logo-link" aria-label="Jerónimo Nene Toro — Main"><img src="../img/logo-nene.png" alt="Jerónimo Nene Toro" class="fn-logo" decoding="async"></a><button class="fn-toggle" id="fnToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="portfolioMenu"><span class="fn-toggle-mark" aria-hidden="true">+</span></button></nav>
+<div class="portfolio-menu" id="portfolioMenu" hidden role="dialog" aria-modal="true" aria-labelledby="portfolioMenuTitle">
+  <svg class="menu-blueprint" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-80 190 130 70 318 112 498 42 650 95 852 28 1048 82 1270 20 1510 120M-70 220 140 100 328 142 508 72 660 125 862 58 1058 112 1280 50 1520 150M85 860 135 645 245 568 225 418 316 310 292 200 385 115M115 880 165 665 275 588 255 438 346 330 322 220 415 135M510 920 578 755 710 690 760 538 875 490 918 342 1070 290 1140 155M550 930 618 785 750 720 800 568 915 520 958 372 1110 320 1180 185M880 625h110v-78h104v78h105v104H880zM990 547V420h104v127M1094 651v-92h105M190 264v92m-46-46h92m-59-33 66 66m0-66-66 66"/><circle cx="202" cy="310" r="46"/><circle cx="202" cy="310" r="36"/><circle cx="285" cy="258" r="18"/><circle cx="285" cy="258" r="10"/><path d="M60 480h150v92H60zM80 500h110v52H80zM340 440h78v128h-78zM360 460h38v88h-38zM1190 440h160v160h-160zM1210 460h120v120h-120zM1250 460v120m40-120v120m-80-80h120m-120 40h120"/></g></svg>
+  <div class="portfolio-menu-inner"><header class="portfolio-menu-header"><a href="../index.html" class="menu-wordmark" aria-label="Jerónimo Nene Toro — Main"><span>JERÓNIMO</span><small>NENE TORO</small></a><div class="portfolio-menu-actions"><a href="../contacto.html" class="menu-contact">Contacto</a><button class="menu-close" id="menuClose" type="button" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button></div></header>
+  <div class="portfolio-menu-content"><h2 class="visually-hidden" id="portfolioMenuTitle">Menú principal</h2><nav class="menu-primary" aria-label="Secciones"><a href="../trabajo/visualizacion.html" class="menu-primary-link" data-menu-reveal><span>Visualización</span><span aria-hidden="true">+</span></a><a href="../trabajo/diseno.html" class="menu-primary-link" data-menu-reveal><span>Diseño</span><span aria-hidden="true">+</span></a><a href="../index.html#flipbook" class="menu-primary-link" data-menu-reveal><span>Flipbook</span><span aria-hidden="true">+</span></a></nav><div class="menu-projects" aria-label="Proyectos destacados"><a href="../proyectos/tayrona.html" class="menu-project-card" data-menu-reveal><img src="../img/tayrona-main.jpg" alt="Pabellón Tayrona" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Pabellón Tayrona</span><span aria-hidden="true">↗</span></span></a><a href="../proyectos/interwind.html" class="menu-project-card" data-menu-reveal><img src="../img/interwind-hero.jpg" alt="Pabellón Interwind" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Interwind</span><span aria-hidden="true">↗</span></span></a><a href="../proyectos/sol-fernandez.html" class="menu-project-card" data-menu-reveal><img src="../img/funcion-main.jpg" alt="Proyecto Sol Fernández" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Sol Fernández</span><span aria-hidden="true">↗</span></span></a></div></div><footer class="portfolio-menu-footer"><span>© 2026 Jerónimo Nene Toro</span><div class="menu-social-links"><a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:jernen302@gmail.com">Correo</a></div><span>Colombia</span></footer></div>
 </div>
 
+
 <main>
-  <section class="pd-hero" id="pdHero">
-    <img class="pd-hero-bg" src="../img/d1-restaurante-bahia-aerea.jpg" alt="Restaurante Bahía" fetchpriority="high">
-    <div class="pd-hero-overlay"></div>
-    <div class="pd-hero-content"><h1 class="pd-title pd-title--sans">Restaurante Bahía</h1><div class="pd-meta-row"><div class="pd-meta-item"><span class="pd-meta-label">Tipo</span><span class="pd-meta-value">Diseño arquitectónico</span></div><div class="pd-meta-item"><span class="pd-meta-label">Proyecto</span><span class="pd-meta-value">Restaurante Bahía</span></div></div></div>
-    <a href="#explicacion" class="hi-scroll" aria-label="Desplazarse hacia abajo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 9l7 7 7-7"/></svg></a>
-  </section>
-  <section class="pd-block" id="explicacion"><div class="wrap"><div class="pd-text reveal"><p>Diseño de espacios para el Restaurante Bahía. La galería reúne vistas de cabañas, habitación y vista aérea.</p></div></div></section>
-  <section class="pd-block project-new-gallery" id="galeria"><div class="wrap"><div class="project-image-grid">
-      <figure><img src="../img/d1-cabanas.jpg" alt="Restaurante Bahía — Cabañas" loading="lazy"><figcaption>Cabañas</figcaption></figure>
-      <figure><img src="../img/d1-habitacion.jpg" alt="Restaurante Bahía — Habitación" loading="lazy"><figcaption>Habitación</figcaption></figure>
-      <figure><img src="../img/d1-restaurante-bahia-aerea.jpg" alt="Restaurante Bahía — Vista aérea" loading="lazy"><figcaption>Vista aérea</figcaption></figure>
-  </div></div></section>
-</main><footer class="site-footer">
+<section class="pd-hero" id="pdHero"><img class="pd-hero-bg" src="../img/d1-restaurante-bahia-aerea.jpg" alt="Restaurante Bahía" fetchpriority="high"><div class="pd-hero-overlay"></div><div class="pd-hero-content"><h1 class="pd-title pd-title--sans">Restaurante Bahía</h1><div class="pd-meta-row"><div class="pd-meta-item"><span class="pd-meta-label">Tipo</span><span class="pd-meta-value">Diseño arquitectónico</span></div><div class="pd-meta-item"><span class="pd-meta-label">Proyecto</span><span class="pd-meta-value">Restaurante Bahía</span></div></div></div><a href="#explicacion" class="hi-scroll" aria-label="Desplazarse hacia abajo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a></section>
+<section class="pd-block" id="explicacion"><div class="wrap"><div class="pd-text reveal"><p>Diseño de espacios para el Restaurante Bahía. La galería reúne vistas de cabañas, habitación y vista aérea.</p></div></div></section>
+<section class="pd-block project-new-gallery" id="galeria"><div class="wrap"><div class="project-image-grid">
+<figure><img src="../img/d1-cabanas.jpg" alt="Restaurante Bahía — Cabañas" loading="lazy" decoding="async"><figcaption>Cabañas</figcaption></figure>
+<figure><img src="../img/d1-habitacion.jpg" alt="Restaurante Bahía — Habitación" loading="lazy" decoding="async"><figcaption>Habitación</figcaption></figure>
+<figure><img src="../img/d1-restaurante-bahia-aerea.jpg" alt="Restaurante Bahía — Vista aérea" loading="lazy" decoding="async"><figcaption>Vista aérea</figcaption></figure>
+</div></div></section>
+</main>
+<footer class="site-footer">
   <div class="wrap">
     <div class="footer-inner reveal">
       <div class="footer-top">
@@ -80,6 +51,9 @@
     </div>
   </div>
 </footer>
-<script src="../js/main.js?v=work-menu-07"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="../js/main.js?v=menu-fullscreen-04" defer></script>
 </body>
 </html>
+
