@@ -3,7 +3,7 @@
    1. Carga: ráfaga de fotos; la última se expande hasta el hero
    2. Hero: cambia de proyecto con el mismo gesto (sube desde abajo)
    3. Al bajar, el hero se encoge hasta ser la primera foto de la galería
-   4. La galería corre de lado; al final sube la página roja
+   4. La galería corre de lado; la última tarjeta es Contacto y crece hasta llenar la pantalla
    ============================================ */
 (function () {
   'use strict';
@@ -83,27 +83,29 @@
   hero.addEventListener('blur', function () { if (espera) espera.resume(); });
 
   /* ---------- Galería ---------- */
-  var tira = $('tira'), galeria = $('galeria'), pestanas = J.todos('.pestana'), fichas = J.todos('.ficha');
-  var g = null, ultimo = -1, centro = null;
+  var tira = $('tira'), galeria = $('galeria'), pestanas = J.todos('.pestana'), fichas = J.todos('.ficha:not(.fin)'), fin = $('fin');
+  var nombreHero = $('nombreHero'), g = null, ultimo = -1, centro = null;
 
   function activarGrupo(grupo) { pestanas.forEach(function (b) { b.classList.toggle('es-activa', b.dataset.grupo === grupo); b.setAttribute('aria-pressed', b.dataset.grupo === grupo); }); }
 
   function medir() {
-    var vw = raiz.clientWidth, vh = innerHeight, primera = fichas[0].offsetWidth, ult = fichas[fichas.length - 1].offsetWidth;
+    var vw = raiz.clientWidth, vh = innerHeight, primera = fichas[0].offsetWidth, ult = fin.offsetWidth;
     tira.style.paddingLeft = (vw - primera) / 2 + 'px';
     tira.style.paddingRight = (vw - ult) / 2 + 'px';
+    // S: encogimiento del hero, T: recorrido de la tira, R: pausa, C: crecimiento de Contacto
     g = { vw: vw, vh: vh, fx: escena.offsetLeft, fy: escena.offsetTop, fw: escena.offsetWidth, fh: escena.offsetHeight,
-      cw: primera, ch: tira.offsetHeight, cy: tira.offsetTop, S: vh, T: tira.scrollWidth - vw, R: vh * 0.3 };
+      cw: primera, ch: tira.offsetHeight, cy: tira.offsetTop, S: vh, T: tira.scrollWidth - vw, R: vh * 0.12, C: vh * 1.15 };
     g.x0 = (vw - primera) / 2;
-    fichas.forEach(function (f) { f._c = f.offsetLeft + f.offsetWidth / 2; f._foto = f.querySelector('.foto'); });
+    fichas.concat(fin).forEach(function (f) { f._c = f.offsetLeft + f.offsetWidth / 2; f._foto = f.querySelector('.foto'); });
     // Ancla del rótulo (abajo a la derecha) dentro del hero
     g.rx = rot.offsetLeft + rot.offsetWidth; g.ry = rot.offsetTop + rot.offsetHeight;
-    $('recorrido').style.height = vh + g.S + g.T + g.R + vh + 'px';
+    $('recorrido').style.height = Math.ceil(vh + g.S + g.T + g.R + g.C) + 'px';
     if (J.lenis) J.lenis.resize();
     ultimo = -1;
   }
   function yDe(ficha) { return g.S + J.limitar(ficha._c - g.vw / 2, 0, g.T); }
   J.finGaleria = function () { return g.S + g.T; };
+  J.finContacto = function () { return Math.ceil(g.S + g.T + g.R + g.C); };
 
   function pintar() {
     var y = J.lenis.scroll;
@@ -117,34 +119,45 @@
     var lado = (g.fw - w / s) / 2, izq = g.fx + (g.x0 - x - g.fx) * e, sup = g.fy + (g.cy - g.fy) * e;
     marco.style.clipPath = p ? 'inset(0px ' + lado + 'px)' : '';
     marco.style.transform = p ? 'translate3d(' + (izq - lado * s - g.fx) + 'px,' + (sup - g.fy) + 'px,0) scale(' + s + ')' : '';
-    // El rótulo va pegado a la esquina visible; solo cambia su margen
-    var mg = g.vw * 0.015, mx = g.fw - g.rx, my = g.fh - g.ry;
+    g.marco = { left: izq, right: izq + w, top: sup, bottom: sup + h };
+    // El rótulo amarillo es solo del hero: acompaña la esquina y se va
+    var mg = g.vw * 0.015, mx = g.fw - g.rx, my = g.fh - g.ry, op = J.limitar(1 - e * 2.6, 0, 1);
     var dx = izq + w - (mx + (mg - mx) * e) - g.fx - g.rx, dy = sup + h - (my + (mg - my) * e) - g.fy - g.ry;
     rot.style.transform = p ? 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + (1 - 0.26 * e) + ')' : '';
+    rot.style.opacity = velo.style.opacity = p ? op : '';
+    nombreHero.style.transform = 'translate3d(' + (izq + w / 2 - g.fx - g.fw / 2) + 'px,' + (sup + h / 2 - g.fy - g.fh / 2) + 'px,0)';
+    hero.classList.toggle('en-galeria', p > 0.98);
 
     // El resto de la tira entra desde la derecha
+    var corr = (1 - e) * g.vw * 0.62 - x;
     galeria.classList.toggle('a-la-vista', p > 0.001);
     galeria.classList.toggle('con-pestanas', p > 0.6);
     $('pie').classList.toggle('con-activo', p > 0.6);
     document.querySelector('.pie [data-ir=galeria]').toggleAttribute('aria-current', p > 0.6);
-    tira.style.transform = 'translate3d(' + ((1 - e) * g.vw * 0.62 - x) + 'px,0,0)';
+    tira.style.transform = 'translate3d(' + corr + 'px,0,0)';
 
     var cerca = null, dist = 1e9;
-    fichas.forEach(function (f, i) {
+    fichas.concat(fin).forEach(function (f, i) {
       var d = (f._c - x - g.vw / 2) / g.vw;
-      if (Math.abs(d) < 1.2 && i) f._foto.style.transform = 'translate3d(' + -J.limitar(d, -1, 1) * 7 + '%,0,0)';
+      if (f._foto && i && Math.abs(d) < 1.2) f._foto.style.transform = 'translate3d(' + -J.limitar(d, -1, 1) * 7 + '%,0,0)';
       if (Math.abs(d) < dist) { dist = Math.abs(d); cerca = f; }
     });
     if (cerca !== centro) {
       if (centro) centro.classList.remove('al-centro');
       cerca.classList.add('al-centro');
-      rot.classList.toggle('fuera', cerca !== fichas[0]);
-      velo.style.opacity = '';
+      hero.classList.toggle('al-centro', cerca === fichas[0]);
       activarGrupo(cerca.dataset.cat);
       centro = cerca;
     }
     J.avance(x / g.T);
-    J.progresoContacto(J.limitar((y - g.S - g.T - g.R) / g.vh, 0, 1));
+
+    // Contacto: la última tarjeta crece hasta ser la página
+    var cx = fin.offsetLeft + corr;
+    if (p < 1 || cx > g.vw) J.tarjetaContacto(null);
+    else {
+      var c = J.limitar((y - g.S - g.T - g.R) / (g.C - 2), 0, 1), k = 0.5 - Math.cos(Math.PI * c) / 2, s0 = g.ch / g.vh;
+      J.tarjetaContacto({ x: cx * (1 - k), y: g.cy * (1 - k), s: s0 + (1 - s0) * k, e: k });
+    }
   }
 
   function irAGaleria(directo) {
@@ -167,6 +180,13 @@
     b.addEventListener('click', function () { irAFicha(fichas.filter(function (f) { return f.dataset.cat === b.dataset.grupo; })[0]); });
   });
 
+  // Foto y recorte visible de una ficha (la primera es el propio hero)
+  function fotoDe(f) {
+    if (J.horizontal && !g.marco) pintar();   // se acaba de volver a medir
+    if (f === fichas[0] && J.horizontal) return { img: imagen(document.querySelector('.lamina.es-activa[style*="z-index: 3"]') || laminas[actual]), rect: g.marco, nodo: hero };
+    var a = f.querySelector('.tarjeta'), foto = f.querySelector('.foto');
+    return { img: a.querySelector('img'), rect: (J.horizontal ? a : foto).getBoundingClientRect(), nodo: a };
+  }
   // Abrir proyecto: la foto crece hasta la portada
   function abrir(e, img, rect, href) {
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -175,15 +195,14 @@
   }
   fichas.forEach(function (f, i) {
     var a = f.querySelector('.tarjeta');
-    a.addEventListener('click', function (e) { abrir(e, a.querySelector('img'), a.getBoundingClientRect(), a.href); });
+    a.addEventListener('click', function (e) { var d = fotoDe(f); abrir(e, d.img, d.rect, a.href); });
     if (J.horizontal && i) a.addEventListener('focus', function () { if (a.matches(':focus-visible')) irAFicha(f); });
   });
   hero.addEventListener('click', function (e) {
-    var b = marco.getBoundingClientRect(), r = { top: b.top, bottom: b.bottom, left: b.left, right: b.right };
-    var c = /inset\(0px ([\d.]+)px/.exec(marco.style.clipPath);
-    if (c) { var q = c[1] * b.width / g.fw; r.left += q; r.right -= q; }
-    abrir(e, imagen(document.querySelector('.lamina.es-activa[style*="z-index: 3"]') || laminas[actual]), r, hero.href);
+    var d = J.horizontal ? fotoDe(fichas[0]) : { img: imagen(laminas[actual]), rect: marco.getBoundingClientRect() };
+    abrir(e, d.img, d.rect, hero.href);
   });
+  fin.firstElementChild.addEventListener('focus', function (e) { if (e.target.matches(':focus-visible')) J.irAY(J.finGaleria()); });
 
   if (J.horizontal) {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -196,8 +215,8 @@
       if (!d || e.target.closest('input,textarea') || $('principal').inert) return;
       e.preventDefault();
       if (J.lenis.targetScroll < g.S - 2) { if (d > 0) irAGaleria(); return; }
-      var i = fichas.indexOf(centro) + d;
-      if (i < 0) J.irAY(0); else if (fichas[i]) irAFicha(fichas[i]); else J.irAY(g.S + g.T + g.R + g.vh);
+      var i = centro === fin ? fichas.length + d : fichas.indexOf(centro) + d;
+      if (i < 0) J.irAY(0); else if (fichas[i]) irAFicha(fichas[i]); else J.irAY(i === fichas.length ? J.finGaleria() : J.finContacto());
     });
   } else {
     // En vertical la pestaña activa depende de la foto que cruza el centro
@@ -208,16 +227,53 @@
     }).observe(hero);
   }
 
-  // Dónde empezar: enlace directo o regreso con el botón atrás
+  /* ---------- Llegar desde otra página ---------- */
+  // Dónde empezar. Devuelve la ficha del proyecto del que se vuelve, si aplica.
   function ubicar() {
-    var h = location.hash.slice(1), f = h.indexOf('p-') === 0 && $(h), tipo = '';
+    var h = location.hash.slice(1), tipo = '', desde = J.leer('jnt-desde'), f = h.indexOf('p-') === 0 && $(h);
     try { tipo = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
-    if (tipo === 'back_forward' && J.horizontal) J.irAY(+J.leer('jnt-y') || 0, true);
+    J.guardar('jnt-desde', '');
+    var vuelve = (h === 'galeria' || tipo === 'back_forward') && desde && $('p-' + desde);
+    if (vuelve || f) irAFicha(vuelve || f, true);
     else if (h === 'galeria') irAGaleria(true);
-    else if (f) irAFicha(f, true);
+    else if (tipo === 'back_forward' && J.horizontal) J.irAY(+J.leer('jnt-y') || 0, true);
     if (J.horizontal) pintar();
+    return vuelve || null;
   }
   addEventListener('pagehide', function () { J.guardar('jnt-y', scrollY); });
+
+  // Las fotos suben desde abajo, recortadas por la franja: el mismo gesto de la carga.
+  // Si se vuelve de un proyecto con la portada a la vista, esa foto se encoge hasta su lugar.
+  function entrar(vuelve) {
+    if (J.horizontal) pintar();
+    var viaja = vuelve && J.leer('jnt-portada') ? fotoDe(vuelve) : null;
+    if (viaja && !viaja.img.naturalWidth) viaja = null;
+    if (viaja) {
+      viaja.nodo.style.visibility = 'hidden';
+      J.volverConFoto(viaja.img, viaja.rect, function () { viaja.nodo.style.visibility = ''; });
+    }
+    if (!J.horizontal) { gsap.from('#principal', { opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'opacity' }); return; }
+    var abajo = J.lenis.scroll >= g.S - 2, alto = abajo ? g.ch : g.fh, arr = abajo ? g.cy - g.fy : 0;
+    var suben = [hero].concat(fichas.slice(1).map(function (f) { return f.firstElementChild; })).filter(function (n, i) {
+      if (viaja && n === viaja.nodo) return false;
+      var r = i ? n.getBoundingClientRect() : g.marco;
+      return r.right > 0 && r.left < g.vw && (abajo || !i);
+    });
+    escena.style.clipPath = 'inset(' + arr + 'px -' + g.vw + 'px ' + (g.fh - arr - alto) + 'px)';
+    tira.style.clipPath = 'inset(0px)';
+    gsap.fromTo(suben, { y: alto * 1.02 }, { y: 0, duration: 1.25, ease: 'expo.out', stagger: 0.09, delay: viaja ? 0.45 : 0.08, clearProps: 'transform',
+      onComplete: function () { escena.style.clipPath = tira.style.clipPath = ''; } });
+    if (!suben.length) escena.style.clipPath = tira.style.clipPath = '';
+    var con = document.querySelector('.contacto.activo');
+    if (con) gsap.from(con, { opacity: 0, duration: 0.6, delay: 0.5, clearProps: 'opacity' });
+    if (abajo) { galeria.classList.remove('con-pestanas'); setTimeout(function () { galeria.classList.add('con-pestanas'); }, viaja ? 600 : 250); }
+  }
+  // Regreso con el botón atrás cuando el navegador conservó la página
+  J.alVolver = function () {
+    var d = J.leer('jnt-desde'), f = d && $('p-' + d); J.guardar('jnt-desde', '');
+    if (f && J.horizontal && J.lenis.scroll >= g.S - 2) { irAFicha(f, true); pintar(); } else f = null;
+    if (!J.quieto) entrar(f);
+  };
 
   /* ---------- Carga ---------- */
   function medirTarjeta() {
@@ -236,7 +292,8 @@
 
   function cargaCompleta() {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    scrollTo(0, 0);
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    J.irAY(0, true); scrollTo(0, 0); J.guardar('jnt-desde', '');
     if (J.lenis) J.lenis.stop();
     var fotos = RAFAGA.map(function (n) {
       var i = new Image(); i.alt = ''; i.src = 'img/reel/' + n + '.webp'; rafaga.appendChild(i); return i;
@@ -290,7 +347,7 @@
         gsap.set(velo, { clearProps: 'all' });
         raiz.classList.remove('con-intro');
         rafaga.textContent = '';
-        J.guardar('jnt-intro', '1'); J.guardar('jnt-dentro', '1');
+        J.guardar('jnt-dentro', '1');
         if (J.horizontal) medir();
         if (J.lenis) J.lenis.start();
         arrancarHero();
@@ -300,8 +357,17 @@
 
   if (J.quieto) { ubicar(); return; }
   if (raiz.classList.contains('con-intro')) { cargaCompleta(); return; }
-  ubicar();
-  J.entrada();
-  gsap.from('#principal', { opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'opacity' });
-  arrancarHero();
+  var vuelve = ubicar();
+  // Que las fotos visibles estén listas antes de moverlas
+  var visibles = vuelve ? [fotoDe(vuelve).img] : [];
+  if (J.horizontal && J.lenis.scroll > 4) fichas.slice(1).forEach(function (f) {
+    var r = f.getBoundingClientRect(); if (r.right > 0 && r.left < g.vw) visibles.push(f.querySelector('img'));
+  });
+  visibles.push(imagen(laminas[0]));
+  visibles.forEach(function (i) { i.loading = 'eager'; });
+  J.conLimite(Promise.all(visibles.map(J.lista)), 1500).then(function () {
+    J.entrada();
+    entrar(vuelve);
+    arrancarHero();
+  });
 })();

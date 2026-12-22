@@ -46,7 +46,12 @@
   });
 
   J.entrada();
-  if (!J.quieto && !document.documentElement.classList.contains('desde-foto'))
-    gsap.from('#portada', { opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'opacity' });
+  if (!J.quieto && !document.documentElement.classList.contains('desde-foto')) J.descubrir($('portada'), 1.2, 0.05);
   if (!J.quieto) gsap.fromTo('#portada img', { scale: 1 }, { scale: 1.04, duration: 9, ease: 'sine.out' });
+
+  // Para que la galería sepa de dónde vuelve y si la portada estaba a la vista
+  addEventListener('pagehide', function () {
+    J.guardar('jnt-desde', location.pathname.split('/').pop().replace('.html', ''));
+    J.guardar('jnt-portada', (J.horizontal ? J.lenis.scroll < innerWidth * 0.4 : scrollY < 200) ? '1' : '');
+  });
 })();

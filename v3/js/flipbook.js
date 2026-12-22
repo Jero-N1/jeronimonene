@@ -34,6 +34,7 @@
   }
   pf.on('flip', function (e) { pintar(e.data); });
   pintar(0);
+  if (!J.quieto) gsap.from(caja, { y: innerHeight * 0.9, duration: 1.35, delay: 0.1, ease: 'expo.out', clearProps: 'transform' });
   function pasar(d) {
     var p = pf.getCurrentPageIndex();
     if (d > 0 ? p >= TOTAL - 1 : p <= 0) return;

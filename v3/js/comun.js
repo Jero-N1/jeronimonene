@@ -23,7 +23,7 @@
   J.limitar = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   // El diseño cambia de lateral a vertical: se recarga para medir desde cero
-  ['(min-width: 900px) and (min-height: 480px)', '(prefers-reduced-motion: reduce)'].forEach(function (m) {
+  ['(min-width: 900px) and (min-height: 560px)', '(prefers-reduced-motion: reduce)'].forEach(function (m) {
     matchMedia(m).addEventListener('change', function () { location.reload(); });
   });
 
@@ -76,11 +76,13 @@
   J.ponerIdioma(J.idioma);
 
   /* ---------- Contacto ----------
-     Panel que sube desde abajo. Lo mueven dos cosas: el clic en CONTACTO
-     y, en la home de escritorio, el final del recorrido de la galería. */
-  var panel = $('contacto'), cerrar = $('cerrarContacto');
+     Una sola página roja con dos formas de llegar:
+     - clic en CONTACTO: crece desde esa palabra
+     - final de la galería (home de escritorio): es la última tarjeta y crece con el scroll */
+  var panel = $('contacto'), cerrar = $('cerrarContacto'), titulo = $('contactoTitulo');
   var enFlujo = esHome && !horizontal;       // en celular es la última sección de la home
-  var pos = { clic: 0, scroll: 0 }, letrasFuera = false, foco = null, resto = [$('barra'), $('principal'), $('pie')];
+  var clic = 0, tarjeta = null, origen = null, foco = null, completo = false, letrasFuera = false, centrado = 0;
+  var resto = [$('barra'), $('principal'), $('pie')];
   if (!enFlujo) panel.classList.add('panel');
 
   function letras(mostrar) {
@@ -91,51 +93,108 @@
     if (mostrar) gsap.to(l, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.025 });
     else gsap.set(l, { yPercent: 115 });
   }
+  function medirContacto() { centrado = panel.offsetHeight / 2 - (titulo.offsetTop + titulo.offsetHeight / 2); }
   function pintarPanel() {
-    var p = Math.max(pos.clic, pos.scroll);
-    panel.style.transform = 'translateY(' + (1 - p) * 100 + '%)';
-    panel.classList.toggle('activo', p > 0.001);
-    panel.inert = p < 0.5;
-    if (p > 0.45) letras(true); else if (p < 0.05) letras(false);
+    var visible = clic > 0 || !!tarjeta, e = clic > 0 ? clic : tarjeta ? tarjeta.e : 0, st = panel.style;
+    if (clic > 0) {
+      var q = 1 - clic;
+      st.transform = ''; titulo.style.transform = '';
+      st.clipPath = q ? 'inset(' + origen.t * q + 'px ' + origen.d * q + 'px ' + origen.b * q + 'px ' + origen.i * q + 'px)' : '';
+    } else if (tarjeta) {
+      st.clipPath = '';
+      st.transform = e < 1 ? 'translate3d(' + tarjeta.x + 'px,' + tarjeta.y + 'px,0) scale(' + tarjeta.s + ')' : '';
+      titulo.style.transform = 'translateY(' + centrado * (1 - e) + 'px)';   // de tarjeta: solo el título, centrado
+    }
+    panel.classList.toggle('activo', visible);
+    letras(clic > 0 ? clic > 0.35 : visible);
+    panel.classList.toggle('dibujado', e > 0.72);
+    var ahora = e > 0.985;
+    if (ahora !== completo || panel.inert === undefined) {
+      completo = ahora;
+      panel.classList.toggle('completo', completo);
+      resto.forEach(function (r) { r.inert = completo; });
+    }
+    panel.inert = !completo;
   }
-  J.progresoContacto = function (c) { if (c !== pos.scroll) { pos.scroll = c; pintarPanel(); } };
+  // La home avisa dónde va la tarjeta: {x, y, s: escala, e: avance 0-1} o null
+  J.tarjetaContacto = function (t) { tarjeta = t; if (!clic) pintarPanel(); };
+  J.medirContacto = medirContacto;
 
-  J.abrirContacto = function () {
+  J.abrirContacto = function (desde) {
     if (enFlujo) { J.irAY(panel.offsetTop); return; }
-    if (pos.clic === 1) return;
+    if (tarjeta && J.finContacto) { J.irAY(J.finContacto()); return; }   // ya se ve la tarjeta: que crezca
+    if (clic) return;
     foco = document.activeElement;
-    resto.forEach(function (r) { r.inert = true; });
+    var r = (desde && desde.getBoundingClientRect ? desde : document.querySelector('.barra [data-contacto]')).getBoundingClientRect();
+    origen = { t: r.top, d: innerWidth - r.right, b: innerHeight - r.bottom, i: r.left };
     if (J.lenis) J.lenis.stop();
-    gsap.to(pos, { clic: 1, duration: quieto ? 0 : 1.1, ease: 'expo.inOut', overwrite: true, onUpdate: pintarPanel,
-      onComplete: function () { pintarPanel(); cerrar.focus({ preventScroll: true }); } });
+    animarClic(1, function () { cerrar.focus({ preventScroll: true }); });
   };
-  J.cerrarContacto = function () {
-    if (enFlujo) { J.irAY(0); return; }
-    resto.forEach(function (r) { r.inert = false; });
-    if (J.lenis) J.lenis.start();
-    if (location.hash === '#contacto') history.replaceState(null, '', location.pathname + location.search);
-    if (pos.scroll > 0 && J.finGaleria) J.irAY(J.finGaleria());
-    gsap.to(pos, { clic: 0, duration: quieto ? 0 : 0.9, ease: 'expo.inOut', overwrite: true, onUpdate: pintarPanel, onComplete: pintarPanel });
-    if (foco && foco.focus) foco.focus({ preventScroll: true });
-    foco = null;
-  };
-  if (!enFlujo) pintarPanel();
-  if (enFlujo && !quieto) {
-    letras(false);
-    new IntersectionObserver(function (e) { letras(e[0].isIntersecting); }, { threshold: 0.25 }).observe(panel);
+  function animarClic(a, fin) {
+    var p = { v: clic };
+    gsap.to(p, { v: a, duration: quieto ? 0 : 1.15, ease: 'expo.inOut', onUpdate: function () { clic = p.v; pintarPanel(); },
+      onComplete: function () { clic = a; pintarPanel(); if (fin) fin(); } });
   }
-  cerrar.addEventListener('click', J.cerrarContacto);
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !enFlujo && Math.max(pos.clic, pos.scroll) > 0.5) J.cerrarContacto(); });
-  todos('[data-contacto]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); J.abrirContacto(); }); });
-  if (location.hash === '#contacto') setTimeout(J.abrirContacto, 300);
+  J.cerrarContacto = function () {
+    if (!clic) { if (tarjeta && J.finGaleria) J.irAY(J.finGaleria()); return; }
+    if (location.hash === '#contacto') history.replaceState(null, '', location.pathname + location.search);
+    animarClic(0, function () {
+      if (J.lenis) J.lenis.start();
+      if (foco && foco.focus) foco.focus({ preventScroll: true });
+      foco = null;
+    });
+  };
+  if (enFlujo) {
+    if (!quieto) {
+      letras(false);
+      new IntersectionObserver(function (e) { letras(e[0].isIntersecting); panel.classList.toggle('dibujado', e[0].isIntersecting); }, { rootMargin: '0px 0px -30% 0px' }).observe(panel);
+      // En celular también se ensancha hasta los bordes al llegar
+      var ensanchar = function () {
+        var q = J.limitar(panel.getBoundingClientRect().top / innerHeight, 0, 1);
+        panel.style.clipPath = 'inset(0px ' + 16 * q + 'px)';
+      };
+      addEventListener('scroll', ensanchar, { passive: true }); ensanchar();
+    }
+  } else {
+    letras(false); medirContacto(); pintarPanel();
+    addEventListener('resize', medirContacto); document.fonts.ready.then(medirContacto);
+    document.addEventListener('idioma', function () { letrasFuera = false; if (!completo) letras(false); });
+  }
+  cerrar.addEventListener('click', function () { J.cerrarContacto(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && completo) J.cerrarContacto(); });
+  todos('[data-contacto]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); J.abrirContacto(a); }); });
+  if (location.hash === '#contacto' && !raiz.classList.contains('con-intro')) setTimeout(J.abrirContacto, 500);
 
-  // Sin servidor: el formulario arma el correo en la aplicación de quien escribe
-  $('formulario').addEventListener('submit', function (e) {
+  /* ---------- Formulario ----------
+     FormSubmit reenvía cada mensaje a tu correo, sin servidor propio.
+     El primer envío desde el sitio llega como un correo de activación. */
+  var form = $('formulario'), enviarTexto = $('enviarTexto'), aviso = $('aviso'), DESTINO = 'jernen302@gmail.com';
+  var TXT = {
+    es: { enviar: 'ENVIAR', enviando: 'ENVIANDO', enviado: 'ENVIADO', ok: 'Gracias. Te respondo pronto.', mal: 'No se pudo enviar. Escríbeme a ' },
+    en: { enviar: 'SEND', enviando: 'SENDING', enviado: 'SENT', ok: 'Thank you. I’ll reply soon.', mal: 'It could not be sent. Write to ' }
+  };
+  function estado(k) { enviarTexto.textContent = TXT[J.idioma][k]; }
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = e.target.elements;
-    location.href = 'mailto:jernen302@gmail.com?subject=' + encodeURIComponent('Proyecto — ' + f.nombre.value) +
-      '&body=' + encodeURIComponent(f.mensaje.value + '\n\n' + f.nombre.value + '\n' + f.correo.value);
-    $('aviso').hidden = false;
+    var f = form.elements, boton = form.querySelector('[type=submit]');
+    if (f._honey.value) return;
+    var servicios = todos('[name=servicio]:checked', form).map(function (c) { return c.value; }).join(', ');
+    boton.disabled = true; estado('enviando'); aviso.textContent = '';
+    fetch('https://formsubmit.co/ajax/' + DESTINO, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, Servicio: servicios || 'Sin especificar', Mensaje: f.message.value, _subject: 'Portafolio: mensaje de ' + f.name.value, _template: 'table' })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (String(d.success) !== 'true') throw new Error(d.message);
+      form.reset(); estado('enviado'); aviso.textContent = TXT[J.idioma].ok;
+      setTimeout(function () { estado('enviar'); boton.disabled = false; }, 6000);
+    }).catch(function () {
+      // Lo escrito se conserva y queda el correo directo como alternativa
+      estado('enviar'); boton.disabled = false;
+      aviso.textContent = TXT[J.idioma].mal;
+      var a = document.createElement('a'); a.textContent = DESTINO;
+      a.href = 'mailto:' + DESTINO + '?subject=' + encodeURIComponent('Proyecto: ' + f.name.value) + '&body=' + encodeURIComponent((servicios ? servicios + '\n\n' : '') + f.message.value);
+      aviso.appendChild(a);
+    });
   });
 
   /* ---------- Transiciones entre páginas ---------- */
@@ -160,36 +219,48 @@
     var w = b.width / b.height > r ? b.width : b.height * r, h = w / r;
     return { x: b.left + (b.width - w) / 2, y: b.top + (b.height - h) / 2, w: w, h: h };
   }
-  // Salida con foto: la imagen crece hasta la portada de la página siguiente
-  J.salirConFoto = function (img, marco, href) {
-    if (saliendo) return;
-    if (quieto || !img.naturalWidth) { J.salir(href); return; }
-    saliendo = true;
-    var viaje = document.createElement('div'), cubre = document.createElement('div');
-    viaje.className = 'viaje'; cubre.className = 'cubre';
-    var copia = new Image(), grande = new Image();
-    copia.src = img.currentSrc || img.src; grande.src = img.src;
-    var a = fotoCompleta(img);
-    viaje.appendChild(copia); document.body.append(cubre, viaje);
-    var v = viaje.getBoundingClientRect(), r = a.w / a.h;
+  // Foto que viaja entre su tarjeta y la portada del proyecto. p: 0 = tarjeta, 1 = portada
+  function montarViaje(img, marco) {
+    var viaje = document.createElement('div'), copia = new Image();
+    viaje.className = 'viaje'; copia.src = img.currentSrc || img.src;
+    var a = fotoCompleta(img), r = a.w / a.h;
+    viaje.appendChild(copia); document.body.appendChild(viaje);
+    var v = viaje.getBoundingClientRect();
     var fw = v.width / v.height > r ? v.width : v.height * r, fh = fw / r;
     var b = { x: (v.width - fw) / 2, y: (v.height - fh) / 2 };
     copia.style.width = fw + 'px'; copia.style.height = fh + 'px';
     var de = { t: marco.top - v.top, d: v.right - marco.right, a: v.bottom - marco.bottom, i: marco.left - v.left };
-    var p = { v: 0 };
-    function pintar() {
-      var q = 1 - p.v, s = (a.w / fw) * q + p.v;
+    return { nodo: viaje, pintar: function (p) {
+      var q = 1 - p, s = (a.w / fw) * q + p;
       viaje.style.clipPath = 'inset(' + de.t * q + 'px ' + de.d * q + 'px ' + de.a * q + 'px ' + de.i * q + 'px)';
-      copia.style.transform = 'translate(' + ((a.x - v.left) * q + b.x * p.v) + 'px,' + ((a.y - v.top) * q + b.y * p.v) + 'px) scale(' + s + ')';
-    }
-    pintar();
+      copia.style.transform = 'translate(' + ((a.x - v.left) * q + b.x * p) + 'px,' + ((a.y - v.top) * q + b.y * p) + 'px) scale(' + s + ')';
+    } };
+  }
+  // Ida: la imagen crece hasta la portada de la página siguiente
+  J.salirConFoto = function (img, marco, href) {
+    if (saliendo) return;
+    if (quieto || !img.naturalWidth) { J.salir(href); return; }
+    saliendo = true;
+    var cubre = document.createElement('div'), grande = new Image(), p = { v: 0 };
+    cubre.className = 'cubre'; document.body.appendChild(cubre); grande.src = img.src;
+    var viaje = montarViaje(img, marco); viaje.pintar(0);
     if (J.lenis) J.lenis.stop();
     gsap.to(cubre, { opacity: 1, duration: 0.45, ease: 'power1.out' });
-    var llegada = new Promise(function (ok) { gsap.to(p, { v: 1, duration: 1.05, ease: 'expo.inOut', onUpdate: pintar, onComplete: ok }); });
+    var llegada = new Promise(function (ok) { gsap.to(p, { v: 1, duration: 1.05, ease: 'expo.inOut', onUpdate: function () { viaje.pintar(p.v); }, onComplete: ok }); });
     J.guardar('jnt-paso', href.split('/').pop());
     Promise.all([llegada, J.conLimite(J.lista(grande), 2500)]).then(function () { location.href = href; });
   };
-  addEventListener('pageshow', function (e) { if (e.persisted) { limpiarSalida(); if (J.lenis) J.lenis.start(); } });
+  // Vuelta: la portada se encoge hasta su tarjeta
+  J.volverConFoto = function (img, marco, fin) {
+    var viaje = montarViaje(img, marco), p = { v: 1 }; viaje.pintar(1);
+    gsap.to(p, { v: 0, duration: 1.15, ease: 'expo.inOut', onUpdate: function () { viaje.pintar(p.v); }, onComplete: function () { fin(); viaje.nodo.remove(); } });
+  };
+  // Descubre un bloque de abajo hacia arriba
+  J.descubrir = function (el, dur, retraso) {
+    var p = { v: 1 }; el.style.clipPath = 'inset(100% 0px 0px)';
+    gsap.to(p, { v: 0, duration: dur || 1.2, delay: retraso || 0, ease: 'expo.inOut', onUpdate: function () { el.style.clipPath = 'inset(' + p.v * 100 + '% 0px 0px)'; }, onComplete: function () { el.style.clipPath = ''; } });
+  };
+  addEventListener('pageshow', function (e) { if (e.persisted) { limpiarSalida(); if (J.lenis) J.lenis.start(); if (J.alVolver) J.alVolver(); } });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
@@ -222,18 +293,16 @@
   };
   J.avance = function (p) { var a = $('avance'); if (a) a.style.transform = 'scaleX(' + p + ')'; };
 
-  /* Fotos que se descubren al bajar (flujo vertical) */
-  if (!quieto && !horizontal) {
+  /* Fotos y textos que entran durante el recorrido (lateral o vertical) */
+  if (!quieto) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (x) { if (x.isIntersecting) { x.target.firstElementChild.classList.add('visto'); io.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -12% 0px' });
+      es.forEach(function (x) { if (x.isIntersecting) { (x.target._ver || x.target).classList.add('visto'); io.unobserve(x.target); } });
+    }, { rootMargin: horizontal ? '0px -7% 0px 0px' : '0px 0px -12% 0px' });
     // Se observa el contenedor: un elemento recortado por completo no se cruza con nada
-    todos('.tarjeta,.cuadro .foto,.siguiente .foto').forEach(function (f) {
-      var dentro = f.classList.contains('foto') ? f.firstElementChild : f.querySelector('.foto');
-      if (f.classList.contains('foto')) { var s = document.createElement('span'); s.style.cssText = 'display:block;height:100%;overflow:hidden'; f.insertBefore(s, dentro); s.appendChild(dentro); dentro = s; }
-      dentro.classList.add('por-ver');
-      if (f.firstElementChild !== dentro) f.insertBefore(dentro, f.firstElementChild);
-      io.observe(f);
+    todos((horizontal ? '' : '.tarjeta .foto,') + '.cuadro .foto,.apoyo,.siguiente .foto').forEach(function (f) {
+      var s = document.createElement('span'); s.className = 'por-ver'; s.style.cssText = 'display:block;height:100%;overflow:hidden';
+      s.appendChild(f.firstElementChild); f.appendChild(s); f._ver = s; io.observe(f);
     });
+    todos('.bloque > h1,.bloque > .datos,.bloque > p,.cuadro figcaption,.sig-texto').forEach(function (n) { n.classList.add('sube'); io.observe(n); });
   }
 })();

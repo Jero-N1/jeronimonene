@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex"><!-- quitar al reemplazar el sitio actual -->
 <link rel="preload" href="../fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/v3.css?v=5eef60c3">
+<link rel="stylesheet" href="../css/v3.css?v=507f8e2b">
 <script>
 (function (d) {
   var c = d.classList, q = function (m) { return matchMedia(m).matches; };
   c.add('js');
   if (q('(prefers-reduced-motion: reduce)')) c.add('quieto');
-  else if (q('(min-width: 900px) and (min-height: 480px)')) c.add('horizontal');
+  else if (q('(min-width: 900px) and (min-height: 560px)')) c.add('horizontal');
   try { if (sessionStorage.getItem('jnt-paso') === location.pathname.split('/').pop()) c.add('desde-foto'); sessionStorage.removeItem('jnt-paso'); } catch (e) {}
   if (!c.contains('quieto')) c.add('con-entrada');
 })(document.documentElement);
@@ -53,29 +53,37 @@
   <span class="idiomas mascara"><span data-ui><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></span>
 </footer>
 
-<section class="contacto" id="contacto" aria-labelledby="contactoTitulo" data-lenis-prevent>
-  <button class="cerrar" type="button" id="cerrarContacto" aria-label="Cerrar contacto" data-en-label="Close contact"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M1 1 39 39M39 1 1 39"/></svg></button>
-  <p class="c-marca"><b>JERÓNIMO</b> NENE TORO</p>
+<section class="contacto" id="contacto" aria-labelledby="contactoTitulo">
+  <div class="c-barra">
+    <p class="c-marca"><b>JERÓNIMO</b> NENE TORO</p>
+    <button class="cerrar enlace" type="button" id="cerrarContacto"><span class="mascara"><span class="rodillo" data-texto="CERRAR" data-en="CLOSE">CERRAR</span></span></button>
+  </div>
   <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
-  <form class="c-form" id="formulario" action="mailto:jernen302@gmail.com" method="post" enctype="text/plain">
-    <div class="campo campo-nombre"><label for="c-nombre" data-en="NAME">NOMBRE</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required></div>
-    <div class="campo campo-correo"><label for="c-correo" data-en="EMAIL">CORREO</label><input id="c-correo" name="correo" type="email" autocomplete="email" required></div>
-    <div class="campo campo-mensaje"><label for="c-mensaje" data-en="TELL ME ABOUT YOUR PROJECT">CUÉNTAME TU PROYECTO</label><textarea id="c-mensaje" name="mensaje" rows="1" required></textarea></div>
-    <button class="c-enviar" type="submit"><span data-en="SEND">ENVIAR</span></button>
-    <p class="c-aviso" id="aviso" role="status" hidden><span data-en="Your mail app should be open with the message ready. If not, write to jernen302@gmail.com.">Se abrió tu aplicación de correo con el mensaje listo. Si no, escríbeme a jernen302@gmail.com.</span></p>
+  <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
+    <div class="celda c-campo c-mitad" style="--i:4"><label for="c-nombre" data-en="NAME">NOMBRE</label><input id="c-nombre" name="name" type="text" autocomplete="name" required></div>
+    <div class="celda c-campo c-mitad" style="--i:5"><label for="c-correo" data-en="EMAIL">CORREO</label><input id="c-correo" name="email" type="email" autocomplete="email" required></div>
+    <fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
+    <div class="celda c-rotulo" style="--i:6"><span data-en="SERVICE">SERVICIO</span><small data-en="Optional, one or more">Opcional, uno o varios</small></div>
+    <label class="celda c-opcion" style="--i:1"><input type="checkbox" name="servicio" value="Diseño"><span class="marca-x" aria-hidden="true"></span><span data-en="DESIGN">DISEÑO</span></label>
+    <label class="celda c-opcion" style="--i:2"><input type="checkbox" name="servicio" value="Planimetría"><span class="marca-x" aria-hidden="true"></span><span data-en="DRAWINGS">PLANIMETRÍA</span></label>
+    <label class="celda c-opcion" style="--i:3"><input type="checkbox" name="servicio" value="Visualización"><span class="marca-x" aria-hidden="true"></span><span data-en="VISUALIZATION">VISUALIZACIÓN</span></label>
+    </fieldset>
+    <div class="celda c-campo c-mensaje" style="--i:7"><label for="c-mensaje" data-en="TELL ME ABOUT YOUR PROJECT">CUÉNTAME TU PROYECTO</label><textarea id="c-mensaje" name="message" rows="2" required></textarea></div>
+    <button class="celda c-enviar" style="--i:8" type="submit"><span id="enviarTexto" data-en="SEND">ENVIAR</span></button>
+    <input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   </form>
-  <nav class="c-redes" aria-label="Redes">
-    <a href="https://instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a>
-    <a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener">LINKEDIN</a>
-    <a href="https://www.behance.net/jernimonenetoro" target="_blank" rel="noopener">BEHANCE</a>
-  </nav>
-  <a class="c-correo" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a>
-  <p class="c-pie idiomas">© 2026 <span><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></p>
+  <nav class="cajetin c-redes" aria-label="Redes y correo">
+    <a class="celda c-red" style="--i:9" href="https://instagram.com/" target="_blank" rel="noopener"><span>INSTAGRAM</span></a>
+    <a class="celda c-red" style="--i:10" href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener"><span>LINKEDIN</span></a>
+    <a class="celda c-red" style="--i:11" href="https://www.behance.net/jernimonenetoro" target="_blank" rel="noopener"><span>BEHANCE</span></a>
+    <a class="celda c-red" style="--i:12" href="mailto:jernen302@gmail.com"><span>jernen302@gmail.com</span></a>
+    </nav>
+  <div class="c-pie"><span>© 2026</span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
 </section>
 
 <script src="../js/vendor/gsap.min.js?v=ff86cb55"></script>
 <script src="../js/vendor/lenis.min.js?v=7d08d526"></script>
-<script src="../js/comun.js?v=81e52370"></script>
-<script src="../js/proyecto.js?v=ce89a1af"></script>
+<script src="../js/comun.js?v=0de2e029"></script>
+<script src="../js/proyecto.js?v=7d110dc4"></script>
 </body>
 </html>

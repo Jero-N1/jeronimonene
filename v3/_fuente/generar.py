@@ -40,7 +40,7 @@ def cabeza(titulo, desc, b, extra=''):
   var c = d.classList, q = function (m) {{ return matchMedia(m).matches; }};
   c.add('js');
   if (q('(prefers-reduced-motion: reduce)')) c.add('quieto');
-  else if (q('(min-width: 900px) and (min-height: 480px)')) c.add('horizontal');
+  else if (q('(min-width: 900px) and (min-height: 560px)')) c.add('horizontal');
 {extra}}})(document.documentElement);
 </script>
 </head>
@@ -69,26 +69,29 @@ def pie(b, activo, home=False):
 </footer>
 '''
 def contacto():
-    campo = lambda id, es, en, tag, tipo='', auto='': (f'<div class="campo campo-{id}">' + t((es, en), 'label', f'for="c-{id}"') +
-        (f'<input id="c-{id}" name="{id}" type="{tipo}" autocomplete="{auto}" required>' if tag == 'input' else f'<textarea id="c-{id}" name="{id}" rows="1" required></textarea>') + '</div>')
-    return f'''<section class="contacto" id="contacto" aria-labelledby="contactoTitulo" data-lenis-prevent>
-  <button class="cerrar" type="button" id="cerrarContacto" aria-label="Cerrar contacto" data-en-label="Close contact"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M1 1 39 39M39 1 1 39"/></svg></button>
-  <p class="c-marca"><b>JERÓNIMO</b> NENE TORO</p>
+    """Contacto como cajetín de plano: título arriba y una retícula de cuatro columnas."""
+    n = [0]
+    def celda(clase, dentro, tag='div', attrs=''):
+        n[0] += 1
+        return f'<{tag} class="celda {clase}" style="--i:{n[0]}"{" " + attrs if attrs else ""}>{dentro}</{tag}>\n    '
+    lab = lambda id, es, en: t((es, en), 'label', f'for="c-{id}"')
+    serv = ''.join(celda('c-opcion', f'<input type="checkbox" name="servicio" value="{es.capitalize()}"><span class="marca-x" aria-hidden="true"></span>{t((es, en))}', 'label')
+                   for es, en in (('DISEÑO', 'DESIGN'), ('PLANIMETRÍA', 'DRAWINGS'), ('VISUALIZACIÓN', 'VISUALIZATION')))
+    red = lambda txt, url: celda('c-red', f'<span>{txt}</span>', 'a', f'href="{url}"' + ('' if url.startswith('mailto') else ' target="_blank" rel="noopener"'))
+    return f'''<section class="contacto" id="contacto" aria-labelledby="contactoTitulo">
+  <div class="c-barra">
+    <p class="c-marca"><b>JERÓNIMO</b> NENE TORO</p>
+    <button class="cerrar enlace" type="button" id="cerrarContacto"><span class="mascara">{t(('CERRAR', 'CLOSE'), 'span', 'class="rodillo" data-texto="CERRAR"')}</span></button>
+  </div>
   <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
-  <form class="c-form" id="formulario" action="mailto:jernen302@gmail.com" method="post" enctype="text/plain">
-    {campo('nombre', 'NOMBRE', 'NAME', 'input', 'text', 'name')}
-    {campo('correo', 'CORREO', 'EMAIL', 'input', 'email', 'email')}
-    {campo('mensaje', 'CUÉNTAME TU PROYECTO', 'TELL ME ABOUT YOUR PROJECT', 'textarea')}
-    <button class="c-enviar" type="submit">{t(('ENVIAR', 'SEND'))}</button>
-    <p class="c-aviso" id="aviso" role="status" hidden>{t(('Se abrió tu aplicación de correo con el mensaje listo. Si no, escríbeme a jernen302@gmail.com.', 'Your mail app should be open with the message ready. If not, write to jernen302@gmail.com.'))}</p>
+  <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
+    {celda('c-campo c-mitad', lab('nombre', 'NOMBRE', 'NAME') + '<input id="c-nombre" name="name" type="text" autocomplete="name" required>')}{celda('c-campo c-mitad', lab('correo', 'CORREO', 'EMAIL') + '<input id="c-correo" name="email" type="email" autocomplete="email" required>')}<fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
+    {celda('c-rotulo', t(('SERVICIO', 'SERVICE')) + t(('Opcional, uno o varios', 'Optional, one or more'), 'small'))}{serv}</fieldset>
+    {celda('c-campo c-mensaje', lab('mensaje', 'CUÉNTAME TU PROYECTO', 'TELL ME ABOUT YOUR PROJECT') + '<textarea id="c-mensaje" name="message" rows="2" required></textarea>')}{celda('c-enviar', t(('ENVIAR', 'SEND'), 'span', 'id="enviarTexto"'), 'button', 'type="submit"')}<input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   </form>
-  <nav class="c-redes" aria-label="Redes">
-    <a href="https://instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a>
-    <a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener">LINKEDIN</a>
-    <a href="https://www.behance.net/jernimonenetoro" target="_blank" rel="noopener">BEHANCE</a>
-  </nav>
-  <a class="c-correo" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a>
-  <p class="c-pie idiomas">© 2026 <span><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></p>
+  <nav class="cajetin c-redes" aria-label="Redes y correo">
+    {red('INSTAGRAM', 'https://instagram.com/')}{red('LINKEDIN', 'https://www.linkedin.com/in/jeronimo-nene')}{red('BEHANCE', 'https://www.behance.net/jernimonenetoro')}{red('jernen302@gmail.com', 'mailto:jernen302@gmail.com')}</nav>
+  <div class="c-pie"><span>© 2026</span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
 </section>
 '''
 def scripts(b, *propios):
@@ -101,6 +104,10 @@ def rotulo(p, ids=False):
     return (f'<span class="rotulo"{" id=rotulo" if ids else ""}><span class="mascara"><span class="rotulo-cat"{i[0]}{ui} data-en="{c[1]}">{c[0]}</span></span>'
             f'<span class="mascara"><span class="rotulo-proy"{i[1]}{ui} data-en="{e(r[1])}">{e(r[0])}</span></span></span>')
 
+def nombre(p, attrs=''):
+    lug = f'<span class="mascara">{t(p["lugar"], "span", 'class="nombre-lugar"')}</span>' if p['lugar'][0] else ''
+    return f'<span class="nombre"{attrs}><span class="mascara">{t([x.upper() for x in p["nombre"]], "span", 'class="nombre-proy"')}</span>{lug}</span>'
+
 def home():
     lam = ''
     for i, s in enumerate(HERO):
@@ -110,11 +117,13 @@ def home():
     tarj = ''
     for i, p in enumerate(P):
         tarj += (f'''      <li class="ficha{' hueco' if i == 0 else ''}" data-cat="{p['cat']}" id="p-{p['slug']}" style="--r:{p['r']}"><a class="tarjeta" href="proyectos/{p['slug']}.html" aria-label="{e(p['nombre'][0])}">'''
-                 f'''<span class="foto">{img(p['portada'], '', '(max-width:900px) 100vw, 45vw', '', 'loading="lazy" decoding="async"')}</span><span class="velo"></span>{rotulo(p)}</a></li>\n''')
-    intro = '''  var visto = false, destino = location.hash.length > 1, atras = false;
-  try { visto = sessionStorage.getItem('jnt-intro') === '1'; } catch (e) {}
-  try { atras = performance.getEntriesByType('navigation')[0].type === 'back_forward'; } catch (e) {}
-  if (!c.contains('quieto')) c.add(/[?&]intro\\b/.test(location.search) || (!visto && !destino && !atras) ? 'con-intro' : 'con-entrada');
+                 f'''<span class="foto">{img(p['portada'], '', '(max-width:900px) 100vw, 45vw', '', 'loading="lazy" decoding="async"')}</span><span class="sombra"></span>{nombre(p)}</a></li>\n''')
+    tarj += '      <li class="ficha fin" id="fin"><a class="tarjeta" href="#contacto" data-contacto aria-label="Contacto" data-en-label="Contact"></a></li>\n'
+    intro = '''  // La carga se ve al llegar y al recargar; no al volver desde otra página del sitio
+  var visto = false, tipo = '';
+  try { visto = sessionStorage.getItem('jnt-dentro') === '1'; } catch (e) {}
+  try { tipo = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+  if (!c.contains('quieto')) c.add(tipo === 'reload' || (!visto && !location.hash && tipo !== 'back_forward') ? 'con-intro' : 'con-entrada');
 '''
     return cabeza('Jerónimo Nene Toro — Portafolio de Arquitectura', 'Portafolio de arquitectura y visualización de Jerónimo Nene Toro.', '', intro) + f'''<body class="home">
 {barra('', True)}
@@ -126,9 +135,10 @@ def home():
       <a class="hero" id="hero" href="proyectos/{HERO[0]}.html" aria-labelledby="rotuloCat rotuloProy">
         <span class="marco" id="marco">
           <span class="rafaga" id="rafaga" aria-hidden="true"></span>
-{lam}          <span class="velo" data-velo></span>
+{lam}          <span class="velo" data-velo></span><span class="sombra"></span>
         </span>
         {rotulo(por[HERO[0]], True)}
+        {nombre(por[HERO[0]], ' id="nombreHero" aria-hidden="true"')}
       </a>
       <div class="firma" id="firma" aria-hidden="true">
         <div class="mascara firma-1"><span id="firmaNombre">JERÓNIMO</span></div>
