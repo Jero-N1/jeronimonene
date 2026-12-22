@@ -1,0 +1,88 @@
+/* ============================================
+   Jerónimo Nene Toro — v3
+   ============================================ */
+@font-face{ font-family:'Archivo Expanded'; src:url('../fonts/archivo-expanded-black.woff2') format('woff2'); font-weight:900; font-display:swap; }
+@font-face{ font-family:'Space Mono'; src:url('../fonts/space-mono-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face{ font-family:'Space Mono'; src:url('../fonts/space-mono-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face{ font-family:'Glacial Indifference'; src:url('../fonts/glacial-indifference-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+
+:root{
+  --papel:#fff;
+  --tinta:#000;
+  --amarillo:#ffe800;
+  --rojo:#cf0000;
+
+  --ancha:'Archivo Expanded','Arial Black',sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+  --pie:'Glacial Indifference','Century Gothic',sans-serif;
+
+  --margen:5.15vw;                       /* margen lateral del Canva */
+  --t-nav:clamp(14px,1.52vw,30px);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ background:var(--papel); -webkit-text-size-adjust:100%; }
+body{ font-family:var(--mono); color:var(--tinta); background:var(--papel); -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-decoration:none; }
+img{ display:block; }
+a:focus-visible{ outline:2px solid var(--rojo); outline-offset:4px; }
+
+.solo-lector{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Recorte para textos que entran y salen deslizándose */
+.mascara{ display:block; overflow:hidden; }
+.mascara > span{ display:block; }
+
+/* ---------- Home: una sola pantalla ---------- */
+.home{ height:100vh; height:100svh; min-height:320px; overflow:hidden; display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+.barra{ position:relative; height:clamp(64px,11.4vh,132px); padding:0 var(--margen); display:flex; align-items:center; justify-content:space-between; font-size:var(--t-nav); line-height:1.5; }
+.marca,.enlace{ display:block; padding:10px 0; white-space:nowrap; }
+.barra-nav .enlace:first-child{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+
+.pie-nav{ height:clamp(52px,7.4vh,88px); display:flex; align-items:center; justify-content:center; gap:clamp(28px,3.1vw,62px); font-family:var(--pie); font-size:clamp(14px,1.38vw,27px); line-height:1.5; }
+
+/* Rodillo: la palabra se reemplaza a sí misma */
+.rodillo{ position:relative; transition:translate .5s cubic-bezier(.7,0,.15,1); }
+.rodillo::after{ content:attr(data-texto) / ""; position:absolute; left:0; top:100%; }
+@media (hover:hover){ .enlace:hover .rodillo{ translate:0 -100%; } }
+
+/* ---------- Hero ---------- */
+.escena{ position:relative; margin:0 var(--margen); min-height:0; }
+.hero{ position:absolute; inset:0; display:block; }
+.marco{ position:absolute; inset:0; overflow:hidden; }
+.lamina,.lamina-int{ position:absolute; inset:0; overflow:hidden; }
+.lamina{ visibility:hidden; }
+.lamina.es-activa{ visibility:visible; }
+.lamina-int{ overflow:visible; }
+.lamina img{ width:100%; height:100%; object-fit:cover; }
+.velo{ position:absolute; inset:0; z-index:5; background:radial-gradient(ellipse 62% 58% at 100% 100%,rgba(0,0,0,.62),rgba(0,0,0,0)); }
+
+.rotulo{ position:absolute; z-index:6; right:4.2%; bottom:10.5%; text-align:right; color:#fff; }
+.rotulo-cat{ font-family:var(--ancha); font-weight:900; font-size:clamp(15px,1.62vw,32px); line-height:1.35; color:var(--amarillo); }
+.rotulo-proy{ font-size:clamp(13px,1.55vw,30px); line-height:1.5; letter-spacing:.04em; margin-top:.35em; }
+
+/* ---------- Carga ---------- */
+.rafaga{ position:absolute; z-index:1; left:50%; top:50%; width:var(--tw); height:var(--th); transform:translate(-50%,-50%); display:none; }
+.rafaga img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.firma{ position:absolute; z-index:10; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; color:#fff; pointer-events:none; white-space:nowrap; }
+.firma-1{ font-family:var(--ancha); font-weight:900; font-size:var(--tf,12vw); line-height:1; padding-top:.12em; }
+.firma-1 .letra{ display:inline-block; }
+.firma-2{ font-size:calc(var(--tw) * .107); line-height:1.25; }
+
+.con-intro .rafaga,.con-intro .firma{ display:flex; }
+/* Todo oculto hasta que el script tome el control (evita el parpadeo) */
+.con-intro:not(.lista) body > *,.con-entrada:not(.lista) body > *{ visibility:hidden; }
+.con-intro:not(.lista) .lamina.es-activa,.con-entrada:not(.lista) .lamina.es-activa{ visibility:hidden; }
+
+/* ---------- Móvil ---------- */
+@media (max-width:760px){
+  :root{ --margen:16px; --t-nav:13px; }
+  .barra{ height:60px; }
+  .barra-nav .enlace:first-child{ left:auto; right:calc(var(--margen) + 8ch + 14px); transform:translateY(-50%); }
+  .pie-nav{ height:60px; gap:36px; }
+  .marca,.enlace{ padding:13px 0; }
+  .rotulo{ right:20px; bottom:24px; }
+}
+
+@media (prefers-reduced-motion:reduce){ .rodillo{ transition:none; } }

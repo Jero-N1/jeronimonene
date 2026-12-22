@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerónimo Nene Toro — Portafolio de Arquitectura</title>
+<meta name="description" content="Portafolio de arquitectura y visualización de Jerónimo Nene Toro.">
+<meta name="robots" content="noindex"><!-- quitar al reemplazar el sitio actual -->
+<link rel="preload" href="fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/v3.css">
+<script>
+/* La carga completa se ve una vez por visita. ?intro la fuerza. */
+(function () {
+  var visto = false;
+  try { visto = sessionStorage.getItem('jnt-intro') === '1'; } catch (e) {}
+  var reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var forzar = window.V3_SIEMPRE_INTRO || /[?&]intro\b/.test(location.search);
+  if (!reducido) document.documentElement.classList.add(forzar || !visto ? 'con-intro' : 'con-entrada');
+})();
+</script>
+</head>
+<body class="home">
+
+<header class="barra">
+  <a class="marca" href="./" aria-label="Jerónimo Nene Toro, inicio"><span class="mascara"><span data-ui><b>JERÓNIMO</b> NENE TORO</span></span></a>
+  <nav class="barra-nav" aria-label="Principal">
+    <a class="enlace" href="../trabajo/diseno.html"><span class="mascara"><span data-ui class="rodillo" data-texto="PROYECTOS">PROYECTOS</span></span></a>
+    <a class="enlace" href="../contacto.html"><span class="mascara"><span data-ui class="rodillo" data-texto="CONTACTO">CONTACTO</span></span></a>
+  </nav>
+</header>
+
+<main class="escena">
+  <h1 class="solo-lector">Jerónimo Nene Toro, arquitecto</h1>
+
+  <a class="hero" id="hero" href="../proyectos/studio-pilates.html">
+    <span class="marco" id="marco">
+      <!-- Ráfaga de la carga: solo visible durante la intro -->
+      <span class="rafaga" id="rafaga" aria-hidden="true"></span>
+
+      <span class="lamina es-activa" data-cat="ARQUITECTURA" data-proyecto="PILATES, NIGERIA" data-href="../proyectos/studio-pilates.html"><span class="lamina-int"><img src="img/hero/d2-studio-2000.webp" srcset="img/hero/d2-studio-1100.webp 1100w, img/hero/d2-studio-2000.webp 2000w" sizes="(max-width:760px) 180vw, 92vw" alt="" fetchpriority="high"></span></span>
+      <span class="lamina" data-cat="VISUALIZACIÓN" data-proyecto="RENOVACIÓN DE VIVIENDA" data-href="../proyectos/renovacion-vivienda.html"><span class="lamina-int"><img src="img/hero/v1-renovacion-vivienda-sala-2000.webp" srcset="img/hero/v1-renovacion-vivienda-sala-1100.webp 1100w, img/hero/v1-renovacion-vivienda-sala-2000.webp 2000w" sizes="(max-width:760px) 180vw, 92vw" alt="" fetchpriority="low"></span></span>
+      <span class="lamina" data-cat="ARQUITECTURA" data-proyecto="RESTAURANTE BAHÍA" data-href="../proyectos/restaurante-bahia.html"><span class="lamina-int"><img src="img/hero/d1-restaurante-bahia-aerea-2000.webp" srcset="img/hero/d1-restaurante-bahia-aerea-1100.webp 1100w, img/hero/d1-restaurante-bahia-aerea-2000.webp 2000w" sizes="(max-width:760px) 180vw, 92vw" alt="" fetchpriority="low"></span></span>
+      <span class="lamina" data-cat="VISUALIZACIÓN" data-proyecto="VIVIENDA RURAL" data-href="../proyectos/vivienda-rural.html"><span class="lamina-int"><img src="img/hero/v2-vivienda-rural-fachada-2000.webp" srcset="img/hero/v2-vivienda-rural-fachada-1100.webp 1100w, img/hero/v2-vivienda-rural-fachada-2000.webp 2000w" sizes="(max-width:760px) 180vw, 92vw" alt="" fetchpriority="low"></span></span>
+      <span class="lamina" data-cat="ARQUITECTURA" data-proyecto="SOL FERNÁNDEZ, MANIZALES" data-href="../proyectos/sol-fernandez.html"><span class="lamina-int"><img src="img/hero/d3-sol-fernandez-salon-2000.webp" srcset="img/hero/d3-sol-fernandez-salon-1100.webp 1100w, img/hero/d3-sol-fernandez-salon-2000.webp 2000w" sizes="(max-width:760px) 180vw, 92vw" alt="" fetchpriority="low"></span></span>
+      <span class="velo" data-velo></span>
+    </span>
+
+    <span class="rotulo">
+      <span class="mascara"><span class="rotulo-cat" id="rotuloCat" data-ui>ARQUITECTURA</span></span>
+      <span class="mascara"><span class="rotulo-proy" id="rotuloProy" data-ui>PILATES, NIGERIA</span></span>
+    </span>
+  </a>
+
+  <!-- Nombre grande de la carga -->
+  <div class="firma" id="firma" aria-hidden="true">
+    <div class="mascara firma-1"><span id="firmaNombre">JERÓNIMO</span></div>
+    <div class="mascara firma-2"><span id="firmaApellido">NENE TORO</span></div>
+  </div>
+</main>
+
+<nav class="pie-nav" aria-label="Proyectos">
+  <a class="enlace" href="../trabajo/diseno.html"><span class="mascara"><span data-ui class="rodillo" data-texto="GALERÍA">GALERÍA</span></span></a>
+  <a class="enlace" href="../index.html#flipbook"><span class="mascara"><span data-ui class="rodillo" data-texto="FLIPBOOK">FLIPBOOK</span></span></a>
+</nav>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
