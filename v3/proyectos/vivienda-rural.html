@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivienda rural — Jerónimo Nene Toro</title>
+<meta name="description" content="Visualización arquitectónica de una vivienda rural.">
+<meta name="robots" content="noindex"><!-- quitar al reemplazar el sitio actual -->
+<link rel="preload" href="../fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/v3.css?v=5eef60c3">
+<script>
+(function (d) {
+  var c = d.classList, q = function (m) { return matchMedia(m).matches; };
+  c.add('js');
+  if (q('(prefers-reduced-motion: reduce)')) c.add('quieto');
+  else if (q('(min-width: 900px) and (min-height: 480px)')) c.add('horizontal');
+  try { if (sessionStorage.getItem('jnt-paso') === location.pathname.split('/').pop()) c.add('desde-foto'); sessionStorage.removeItem('jnt-paso'); } catch (e) {}
+  if (!c.contains('quieto')) c.add('con-entrada');
+})(document.documentElement);
+</script>
+</head>
+<body class="pagina-proyecto">
+<header class="barra" id="barra">
+  <a class="marca" href="../index.html" data-ir="inicio" aria-label="Jerónimo Nene Toro, inicio"><span class="mascara"><span data-ui><b>JERÓNIMO</b> NENE TORO</span></span></a>
+  <nav class="barra-nav" aria-label="Principal">
+    <a class="enlace enlace-centro" href="../index.html#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="PROYECTOS" data-en="PROJECTS">PROYECTOS</span></span></a>
+    <a class="enlace" href="#contacto" data-contacto><span class="mascara"><span data-ui class="rodillo" data-texto="CONTACTO" data-en="CONTACT">CONTACTO</span></span></a>
+  </nav>
+</header>
+
+<main id="principal">
+  <div class="recorrido" id="recorrido"><div class="escenario">
+    <div class="pista" id="pista">
+      <div class="portada" id="portada"><span class="portada-int"><img src="../img/p/v2-vivienda-rural-fachada-1900.webp" srcset="../img/p/v2-vivienda-rural-fachada-900.webp 900w, ../img/p/v2-vivienda-rural-fachada-1900.webp 1900w" sizes="(max-width:900px) 180vw, 100vw" width="2000" height="1409" alt="Vivienda rural" fetchpriority="high" decoding="sync"></span><span class="velo"></span><span class="rotulo"><span class="mascara"><span data-ui class="rotulo-cat" data-en="VISUALIZATION">VISUALIZACIÓN</span></span><span class="mascara"><span data-ui class="rotulo-proy" data-en="RURAL HOUSE">VIVIENDA RURAL</span></span></span></div>
+<section class="bloque presenta"><h1 data-en="RURAL HOUSE">VIVIENDA RURAL</h1><dl class="datos"><div><dt data-en="Type">Tipo</dt><dd data-en="Architectural visualization">Visualización arquitectónica</dd></div></dl><p data-en="Architectural visualization of a rural house.">Visualización arquitectónica de una vivienda rural.</p></section>
+      <a class="siguiente" href="studio-pilates.html"><span class="sig-texto"><span class="sig-aviso" data-en="NEXT">SIGUIENTE</span><span class="sig-nombre" data-en="STUDIO PILATES">STUDIO PILATES</span></span><span class="foto"><img src="../img/p/d2-studio-1900.webp" srcset="../img/p/d2-studio-900.webp 900w, ../img/p/d2-studio-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2000" height="1409" alt="" loading="lazy" decoding="async"></span></a>
+    </div>
+    <span class="avance" id="avance" aria-hidden="true"></span>
+  </div></div>
+</main>
+<footer class="pie" id="pie">
+  <span class="mascara"><span data-ui>© 2026</span></span>
+  <nav class="pie-nav" aria-label="Secciones">
+    <a class="enlace" href="../index.html#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="GALERÍA" data-en="GALLERY">GALERÍA</span></span></a>
+    <a class="enlace" href="../flipbook.html"><span class="mascara"><span data-ui class="rodillo" data-texto="FLIPBOOK" data-en="FLIPBOOK">FLIPBOOK</span></span></a>
+  </nav>
+  <span class="idiomas mascara"><span data-ui><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></span>
+</footer>
+
+<section class="contacto" id="contacto" aria-labelledby="contactoTitulo" data-lenis-prevent>
+  <button class="cerrar" type="button" id="cerrarContacto" aria-label="Cerrar contacto" data-en-label="Close contact"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M1 1 39 39M39 1 1 39"/></svg></button>
+  <p class="c-marca"><b>JERÓNIMO</b> NENE TORO</p>
+  <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
+  <form class="c-form" id="formulario" action="mailto:jernen302@gmail.com" method="post" enctype="text/plain">
+    <div class="campo campo-nombre"><label for="c-nombre" data-en="NAME">NOMBRE</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required></div>
+    <div class="campo campo-correo"><label for="c-correo" data-en="EMAIL">CORREO</label><input id="c-correo" name="correo" type="email" autocomplete="email" required></div>
+    <div class="campo campo-mensaje"><label for="c-mensaje" data-en="TELL ME ABOUT YOUR PROJECT">CUÉNTAME TU PROYECTO</label><textarea id="c-mensaje" name="mensaje" rows="1" required></textarea></div>
+    <button class="c-enviar" type="submit"><span data-en="SEND">ENVIAR</span></button>
+    <p class="c-aviso" id="aviso" role="status" hidden><span data-en="Your mail app should be open with the message ready. If not, write to jernen302@gmail.com.">Se abrió tu aplicación de correo con el mensaje listo. Si no, escríbeme a jernen302@gmail.com.</span></p>
+  </form>
+  <nav class="c-redes" aria-label="Redes">
+    <a href="https://instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener">LINKEDIN</a>
+    <a href="https://www.behance.net/jernimonenetoro" target="_blank" rel="noopener">BEHANCE</a>
+  </nav>
+  <a class="c-correo" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a>
+  <p class="c-pie idiomas">© 2026 <span><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></p>
+</section>
+
+<script src="../js/vendor/gsap.min.js?v=ff86cb55"></script>
+<script src="../js/vendor/lenis.min.js?v=7d08d526"></script>
+<script src="../js/comun.js?v=81e52370"></script>
+<script src="../js/proyecto.js?v=ce89a1af"></script>
+</body>
+</html>
