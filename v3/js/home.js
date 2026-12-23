@@ -155,8 +155,11 @@
     var cx = fin.offsetLeft + corr;
     if (p < 1 || cx > g.vw) J.tarjetaContacto(null);
     else {
-      var c = J.limitar((y - g.S - g.T - g.R) / (g.C - 2), 0, 1), k = 0.5 - Math.cos(Math.PI * c) / 2, s0 = g.ch / g.vh;
-      J.tarjetaContacto({ x: cx * (1 - k), y: g.cy * (1 - k), s: s0 + (1 - s0) * k, e: k });
+      // Primero la tarjeta (más angosta) se alarga a lo ancho; después crece hasta ser la página
+      var c = J.limitar((y - g.S - g.T - g.R) / (g.C - 2), 0, 1), s0 = g.ch / g.vh;
+      var a = J.limitar(c / 0.32, 0, 1), b = J.limitar((c - 0.32) / 0.68, 0, 1);
+      var ka = 0.5 - Math.cos(Math.PI * a) / 2, k = 0.5 - Math.cos(Math.PI * b) / 2;
+      J.tarjetaContacto({ x: cx * (1 - k), y: g.cy * (1 - k), s: s0 + (1 - s0) * k, e: k, w: 0.68 + 0.32 * ka });
     }
   }
 

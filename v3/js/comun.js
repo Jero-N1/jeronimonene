@@ -93,17 +93,36 @@
     if (mostrar) gsap.to(l, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.025 });
     else gsap.set(l, { yPercent: 115 });
   }
-  function medirContacto() { centrado = panel.offsetHeight / 2 - (titulo.offsetTop + titulo.offsetHeight / 2); }
+  // En la tarjeta el título va apilado y centrado (JUNTOS debajo); en la página, en una línea
+  var t1 = titulo.querySelector('.c-1'), t2 = titulo.querySelector('.c-2'), pila = null;
+  function medirContacto() {
+    var guardado = [titulo.style.transform, t1.style.transform, t2.style.transform];
+    titulo.style.transform = t1.style.transform = t2.style.transform = '';
+    var W = panel.offsetWidth, abajo = t1.offsetTop + t1.offsetHeight - t2.offsetTop;
+    pila = horizontal ? { x1: W / 2 - (t1.offsetLeft + t1.offsetWidth / 2), x2: W / 2 - (t2.offsetLeft + t2.offsetWidth / 2), y2: abajo } : null;
+    centrado = panel.offsetHeight / 2 - (titulo.offsetTop + titulo.offsetHeight / 2) - (pila ? abajo / 2 : 0);
+    titulo.style.transform = guardado[0]; t1.style.transform = guardado[1]; t2.style.transform = guardado[2];
+  }
+  // JUNTOS primero se corre a su lado y luego sube a la línea, para no cruzar TRABAJEMOS
+  function apilar(q) {
+    if (!pila || q <= 0) { t1.style.transform = t2.style.transform = ''; return; }
+    var suave = function (v) { v = J.limitar(v, 0, 1); return 0.5 - Math.cos(Math.PI * v) / 2; };
+    var qx = 1 - suave((1 - q) / 0.6), qy = 1 - suave((1 - q - 0.4) / 0.6);
+    t1.style.transform = 'translate3d(' + pila.x1 * qx + 'px,0,0)';
+    t2.style.transform = 'translate3d(' + pila.x2 * qx + 'px,' + pila.y2 * qy + 'px,0)';
+  }
   function pintarPanel() {
     var visible = clic > 0 || !!tarjeta, e = clic > 0 ? clic : tarjeta ? tarjeta.e : 0, st = panel.style;
     if (clic > 0) {
       var q = 1 - clic;
-      st.transform = ''; titulo.style.transform = '';
+      st.transform = ''; titulo.style.transform = ''; apilar(0);
       st.clipPath = q ? 'inset(' + origen.t * q + 'px ' + origen.d * q + 'px ' + origen.b * q + 'px ' + origen.i * q + 'px)' : '';
     } else if (tarjeta) {
-      st.clipPath = '';
-      st.transform = e < 1 ? 'translate3d(' + tarjeta.x + 'px,' + tarjeta.y + 'px,0) scale(' + tarjeta.s + ')' : '';
-      titulo.style.transform = 'translateY(' + centrado * (1 - e) + 'px)';   // de tarjeta: solo el título, centrado
+      var w = tarjeta.w === undefined ? 1 : tarjeta.w, q = 1 - J.limitar((e - 0.4) / 0.55, 0, 1);
+      st.clipPath = w < 1 ? 'inset(0px ' + (1 - w) / 2 * panel.offsetWidth + 'px)' : '';
+      st.transform = e < 1 ? 'translate3d(' + (tarjeta.x - (1 - w) / 2 * panel.offsetWidth * tarjeta.s) + 'px,' + tarjeta.y + 'px,0) scale(' + tarjeta.s + ')' : '';
+      titulo.style.transform = 'translateY(' + ((centrado + (pila ? pila.y2 / 2 : 0)) * (1 - e) - (pila ? pila.y2 / 2 * q : 0)) + 'px)';   // de tarjeta: solo el título, centrado
+      apilar(q);
     }
     panel.classList.toggle('activo', visible);
     letras(clic > 0 ? clic > 0.35 : visible);
@@ -158,7 +177,7 @@
   } else {
     letras(false); medirContacto(); pintarPanel();
     addEventListener('resize', medirContacto); document.fonts.ready.then(medirContacto);
-    document.addEventListener('idioma', function () { letrasFuera = false; if (!completo) letras(false); });
+    document.addEventListener('idioma', function () { letrasFuera = false; if (!completo) letras(false); medirContacto(); pintarPanel(); });
   }
   cerrar.addEventListener('click', function () { J.cerrarContacto(); });
   // El nombre de la barra roja hace lo mismo que CERRAR; en celular (sin panel) sube a la galería
@@ -309,6 +328,6 @@
       var s = document.createElement('span'); s.className = 'por-ver'; s.style.cssText = 'display:block;height:100%;overflow:hidden';
       s.appendChild(f.firstElementChild); f.appendChild(s); f._ver = s; io.observe(f);
     });
-    todos('.bloque > h1,.bloque > .datos,.bloque > p,.cuadro figcaption,.sig-texto').forEach(function (n) { n.classList.add('sube'); io.observe(n); });
+    todos('.bloque > h1,.bloque > .datos,.bloque > p,.cuadro figcaption,.sig-texto,.legal-sec').forEach(function (n) { n.classList.add('sube'); io.observe(n); });
   }
 })();

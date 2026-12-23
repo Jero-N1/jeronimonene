@@ -60,7 +60,7 @@ def pie(b, activo, home=False):
     gal = '#galeria' if home else b + 'index.html#galeria'
     cur = lambda n: ' aria-current="page"' if activo == n else ''
     return f'''<footer class="pie{' con-activo' if activo else ''}" id="pie">
-  <span class="mascara"><span data-ui>© 2026</span></span>
+  <span class="mascara pie-izq"><span data-ui>© 2026 <a class="enlace-legal" href="{b}legal.html"{cur('legal')}>LEGAL</a></span></span>
   <nav class="pie-nav" aria-label="Secciones">
     <a class="enlace" href="{gal}" data-ir="galeria"{cur('galeria')}>{rod('GALERÍA', 'GALLERY')}</a>
     <a class="enlace" href="{b}flipbook.html"{cur('flipbook')}>{rod('FLIPBOOK')}</a>
@@ -68,7 +68,7 @@ def pie(b, activo, home=False):
   <span class="idiomas mascara"><span data-ui><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></span>
 </footer>
 '''
-def contacto():
+def contacto(B=''):
     """Contacto como lámina de manual: título en una línea, datos pequeños a la izquierda
     y el formulario como cajetín a la derecha."""
     n = [0]
@@ -79,8 +79,6 @@ def contacto():
     serv = ''.join(celda('c-opcion', f'<input type="checkbox" name="servicio" value="{es.capitalize()}"><span class="marca-x" aria-hidden="true"></span>{t((es, en))}', 'label')
                    for es, en in (('DISEÑO', 'DESIGN'), ('PLANIMETRÍA', 'DRAWINGS'), ('VISUALIZACIÓN', 'VISUALIZATION')))
     ext = ' target="_blank" rel="noopener"'
-    def dato(i, num, etq, dentro):
-        return f'<div class="c-dato" style="--i:{i}"><p class="c-etq"><span class="c-num">{num}</span>{t(etq)}</p>{dentro}</div>\n      '
     redes = ''.join(f'<li><a class="c-link" href="{u}"{ext}>{x}</a></li>' for x, u in (
         ('Instagram', 'https://instagram.com/'), ('LinkedIn', 'https://www.linkedin.com/in/jeronimo-nene'), ('Behance', 'https://www.behance.net/jernimonenetoro')))
     return f'''<section class="contacto" id="contacto" aria-labelledby="contactoTitulo">
@@ -92,21 +90,25 @@ def contacto():
   <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
   <div class="c-cuerpo">
     <div class="c-info">
-      {dato(1, '01', ('CORREO', 'EMAIL'), '<a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a>')}{dato(2, '02', ('REDES', 'SOCIAL'), f'<ul>{redes}</ul>')}{dato(3, '03', ('UBICACIÓN', 'LOCATION'), '<p>Colombia</p>')}{dato(4, '04', ('SERVICIOS', 'SERVICES'), t(('Diseño, planimetría y visualización arquitectónica.', 'Architectural design, drawings and visualization.'), 'p'))}</div>
+      <p class="c-dato" style="--i:1"><a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a></p>
+      <ul class="c-dato" style="--i:2">{redes}</ul>
+      <p class="c-dato" style="--i:3">Colombia</p>
+    </div>
     <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
       {celda('c-campo c-mitad', lab('nombre', 'NOMBRE', 'NAME') + '<input id="c-nombre" name="name" type="text" autocomplete="name" required>')}{celda('c-campo c-mitad', lab('correo', 'CORREO', 'EMAIL') + '<input id="c-correo" name="email" type="email" autocomplete="email" required>')}<fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
       {celda('c-rotulo', t(('SERVICIO', 'SERVICE')) + t(('Opcional, uno o varios', 'Optional, one or more'), 'small'))}{serv}</fieldset>
-      {celda('c-campo c-mensaje', lab('mensaje', 'CUÉNTAME TU PROYECTO', 'TELL ME ABOUT YOUR PROJECT') + '<textarea id="c-mensaje" name="message" rows="3" required></textarea>')}{celda('c-enviar', t(('ENVIAR', 'SEND'), 'span', 'id="enviarTexto"') + '<span aria-hidden="true">→</span>', 'button', 'type="submit"')}<input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      {celda('c-campo c-mensaje', lab('mensaje', 'CUÉNTAME TU PROYECTO', 'TELL ME ABOUT YOUR PROJECT') + '<textarea id="c-mensaje" name="message" rows="3" required></textarea>')}{celda('c-enviar', t(('ENVIAR', 'SEND'), 'span', 'id="enviarTexto"') + '<span aria-hidden="true">→</span>', 'button', 'type="submit"')}<p class="c-nota" style="--i:{n[0] + 1}">{t(('Al enviar aceptas el tratamiento de tus datos según la', 'By sending you accept the processing of your data under the'))} <a href="{B}legal.html">{t(('política de privacidad', 'privacy policy'))}</a>.</p><input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     </form>
   </div>
-  <div class="c-pie"><span>© 2026</span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
+  <div class="c-pie"><span>© 2026 <a class="enlace-legal" href="{B}legal.html">LEGAL</a></span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
 </section>
 '''
 def scripts(b, *propios):
     return ''.join(f'<script src="{b}{ver(s)}"></script>\n' for s in ('js/vendor/gsap.min.js', 'js/vendor/lenis.min.js', 'js/comun.js') + propios) + '</body>\n</html>\n'
 
+def etiqueta(p): return p.get('etiqueta') or CAT[p['cat']]
 def rotulo(p, ids=False):
-    c, r = CAT[p['cat']], p['rotulo']
+    c, r = etiqueta(p), p['rotulo']
     i = (' id="rotuloCat"', ' id="rotuloProy"') if ids else ('', '')
     ui = ' data-ui' if ids else ''
     return (f'<span class="rotulo"{" id=rotulo" if ids else ""}><span class="mascara"><span class="rotulo-cat"{i[0]}{ui} data-en="{c[1]}">{c[0]}</span></span>'
@@ -119,7 +121,7 @@ def nombre(p, attrs=''):
 def home():
     lam = ''
     for i, s in enumerate(HERO):
-        p = por[s]; c = CAT[p['cat']]; r = p['rotulo']
+        p = por[s]; c = etiqueta(p); r = p['rotulo']
         lam += (f'''      <span class="lamina{' es-activa' if i == 0 else ''}" data-cat="{c[0]}" data-cat-en="{c[1]}" data-proyecto="{e(r[0])}" data-proyecto-en="{e(r[1])}" data-href="proyectos/{s}.html"><span class="lamina-int">'''
                 + img(p['portada'], '', '(max-width:900px) 180vw, 92vw', '', 'fetchpriority="high"' if i == 0 else 'fetchpriority="low"') + '</span></span>\n')
     tarj = ''
@@ -208,7 +210,7 @@ def proyecto(i, p):
   </div></div>
 </main>
 {pie(b, None)}
-{contacto()}
+{contacto(b)}
 ''' + scripts(b, 'js/proyecto.js')
 
 def flipbook():
@@ -229,7 +231,51 @@ def flipbook():
 {contacto()}
 ''' + scripts('', 'js/vendor/page-flip.browser.js', 'js/flipbook.js')
 
+LEGAL = [
+ (('Titular', 'Owner'), [
+  ('Este sitio pertenece a Jerónimo Nene Toro, arquitecto con base en Colombia, responsable de los datos que envías a través de él.', 'This website belongs to Jerónimo Nene Toro, an architect based in Colombia, who is responsible for the data you send through it.'),
+  ('Contacto: jernen302@gmail.com · Sitio: jeronimonenetoro.com', 'Contact: jernen302@gmail.com · Website: jeronimonenetoro.com')]),
+ (('Propiedad intelectual', 'Copyright'), [
+  ('© 2026 Jerónimo Nene Toro. Todos los derechos reservados. Los proyectos, imágenes, renders, planos, textos y el diseño de este sitio son obra de su autor, salvo que se indique otra cosa.', '© 2026 Jerónimo Nene Toro. All rights reserved. The projects, images, renderings, drawings, texts and design of this website are the work of its author, unless stated otherwise.'),
+  ('No está permitido copiar, reproducir, distribuir, modificar ni usar este contenido con fines comerciales, incluido el entrenamiento de modelos de inteligencia artificial, sin autorización escrita. Puedes enlazar y citar el sitio mencionando al autor.', 'You may not copy, reproduce, distribute, modify or use this content for commercial purposes, including training artificial intelligence models, without written permission. You may link to and quote the site with credit to the author.'),
+  ('Los proyectos académicos hechos en grupo se muestran como parte del portafolio; sus derechos se comparten con sus coautores y la institución correspondiente.', 'Academic group projects are shown as part of the portfolio; their rights are shared with their co-authors and the corresponding institution.')]),
+ (('Datos que se recogen', 'Data collected'), [
+  ('Solo los que escribes en el formulario de contacto: nombre, correo, servicio de interés y mensaje. Este sitio no usa cookies de seguimiento, analítica ni publicidad.', 'Only what you type into the contact form: name, email, service of interest and message. This website does not use tracking, analytics or advertising cookies.')]),
+ (('Para qué y con qué base', 'Purpose and legal basis'), [
+  ('Los datos se usan solo para responder tu mensaje y, si lo pides, preparar una propuesta de trabajo. La base es tu consentimiento al enviar el formulario y la aplicación de medidas precontractuales a petición tuya (artículo 6.1 a y b del Reglamento General de Protección de Datos de la UE), y la Ley 1581 de 2012 de Colombia.', 'Your data is used only to reply to your message and, if you ask, to prepare a work proposal. The legal basis is your consent when sending the form and steps taken at your request before a contract (Article 6(1)(a) and (b) of the EU General Data Protection Regulation), and Colombian Law 1581 of 2012.')]),
+ (('Quién los recibe', 'Who receives it'), [
+  ('El formulario se envía mediante FormSubmit (formsubmit.co), que lo reenvía a mi correo de Gmail (Google). Estos servicios pueden tratar los datos fuera de tu país, incluido Estados Unidos. El sitio está alojado en GitHub Pages, que puede registrar datos técnicos como la dirección IP por motivos de seguridad.', 'The form is sent through FormSubmit (formsubmit.co), which forwards it to my Gmail (Google) inbox. These services may process data outside your country, including the United States. The website is hosted on GitHub Pages, which may log technical data such as your IP address for security reasons.'),
+  ('Tus datos no se venden ni se ceden a nadie más.', 'Your data is never sold or shared with anyone else.')]),
+ (('Cuánto tiempo', 'How long'), [
+  ('Se conservan mientras dure la conversación y hasta dos años después del último contacto, salvo que una relación profesional obligue a guardarlos más tiempo.', 'It is kept for as long as the conversation lasts and up to two years after the last contact, unless a professional relationship requires keeping it longer.')]),
+ (('Tus derechos', 'Your rights'), [
+  ('Puedes pedir acceso, corrección, borrado, oposición, limitación o portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a jernen302@gmail.com.', 'You can ask to access, correct, delete, object to, restrict or port your data, and withdraw your consent at any time, by writing to jernen302@gmail.com.'),
+  ('Si crees que no se respetaron, puedes reclamar ante la autoridad de protección de datos de tu país en la Unión Europea, o ante la Superintendencia de Industria y Comercio en Colombia.', 'If you believe they were not respected, you can complain to the data protection authority of your country in the European Union, or to the Superintendencia de Industria y Comercio in Colombia.')]),
+ (('Almacenamiento en tu navegador', 'Storage in your browser'), [
+  ('El sitio guarda en tu navegador el idioma que elegiste y si ya viste la animación de entrada. Esa información no sale de tu equipo y solo sirve para que el sitio funcione. Fuentes y librerías están alojadas en el propio sitio, sin conexiones a terceros.', 'The website stores in your browser the language you chose and whether you have already seen the intro animation. This information never leaves your device and is only used to make the site work. Fonts and libraries are hosted on the site itself, with no third-party connections.')]),
+ (('Cambios', 'Changes'), [
+  ('Este texto puede actualizarse. Última actualización: 22 de diciembre de 2026.', 'This text may be updated. Last updated: December 22, 2026.')]),
+]
+
+def legal():
+    extra = "  if (!c.contains('quieto')) c.add('con-entrada');\n"
+    secs = ''
+    for i, (tit, ps) in enumerate(LEGAL, 1):
+        secs += (f'    <section class="legal-sec"><h2><span class="legal-num">{i:02d}</span>{t(tit)}</h2>'
+                 f'<div class="legal-txt">{"".join(t(x, "p") for x in ps)}</div></section>\n')
+    return cabeza('Privacidad y aviso legal — Jerónimo Nene Toro', 'Política de privacidad, aviso legal y derechos de autor de Jerónimo Nene Toro.', '', extra) + f'''<body class="pagina-legal">
+{barra('')}
+<main id="principal" class="legal">
+  <header class="legal-cab">
+    <h1 class="mascara">{t(('PRIVACIDAD Y AVISO LEGAL', 'PRIVACY AND LEGAL NOTICE'), 'span', 'data-ui')}</h1>
+    <p class="legal-lamina">{t(('LÁMINA 02/02 — LEGAL', 'SHEET 02/02 — LEGAL'))}</p>
+  </header>
+{secs}</main>
+{pie('', 'legal')}
+{contacto()}
+''' + scripts('', 'js/legal.js')
+
 def escribir(r, s): open(os.path.join(V3, r), 'w').write(s)
-escribir('index.html', home()); escribir('flipbook.html', flipbook())
+escribir('index.html', home()); escribir('flipbook.html', flipbook()); escribir('legal.html', legal())
 for i, p in enumerate(P): escribir(f"proyectos/{p['slug']}.html", proyecto(i, p))
-print(len(P) + 2, 'páginas')
+print(len(P) + 3, 'páginas')
