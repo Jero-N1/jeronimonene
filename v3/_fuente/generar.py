@@ -69,28 +69,36 @@ def pie(b, activo, home=False):
 </footer>
 '''
 def contacto():
-    """Contacto como cajetín de plano: título arriba y una retícula de cuatro columnas."""
+    """Contacto como lámina de manual: título en una línea, datos pequeños a la izquierda
+    y el formulario como cajetín a la derecha."""
     n = [0]
     def celda(clase, dentro, tag='div', attrs=''):
         n[0] += 1
-        return f'<{tag} class="celda {clase}" style="--i:{n[0]}"{" " + attrs if attrs else ""}>{dentro}</{tag}>\n    '
+        return f'<{tag} class="celda {clase}" style="--i:{n[0]}"{" " + attrs if attrs else ""}>{dentro}</{tag}>\n      '
     lab = lambda id, es, en: t((es, en), 'label', f'for="c-{id}"')
     serv = ''.join(celda('c-opcion', f'<input type="checkbox" name="servicio" value="{es.capitalize()}"><span class="marca-x" aria-hidden="true"></span>{t((es, en))}', 'label')
                    for es, en in (('DISEÑO', 'DESIGN'), ('PLANIMETRÍA', 'DRAWINGS'), ('VISUALIZACIÓN', 'VISUALIZATION')))
-    red = lambda txt, url: celda('c-red', f'<span>{txt}</span>', 'a', f'href="{url}"' + ('' if url.startswith('mailto') else ' target="_blank" rel="noopener"'))
+    ext = ' target="_blank" rel="noopener"'
+    def dato(i, num, etq, dentro):
+        return f'<div class="c-dato" style="--i:{i}"><p class="c-etq"><span class="c-num">{num}</span>{t(etq)}</p>{dentro}</div>\n      '
+    redes = ''.join(f'<li><a class="c-link" href="{u}"{ext}>{x}</a></li>' for x, u in (
+        ('Instagram', 'https://instagram.com/'), ('LinkedIn', 'https://www.linkedin.com/in/jeronimo-nene'), ('Behance', 'https://www.behance.net/jernimonenetoro')))
     return f'''<section class="contacto" id="contacto" aria-labelledby="contactoTitulo">
   <div class="c-barra">
-    <p class="c-marca"><b>JERÓNIMO</b> NENE TORO</p>
+    <button class="c-marca" type="button" id="marcaContacto" aria-label="Volver" data-en-label="Back"><b>JERÓNIMO</b> NENE TORO</button>
+    {t(('LÁMINA 01/01 — CONTACTO', 'SHEET 01/01 — CONTACT'), 'span', 'class="c-lamina" aria-hidden="true"')}
     <button class="cerrar enlace" type="button" id="cerrarContacto"><span class="mascara">{t(('CERRAR', 'CLOSE'), 'span', 'class="rodillo" data-texto="CERRAR"')}</span></button>
   </div>
   <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
-  <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
-    {celda('c-campo c-mitad', lab('nombre', 'NOMBRE', 'NAME') + '<input id="c-nombre" name="name" type="text" autocomplete="name" required>')}{celda('c-campo c-mitad', lab('correo', 'CORREO', 'EMAIL') + '<input id="c-correo" name="email" type="email" autocomplete="email" required>')}<fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
-    {celda('c-rotulo', t(('SERVICIO', 'SERVICE')) + t(('Opcional, uno o varios', 'Optional, one or more'), 'small'))}{serv}</fieldset>
-    {celda('c-campo c-mensaje', lab('mensaje', 'CUÉNTAME TU PROYECTO', 'TELL ME ABOUT YOUR PROJECT') + '<textarea id="c-mensaje" name="message" rows="2" required></textarea>')}{celda('c-enviar', t(('ENVIAR', 'SEND'), 'span', 'id="enviarTexto"'), 'button', 'type="submit"')}<input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-  </form>
-  <nav class="cajetin c-redes" aria-label="Redes y correo">
-    {red('INSTAGRAM', 'https://instagram.com/')}{red('LINKEDIN', 'https://www.linkedin.com/in/jeronimo-nene')}{red('BEHANCE', 'https://www.behance.net/jernimonenetoro')}{red('jernen302@gmail.com', 'mailto:jernen302@gmail.com')}</nav>
+  <div class="c-cuerpo">
+    <div class="c-info">
+      {dato(1, '01', ('CORREO', 'EMAIL'), '<a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a>')}{dato(2, '02', ('REDES', 'SOCIAL'), f'<ul>{redes}</ul>')}{dato(3, '03', ('UBICACIÓN', 'LOCATION'), '<p>Colombia</p>')}{dato(4, '04', ('SERVICIOS', 'SERVICES'), t(('Diseño, planimetría y visualización arquitectónica.', 'Architectural design, drawings and visualization.'), 'p'))}</div>
+    <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
+      {celda('c-campo c-mitad', lab('nombre', 'NOMBRE', 'NAME') + '<input id="c-nombre" name="name" type="text" autocomplete="name" required>')}{celda('c-campo c-mitad', lab('correo', 'CORREO', 'EMAIL') + '<input id="c-correo" name="email" type="email" autocomplete="email" required>')}<fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
+      {celda('c-rotulo', t(('SERVICIO', 'SERVICE')) + t(('Opcional, uno o varios', 'Optional, one or more'), 'small'))}{serv}</fieldset>
+      {celda('c-campo c-mensaje', lab('mensaje', 'CUÉNTAME TU PROYECTO', 'TELL ME ABOUT YOUR PROJECT') + '<textarea id="c-mensaje" name="message" rows="3" required></textarea>')}{celda('c-enviar', t(('ENVIAR', 'SEND'), 'span', 'id="enviarTexto"') + '<span aria-hidden="true">→</span>', 'button', 'type="submit"')}<input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+  </div>
   <div class="c-pie"><span>© 2026</span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
 </section>
 '''

@@ -161,6 +161,12 @@
     document.addEventListener('idioma', function () { letrasFuera = false; if (!completo) letras(false); });
   }
   cerrar.addEventListener('click', function () { J.cerrarContacto(); });
+  // El nombre de la barra roja hace lo mismo que CERRAR; en celular (sin panel) sube a la galería
+  $('marcaContacto').addEventListener('click', function () {
+    var g = $('galeria');
+    if (enFlujo && g) J.irAY(g.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(raiz).getPropertyValue('--barra')) || 0));
+    else J.cerrarContacto();
+  });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && completo) J.cerrarContacto(); });
   todos('[data-contacto]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); J.abrirContacto(a); }); });
   if (location.hash === '#contacto' && !raiz.classList.contains('con-intro')) setTimeout(J.abrirContacto, 500);
