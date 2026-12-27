@@ -90,13 +90,13 @@ def contacto(B=''):
   <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
   <div class="c-cuerpo">
     <div class="c-info">
-      <p class="c-dato" style="--i:1"><a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a></p>
+      <p class="c-dato" style="--i:1">{t(('Arquitecto', 'Architect'))}<br><a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a></p>
       <ul class="c-dato" style="--i:2">{redes}</ul>
       <p class="c-dato" style="--i:3">Colombia</p>
     </div>
     <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
       {celda('c-campo c-mitad', lab('nombre', 'NOMBRE', 'NAME') + '<input id="c-nombre" name="name" type="text" autocomplete="name" required>')}{celda('c-campo c-mitad', lab('correo', 'CORREO', 'EMAIL') + '<input id="c-correo" name="email" type="email" autocomplete="email" required>')}<fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
-      {celda('c-rotulo', t(('SERVICIO', 'SERVICE')) + t(('Opcional, uno o varios', 'Optional, one or more'), 'small'))}{serv}</fieldset>
+      {celda('c-rotulo', t(('SERVICIO', 'SERVICE')) + t(('Opcional', 'Optional'), 'small'))}{serv}</fieldset>
       {celda('c-campo c-mensaje', lab('mensaje', 'CUÉNTAME TU PROYECTO', 'TELL ME ABOUT YOUR PROJECT') + '<textarea id="c-mensaje" name="message" rows="3" required></textarea>')}{celda('c-enviar', t(('ENVIAR', 'SEND'), 'span', 'id="enviarTexto"') + '<span aria-hidden="true">→</span>', 'button', 'type="submit"')}<p class="c-nota" style="--i:{n[0] + 1}">{t(('Al enviar aceptas el tratamiento de tus datos según la', 'By sending you accept the processing of your data under the'))} <a href="{B}legal.html">{t(('política de privacidad', 'privacy policy'))}</a>.</p><input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     </form>
   </div>
@@ -179,7 +179,7 @@ ESQUEMA = ('esquema', 'mapa', 'zonas de', 'perfil', 'localización', 'recorrido'
            'equipamientos', 'espacio público', 'apartamento tipo', 'cortes transversales')
 PLANO = ('planta', 'corte', 'isometría', 'axonometría', 'implantación', 'fachada')
 def tamano(d, k):
-    if len(d) > 3: return d[3]
+    if len(d) > 3: return d[3].rstrip('+')
     es = d[1].lower()
     if any(x in es for x in ESQUEMA): return 'p'
     if any(x in es for x in PLANO): return 'm'
@@ -187,6 +187,7 @@ def tamano(d, k):
 
 def proyecto(i, p):
     b = '../'; sig = P[(i + 1) % len(P)]; ims = list(p['imagenes']); prim, resto = parrafos(p)
+    rel = lambda d: M[d[0]][0] / M[d[0]][1]
     def foto(d, clase):
         n, es, en = d[:3]; w, h = M[n]
         leyenda = t((es.upper(), en.upper()), 'figcaption')
@@ -200,20 +201,31 @@ def proyecto(i, p):
         apoyo = f'<span class="foto apoyo">{img(n, b, "(max-width:900px) 100vw, 45vw", es, "loading=lazy decoding=async")}</span>'
     largo = ' largo' if sum(len(x[2]) for x in p['ficha']) + len(prim[0]) > 760 else ''
     cuerpo = f'<section class="bloque presenta{largo}">{t([n.upper() for n in p["nombre"]], "h1")}<dl class="datos">{ficha}</dl>{t(prim, "p")}{apoyo}</section>\n'
-    # Grupos: una imagen sola, o dos esquemas apaisados uno encima del otro
+    # Grupos: una imagen sola, o dos uno encima del otro con el mismo ancho
+    # (esquemas apaisados seguidos, o los marcados con "+" para apilarse con el siguiente)
     grupos, k = [], 0
     while ims:
         d = ims.pop(0); c = tamano(d, k); k += c != 'p'
-        r = M[d[0]][0] / M[d[0]][1]
-        if c == 'p' and r >= 1.15 and ims and tamano(ims[0], k) == 'p' and M[ims[0][0]][0] / M[ims[0][0]][1] >= 1.15:
-            grupos.append(f'<div class="pila">{foto(d, "p")}{foto(ims.pop(0), "p")}</div>\n')
+        if rel(d) < 0.6: c = 'g'   # dibujos muy verticales: a todo el alto
+        marcado = len(d) > 3 and d[3].endswith('+')
+        auto = c == 'p' and rel(d) >= 1.15 and ims and len(ims[0]) <= 3 and tamano(ims[0], k) == 'p' and rel(ims[0]) >= 1.15
+        if ims and (marcado or auto):
+            e2 = ims.pop(0); pk = 1 / (1 / rel(d) + 1 / rel(e2))
+            grupos.append(('pila', f'<div class="pila" style="--pk:{pk:.4f}">{foto(d, "p")}{foto(e2, "p")}</div>'))
         else:
-            grupos.append(foto(d, c) + '\n')
-    # Reparte el texto entre las imágenes, sin dejar párrafos al final
+            grupos.append((c, foto(d, c), rel(d)))
+    # Los párrafos van encima de una imagen mediana o pequeña, para no dejar columnas solo de texto
     salto = max(1, round(len(grupos) / (len(resto) + 1))) if resto else 0
+    pend = None
     for j, gr in enumerate(grupos):
-        cuerpo += gr
-        if resto and (j + 1) % salto == 0: cuerpo += f'<section class="bloque">{t(resto.pop(0), "p")}</section>\n'
+        if pend is not None and gr[0] in ('m', 'p') and gr[2] >= 0.8:
+            cuerpo += f'<div class="combo {gr[0]}" style="--r:{gr[2]:.4f}"><section class="bloque">{t(pend, "p")}</section>{gr[1]}</div>\n'; pend = None
+        else:
+            if pend is not None:
+                cuerpo += f'<section class="bloque">{t(pend, "p")}</section>\n'; pend = None
+            cuerpo += gr[1] + '\n'
+        if resto and (j + 1) % salto == 0 and pend is None: pend = resto.pop(0)
+    if pend is not None: resto.insert(0, pend)
     while resto: cuerpo += f'<section class="bloque">{t(resto.pop(0), "p")}</section>\n'
     extra = '''  try { if (sessionStorage.getItem('jnt-paso') === location.pathname.split('/').pop()) c.add('desde-foto'); sessionStorage.removeItem('jnt-paso'); } catch (e) {}
   if (!c.contains('quieto')) c.add('con-entrada');
