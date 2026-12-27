@@ -1,142 +1,374 @@
 {
- "d2-studio": [
-  2000,
-  1409
- ],
- "d2-studio-pilates-lounge": [
-  2000,
-  1125
- ],
- "d2-lounge-2": [
-  2000,
-  1125
- ],
- "d2-lockers": [
-  2000,
-  1125
- ],
- "d2-lounge-b": [
-  2000,
-  1125
- ],
- "d2-props": [
-  2000,
-  1125
- ],
- "d1-restaurante-bahia-aerea": [
-  2000,
-  1125
- ],
- "d1-cabanas": [
-  1920,
-  1080
- ],
- "d1-habitacion": [
-  1920,
-  1080
- ],
  "tayrona-main": [
   2000,
   1125
  ],
- "d5-tayrona-ilustracion": [
-  2000,
-  933
+ "tay-ilustracion": [
+  2400,
+  1120
  ],
- "d5-planta-2": [
-  2000,
-  2000
+ "tay-corte-topografico": [
+  2400,
+  960
  ],
- "tayronafachada-hero": [
-  2000,
-  1125
+ "tay-isometria": [
+  2400,
+  2400
  ],
- "tayrona-axo": [
-  1400,
-  1458
+ "tay-planta-1": [
+  2400,
+  2400
  ],
- "d5-planta-1": [
-  2000,
-  2000
+ "tay-planta-2": [
+  2400,
+  2400
  ],
- "d3-sol-fernandez-salon": [
-  2000,
-  1125
+ "tay-planta-3": [
+  2400,
+  2400
  ],
- "funcion-main": [
-  2000,
-  1125
+ "tay-corte": [
+  2400,
+  1680
  ],
- "planos-card": [
-  2000,
-  2000
+ "tay-interior": [
+  1920,
+  1080
  ],
- "sol-photo": [
-  1400,
-  1458
+ "sil-6": [
+  2400,
+  1350
  ],
- "sol-interior": [
-  1071,
-  578
+ "sil-1": [
+  2400,
+  1350
  ],
- "d4-enea-habitaciones": [
-  2000,
-  1125
+ "sil-2": [
+  2400,
+  1350
+ ],
+ "sil-8": [
+  2400,
+  1350
+ ],
+ "sil-3": [
+  2400,
+  1350
+ ],
+ "sil-5": [
+  2400,
+  1350
+ ],
+ "sil-7": [
+  2400,
+  1350
+ ],
+ "sil-4": [
+  2400,
+  1350
+ ],
+ "sil-9": [
+  2400,
+  1350
+ ],
+ "sil-14": [
+  2400,
+  1350
+ ],
+ "sil-planta": [
+  2400,
+  1697
+ ],
+ "bah-restaurante": [
+  1920,
+  1080
+ ],
+ "bah-aerea": [
+  2400,
+  1350
+ ],
+ "bah-esquema": [
+  2400,
+  791
+ ],
+ "bah-terraza": [
+  1920,
+  1080
+ ],
+ "bah-fachadas": [
+  2400,
+  629
+ ],
+ "bah-mirador": [
+  1920,
+  1080
+ ],
+ "bah-cabanas": [
+  1920,
+  1080
+ ],
+ "bah-habitacion": [
+  1920,
+  1080
+ ],
+ "bah-aerea-playa": [
+  1920,
+  1080
+ ],
+ "sol-fotomontaje": [
+  1629,
+  1080
+ ],
+ "sol-biblioteca": [
+  2400,
+  1350
+ ],
+ "sol-planta-1": [
+  2400,
+  2400
+ ],
+ "sol-planta-2": [
+  2400,
+  2400
+ ],
+ "sol-corte": [
+  2400,
+  1199
+ ],
+ "sol-detalles": [
+  2400,
+  1696
  ],
  "enea-main": [
   2000,
   1000
  ],
+ "ene-implantacion": [
+  2400,
+  2400
+ ],
+ "ene-corte-longitudinal": [
+  2400,
+  1996
+ ],
+ "ene-cortes": [
+  2400,
+  2036
+ ],
+ "ene-unidades": [
+  2400,
+  1549
+ ],
  "entre-main": [
   2000,
   1102
  ],
- "interwind-plaza": [
-  1760,
-  1000
+ "ent-fotomontaje": [
+  2400,
+  1322
  ],
- "interwind-interior": [
-  557,
-  652
+ "ent-axo": [
+  642,
+  2400
  ],
- "interwind-axo": [
-  510,
-  1700
+ "ent-detalles": [
+  2776,
+  700
  ],
- "tg-main": [
-  2000,
-  1509
+ "gen-galeria": [
+  2400,
+  1811
+ ],
+ "gen-skate": [
+  2400,
+  1352
+ ],
+ "gen-sombra-pg": [
+  2400,
+  1696
+ ],
+ "gen-viento-pg": [
+  2400,
+  1696
+ ],
+ "gen-sombra-pne": [
+  2400,
+  1696
+ ],
+ "gen-viento-pne": [
+  2400,
+  1696
+ ],
+ "gen-sombra-ps": [
+  2400,
+  1696
+ ],
+ "gen-viento-ps": [
+  2400,
+  1696
  ],
  "P7-MAIN": [
   2000,
   1000
  ],
- "v1-renovacion-vivienda-sala": [
-  2000,
-  1409
+ "mal-localizacion": [
+  1920,
+  1080
  ],
- "v1-cocina": [
-  2000,
-  1407
+ "mal-usos": [
+  1775,
+  999
  ],
- "v1-master": [
-  2000,
-  1409
+ "mal-perfil-1": [
+  2400,
+  895
  ],
- "v1-cocina-2": [
-  2000,
-  1409
+ "mal-mapa-3": [
+  1775,
+  999
  ],
- "v1-ensuite": [
-  2000,
-  1409
+ "mal-mapa-2": [
+  1775,
+  999
  ],
- "v1-laundry": [
-  2000,
-  1409
+ "mal-mapa-4": [
+  1775,
+  999
+ ],
+ "mal-mapa-5": [
+  1775,
+  999
+ ],
+ "mal-zonificacion": [
+  1787,
+  1692
+ ],
+ "mal-isometria": [
+  2400,
+  2400
+ ],
+ "mal-equipamiento": [
+  1920,
+  1080
+ ],
+ "mal-espacio-publico": [
+  1920,
+  1080
+ ],
+ "mal-vias": [
+  1920,
+  1080
+ ],
+ "mal-perfil-2": [
+  2400,
+  866
+ ],
+ "pet-1": [
+  2400,
+  1690
+ ],
+ "pet-5": [
+  2400,
+  1690
+ ],
+ "pet-13": [
+  2400,
+  1690
+ ],
+ "pet-2": [
+  2400,
+  1688
+ ],
+ "pet-4": [
+  2400,
+  1690
+ ],
+ "pet-11": [
+  2400,
+  1688
+ ],
+ "pet-17-1": [
+  2400,
+  1691
+ ],
+ "pet-35": [
+  2400,
+  1690
+ ],
+ "pet-19-2": [
+  2400,
+  1688
+ ],
+ "pet-30": [
+  2400,
+  1690
+ ],
+ "pet-44": [
+  2400,
+  1691
+ ],
+ "pet-20": [
+  2400,
+  1688
+ ],
+ "pet-21": [
+  2400,
+  1688
+ ],
+ "pet-39": [
+  2400,
+  1691
+ ],
+ "pet-22": [
+  2400,
+  1688
+ ],
+ "pet-27-1": [
+  2400,
+  1691
+ ],
+ "mis-deck": [
+  2400,
+  1350
  ],
  "v2-vivienda-rural-fachada": [
   2000,
   1409
+ ],
+ "mis-b2": [
+  2400,
+  1689
+ ],
+ "mis-c2": [
+  2400,
+  1689
+ ],
+ "mis-d2": [
+  2400,
+  1690
+ ],
+ "mis-f2": [
+  2400,
+  1689
+ ],
+ "mis-perspectiva-1": [
+  2400,
+  1527
+ ],
+ "mis-perspectiva-2": [
+  2400,
+  1527
+ ],
+ "mis-perspectiva-3": [
+  2400,
+  1598
+ ],
+ "mis-corte-1": [
+  2400,
+  1867
+ ],
+ "mis-corte-2": [
+  2400,
+  960
  ]
 }
