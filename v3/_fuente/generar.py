@@ -217,8 +217,7 @@ def proyecto(i, p):
             if rel(d) < 0.6: c = 'g'   # dibujos muy verticales: a todo el alto
             # "g:0.5": grande a una fracción del alto, para dibujos que deben compartir escala
             fr = c.split(':')[1] if c.startswith('g:') else ''
-            if c.startswith('g'): c = 'g'
-            else: c = 'm ' + ('rect' if rel(d) >= 1.2 else 'cuad')
+            c = 'g'   # toda imagen suelta va grande; "g:0.5" la deja a una fracción del alto (cortes muy largos)
             f = foto(d, c)
             if fr: f = f.replace('style="--r:', f'style="--k:{fr};--r:', 1)
             grupos.append(f)
@@ -228,8 +227,14 @@ def proyecto(i, p):
         x = resto.pop(0)
         if len(x[0]) < 380 and resto and len(resto[0][0]) < 480: bloques.append([x, resto.pop(0)])
         else: bloques.append([x])
-    paso = (len(grupos) + 1) / (len(bloques) + 1) if bloques else 0
-    marcas = {max(1, round(paso * (j + 1))) for j in range(len(bloques))}
+    # Entre un texto y el siguiente van al menos dos grupos de imágenes; si sobran textos, se unen
+    G = len(grupos)
+    while len(bloques) > max(1, G // 2) and len(bloques) > 1: bloques[-2] = bloques[-2] + bloques.pop()
+    marcas, ant = [], 0
+    for j in range(len(bloques)):
+        m = max(round((j + 1) * G / (len(bloques) + 1)), ant + 2)
+        marcas.append(min(m, G)); ant = m
+    marcas = set(marcas)
     for j, gr in enumerate(grupos, 1):
         cuerpo += gr + '\n'
         if j in marcas and bloques: cuerpo += '<section class="bloque">' + ''.join(t(x, 'p') for x in bloques.pop(0)) + '</section>\n'
