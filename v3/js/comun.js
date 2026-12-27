@@ -118,9 +118,10 @@
       st.transform = ''; titulo.style.transform = ''; apilar(0);
       st.clipPath = q ? 'inset(' + origen.t * q + 'px ' + origen.d * q + 'px ' + origen.b * q + 'px ' + origen.i * q + 'px)' : '';
     } else if (tarjeta) {
+      // La tarjeta llega hasta el centro de la pantalla y ahí se queda: se alarga y crece desde el centro
       var w = tarjeta.w === undefined ? 1 : tarjeta.w, q = 1 - J.limitar((e - 0.4) / 0.55, 0, 1);
       st.clipPath = w < 1 ? 'inset(0px ' + (1 - w) / 2 * panel.offsetWidth + 'px)' : '';
-      st.transform = e < 1 ? 'translate3d(' + (tarjeta.x - (1 - w) / 2 * panel.offsetWidth * tarjeta.s) + 'px,' + tarjeta.y + 'px,0) scale(' + tarjeta.s + ')' : '';
+      st.transform = e < 1 ? 'translate3d(' + (Math.max(tarjeta.x + w * panel.offsetWidth * tarjeta.s / 2, panel.offsetWidth / 2) - panel.offsetWidth * tarjeta.s / 2) + 'px,' + tarjeta.y + 'px,0) scale(' + tarjeta.s + ')' : '';
       titulo.style.transform = 'translateY(' + ((centrado + (pila ? pila.y2 / 2 : 0)) * (1 - e) - (pila ? pila.y2 / 2 * q : 0)) + 'px)';   // de tarjeta: solo el título, centrado
       apilar(q);
     }

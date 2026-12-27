@@ -7,7 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); V3 = os.path.dirname(AQUI)
 P = json.load(open(os.path.join(AQUI, 'proyectos.json')))
 M = json.load(open(os.path.join(AQUI, 'medidas.json')))
 CAT = {'diseno': ('ARQUITECTURA', 'ARCHITECTURE'), 'visualizacion': ('VISUALIZACIÓN', 'VISUALIZATION')}
-HERO = ['studio-pilates', 'renovacion-vivienda', 'restaurante-bahia', 'vivienda-rural', 'sol-fernandez']
+HERO = ['tayrona', 'studio-pilates', 'restaurante-bahia', 'renovacion-vivienda', 'sol-fernandez']   # el primero es siempre el primer proyecto de la galería
 por = {p['slug']: p for p in P}
 
 def ver(ruta):
@@ -249,10 +249,7 @@ LEGAL = [
  (('Cuánto tiempo', 'How long'), [
   ('Se conservan mientras dure la conversación y hasta dos años después del último contacto, salvo que una relación profesional obligue a guardarlos más tiempo.', 'It is kept for as long as the conversation lasts and up to two years after the last contact, unless a professional relationship requires keeping it longer.')]),
  (('Tus derechos', 'Your rights'), [
-  ('Puedes pedir acceso, corrección, borrado, oposición, limitación o portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a jernen302@gmail.com.', 'You can ask to access, correct, delete, object to, restrict or port your data, and withdraw your consent at any time, by writing to jernen302@gmail.com.'),
-  ('Si crees que no se respetaron, puedes reclamar ante la autoridad de protección de datos de tu país en la Unión Europea, o ante la Superintendencia de Industria y Comercio en Colombia.', 'If you believe they were not respected, you can complain to the data protection authority of your country in the European Union, or to the Superintendencia de Industria y Comercio in Colombia.')]),
- (('Almacenamiento en tu navegador', 'Storage in your browser'), [
-  ('El sitio guarda en tu navegador el idioma que elegiste y si ya viste la animación de entrada. Esa información no sale de tu equipo y solo sirve para que el sitio funcione. Fuentes y librerías están alojadas en el propio sitio, sin conexiones a terceros.', 'The website stores in your browser the language you chose and whether you have already seen the intro animation. This information never leaves your device and is only used to make the site work. Fonts and libraries are hosted on the site itself, with no third-party connections.')]),
+  ('Puedes pedir acceso, corrección, borrado, oposición, limitación o portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a jernen302@gmail.com.', 'You can ask to access, correct, delete, object to, restrict or port your data, and withdraw your consent at any time, by writing to jernen302@gmail.com.')]),
  (('Cambios', 'Changes'), [
   ('Este texto puede actualizarse. Última actualización: 22 de diciembre de 2026.', 'This text may be updated. Last updated: December 22, 2026.')]),
 ]
