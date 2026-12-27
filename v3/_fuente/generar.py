@@ -174,26 +174,47 @@ def home():
 def parrafos(p):
     return p['textos'][0], p['textos'][1:]
 
+# Tamaño de cada imagen en la página de proyecto: g (grande), m (mediano), p (esquema pequeño, se apila de a dos)
+ESQUEMA = ('esquema', 'mapa', 'zonas de', 'perfil', 'localización', 'recorrido', 'frentes', 'red de', 'detalles', 'unidades',
+           'equipamientos', 'espacio público', 'apartamento tipo', 'cortes transversales')
+PLANO = ('planta', 'corte', 'isometría', 'axonometría', 'implantación', 'fachada')
+def tamano(d, k):
+    if len(d) > 3: return d[3]
+    es = d[1].lower()
+    if any(x in es for x in ESQUEMA): return 'p'
+    if any(x in es for x in PLANO): return 'm'
+    return 'g' if k % 2 == 0 else 'm'
+
 def proyecto(i, p):
     b = '../'; sig = P[(i + 1) % len(P)]; ims = list(p['imagenes']); prim, resto = parrafos(p)
-    def foto(d, clase, arriba=False):
-        n, es, en = d; w, h = M[n]
+    def foto(d, clase):
+        n, es, en = d[:3]; w, h = M[n]
         leyenda = t((es.upper(), en.upper()), 'figcaption')
         f = f'<span class="foto">{img(n, b, "(max-width:900px) 100vw, 60vw", es, "loading=lazy decoding=async")}</span>'
-        return f'<figure class="cuadro {clase}" style="--r:{w / h:.4f}">{leyenda + f if arriba else f + leyenda}</figure>\n'
+        return f'<figure class="cuadro {clase}" style="--r:{w / h:.4f}">{f + leyenda}</figure>'
     ficha = ''.join(f'<div>{t((x[0], x[1]), "dt")}{t((x[2], x[3]), "dd")}</div>' for x in p['ficha'])
     # Texto corto: una foto debajo, como en el Canva
     apoyo = ''
     if len(prim[0]) < 220 and len(ims) > 1:
-        n, es, en = ims.pop()
+        n, es, en = ims.pop()[:3]
         apoyo = f'<span class="foto apoyo">{img(n, b, "(max-width:900px) 100vw, 45vw", es, "loading=lazy decoding=async")}</span>'
-    cuerpo = f'<section class="bloque presenta">{t([n.upper() for n in p["nombre"]], "h1")}<dl class="datos">{ficha}</dl>{t(prim, "p")}{apoyo}</section>\n'
-    clases = [('alto', False), ('bajo', True), ('medio', False), ('alto', False), ('bajo', True)]
-    k = 0
-    while ims or resto:
-        if ims:
-            c, a = clases[k % len(clases)]; cuerpo += foto(ims.pop(0), c, a); k += 1
-        if resto: cuerpo += f'<section class="bloque">{t(resto.pop(0), "p")}</section>\n'
+    largo = ' largo' if sum(len(x[2]) for x in p['ficha']) + len(prim[0]) > 760 else ''
+    cuerpo = f'<section class="bloque presenta{largo}">{t([n.upper() for n in p["nombre"]], "h1")}<dl class="datos">{ficha}</dl>{t(prim, "p")}{apoyo}</section>\n'
+    # Grupos: una imagen sola, o dos esquemas apaisados uno encima del otro
+    grupos, k = [], 0
+    while ims:
+        d = ims.pop(0); c = tamano(d, k); k += c != 'p'
+        r = M[d[0]][0] / M[d[0]][1]
+        if c == 'p' and r >= 1.15 and ims and tamano(ims[0], k) == 'p' and M[ims[0][0]][0] / M[ims[0][0]][1] >= 1.15:
+            grupos.append(f'<div class="pila">{foto(d, "p")}{foto(ims.pop(0), "p")}</div>\n')
+        else:
+            grupos.append(foto(d, c) + '\n')
+    # Reparte el texto entre las imágenes, sin dejar párrafos al final
+    salto = max(1, round(len(grupos) / (len(resto) + 1))) if resto else 0
+    for j, gr in enumerate(grupos):
+        cuerpo += gr
+        if resto and (j + 1) % salto == 0: cuerpo += f'<section class="bloque">{t(resto.pop(0), "p")}</section>\n'
+    while resto: cuerpo += f'<section class="bloque">{t(resto.pop(0), "p")}</section>\n'
     extra = '''  try { if (sessionStorage.getItem('jnt-paso') === location.pathname.split('/').pop()) c.add('desde-foto'); sessionStorage.removeItem('jnt-paso'); } catch (e) {}
   if (!c.contains('quieto')) c.add('con-entrada');
 '''

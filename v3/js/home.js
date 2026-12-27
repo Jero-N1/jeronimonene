@@ -125,7 +125,7 @@
     var dx = izq + w - (mx + (mg - mx) * e) - g.fx - g.rx, dy = sup + h - (my + (mg - my) * e) - g.fy - g.ry;
     rot.style.transform = p ? 'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + (1 - 0.26 * e) + ')' : '';
     rot.style.opacity = velo.style.opacity = p ? op : '';
-    nombreHero.style.transform = 'translate3d(' + (izq + w / 2 - g.fx - g.fw / 2) + 'px,' + (sup + h / 2 - g.fy - g.fh / 2) + 'px,0)';
+    nombreHero.style.transform = 'translate3d(' + (izq + w / 2 - g.fx - g.fw / 2) + 'px,' + (sup + h - g.fy - g.fh) + 'px,0)';   // nombre abajo, como en las demás tarjetas
     hero.classList.toggle('en-galeria', p > 0.98);
 
     // El resto de la tira entra desde la derecha
