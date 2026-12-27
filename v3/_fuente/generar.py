@@ -201,32 +201,39 @@ def proyecto(i, p):
         apoyo = f'<span class="foto apoyo">{img(n, b, "(max-width:900px) 100vw, 45vw", es, "loading=lazy decoding=async")}</span>'
     largo = ' largo' if sum(len(x[2]) for x in p['ficha']) + len(prim[0]) > 760 else ''
     cuerpo = f'<section class="bloque presenta{largo}">{t([n.upper() for n in p["nombre"]], "h1")}<dl class="datos">{ficha}</dl>{t(prim, "p")}{apoyo}</section>\n'
-    # Grupos: una imagen sola, o dos uno encima del otro con el mismo ancho
-    # (esquemas apaisados seguidos, o los marcados con "+" para apilarse con el siguiente)
+    # Dos tamaños: g (todo el alto) y m (alto fijo del proyecto: uno para rectangulares y otro para cuadradas).
+    # Las marcadas con "+" se apilan con la siguiente, todas con el mismo ancho.
     grupos, k = [], 0
     while ims:
         d = ims.pop(0); c = tamano(d, k); k += c != 'p'
-        if rel(d) < 0.6: c = 'g'   # dibujos muy verticales: a todo el alto
-        marcado = len(d) > 3 and d[3].endswith('+')
-        auto = c == 'p' and rel(d) >= 1.15 and ims and len(ims[0]) <= 3 and tamano(ims[0], k) == 'p' and rel(ims[0]) >= 1.15
-        if ims and (marcado or auto):
-            e2 = ims.pop(0); pk = 1 / (1 / rel(d) + 1 / rel(e2))
-            grupos.append(('pila', f'<div class="pila" style="--pk:{pk:.4f}">{foto(d, "p")}{foto(e2, "p")}</div>'))
+        pila = [d]
+        while (len(pila[-1]) > 3 and pila[-1][3].endswith('+')) and ims: pila.append(ims.pop(0))
+        if len(pila) == 1 and c == 'p' and rel(d) >= 1.15 and ims and len(ims[0]) <= 3 and tamano(ims[0], k) == 'p' and rel(ims[0]) >= 1.15:
+            pila.append(ims.pop(0))
+        if len(pila) > 1:
+            pk = 1 / sum(1 / rel(x) for x in pila)
+            grupos.append(f'<div class="pila" style="--pk:{pk:.4f};--n:{len(pila)}">' + ''.join(foto(x, 'p') for x in pila) + '</div>')
         else:
-            grupos.append((c, foto(d, c), rel(d)))
-    # Los párrafos van encima de una imagen mediana o pequeña, para no dejar columnas solo de texto
-    salto = max(1, round(len(grupos) / (len(resto) + 1))) if resto else 0
-    pend = None
-    for j, gr in enumerate(grupos):
-        if pend is not None and gr[0] in ('m', 'p') and gr[2] >= 0.8:
-            cuerpo += f'<div class="combo {gr[0]}" style="--r:{gr[2]:.4f}"><section class="bloque">{t(pend, "p")}</section>{gr[1]}</div>\n'; pend = None
-        else:
-            if pend is not None:
-                cuerpo += f'<section class="bloque">{t(pend, "p")}</section>\n'; pend = None
-            cuerpo += gr[1] + '\n'
-        if resto and (j + 1) % salto == 0 and pend is None: pend = resto.pop(0)
-    if pend is not None: resto.insert(0, pend)
-    while resto: cuerpo += f'<section class="bloque">{t(resto.pop(0), "p")}</section>\n'
+            if rel(d) < 0.6: c = 'g'   # dibujos muy verticales: a todo el alto
+            # "g:0.5": grande a una fracción del alto, para dibujos que deben compartir escala
+            fr = c.split(':')[1] if c.startswith('g:') else ''
+            if c.startswith('g'): c = 'g'
+            else: c = 'm ' + ('rect' if rel(d) >= 1.2 else 'cuad')
+            f = foto(d, c)
+            if fr: f = f.replace('style="--r:', f'style="--k:{fr};--r:', 1)
+            grupos.append(f)
+    # Párrafos en su propia columna: uno largo, o dos cortos uno encima del otro
+    bloques = []
+    while resto:
+        x = resto.pop(0)
+        if len(x[0]) < 380 and resto and len(resto[0][0]) < 480: bloques.append([x, resto.pop(0)])
+        else: bloques.append([x])
+    paso = (len(grupos) + 1) / (len(bloques) + 1) if bloques else 0
+    marcas = {max(1, round(paso * (j + 1))) for j in range(len(bloques))}
+    for j, gr in enumerate(grupos, 1):
+        cuerpo += gr + '\n'
+        if j in marcas and bloques: cuerpo += '<section class="bloque">' + ''.join(t(x, 'p') for x in bloques.pop(0)) + '</section>\n'
+    for bl in bloques: cuerpo += '<section class="bloque">' + ''.join(t(x, 'p') for x in bl) + '</section>\n'
     extra = '''  try { if (sessionStorage.getItem('jnt-paso') === location.pathname.split('/').pop()) c.add('desde-foto'); sessionStorage.removeItem('jnt-paso'); } catch (e) {}
   if (!c.contains('quieto')) c.add('con-entrada');
 '''
@@ -235,7 +242,7 @@ def proyecto(i, p):
 {barra(b)}
 <main id="principal">
   <div class="recorrido" id="recorrido"><div class="escenario">
-    <div class="pista" id="pista">
+    <div class="pista" id="pista" style="--mr:{p.get('medio', [0.5, 0.7])[0]};--ms:{p.get('medio', [0.5, 0.7])[1]}">
       <div class="portada" id="portada"><span class="portada-int">{img(p['portada'], b, '(max-width:900px) 180vw, 100vw', p['nombre'][0], 'fetchpriority="high" decoding="sync"')}</span><span class="velo"></span>{rotulo(p).replace('<span class="rotulo-', '<span data-ui class="rotulo-')}</div>
 {cuerpo}      <a class="siguiente" href="{sig['slug']}.html"><span class="sig-texto">{t(('SIGUIENTE', 'NEXT'), 'span', 'class="sig-aviso"')}{t([n.upper() for n in sig['nombre']], 'span', 'class="sig-nombre"')}</span><span class="foto">{img(sig['portada'], b, '(max-width:900px) 100vw, 60vw', '', 'loading="lazy" decoding="async"')}</span></a>
     </div>

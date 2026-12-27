@@ -51,6 +51,10 @@
   2400,
   1350
  ],
+ "sil-planta-general": [
+  2065,
+  1312
+ ],
  "sil-8": [
   2400,
   1350
@@ -79,10 +83,6 @@
   2400,
   1350
  ],
- "sil-planta": [
-  2400,
-  1697
- ],
  "d1-restaurante-bahia-aerea": [
   2000,
   1125
@@ -90,10 +90,6 @@
  "bah-restaurante": [
   1920,
   1080
- ],
- "bah-esquema": [
-  2400,
-  791
  ],
  "bah-fachadas": [
   2400,
@@ -143,9 +139,21 @@
   2400,
   1199
  ],
- "sol-detalles": [
-  2400,
-  1696
+ "sol-det-cocina-planta": [
+  1065,
+  926
+ ],
+ "sol-det-cocina-corte": [
+  1070,
+  558
+ ],
+ "sol-det-bano-planta": [
+  1174,
+  618
+ ],
+ "sol-det-bano-corte": [
+  1076,
+  592
  ],
  "d4-enea-habitaciones": [
   2000,
@@ -157,11 +165,15 @@
  ],
  "ene-corte-longitudinal": [
   2400,
-  1996
+  574
  ],
- "ene-cortes": [
-  2400,
-  2036
+ "ene-corte-1": [
+  2107,
+  572
+ ],
+ "ene-corte-2": [
+  1741,
+  963
  ],
  "ene-planta-1": [
   759,
@@ -195,17 +207,33 @@
   2400,
   1322
  ],
+ "interwind-plaza": [
+  1760,
+  1000
+ ],
  "ent-axo": [
   642,
   2400
  ],
- "ent-detalles": [
-  2776,
-  700
+ "ent-det-1": [
+  792,
+  612
+ ],
+ "ent-det-2": [
+  887,
+  702
+ ],
+ "ent-det-3": [
+  792,
+  612
  ],
  "tg-main": [
   2000,
   1509
+ ],
+ "gen-galeria": [
+  2400,
+  1811
  ],
  "gen-skate": [
   2400,
@@ -274,10 +302,6 @@
  "mal-isometria": [
   2400,
   2400
- ],
- "mal-espacio-publico": [
-  1920,
-  1080
  ],
  "mal-via-vehicular": [
   1475,

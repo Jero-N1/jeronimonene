@@ -170,8 +170,8 @@ html:not(.horizontal) .pestanas{ position:sticky; z-index:20; top:var(--barra); 
 .js:not(.quieto) .sube.visto{ opacity:1; translate:0 0; transition:opacity .8s,translate 1s var(--salida); }
 .horizontal .por-ver{ clip-path:inset(0 100% 0 0); }
 .horizontal .por-ver.visto{ clip-path:inset(0 0 0 0); transition:clip-path 1.15s cubic-bezier(.7,0,.15,1); }
-.horizontal .por-ver img{ scale:1.2; }
-.horizontal .por-ver.visto img{ scale:1.08; transition:scale 1.7s var(--salida); }
+.horizontal .por-ver img{ scale:1.06; }
+.horizontal .por-ver.visto img{ scale:1; transition:scale 1.7s var(--salida); }
 
 /* Fotos que se descubren al entrar (flujo vertical con JS) */
 .js:not(.quieto):not(.horizontal) .por-ver{ clip-path:inset(100% 0 0 0); }
@@ -215,22 +215,13 @@ html:not(.horizontal) .cuadro.p .foto{ margin:0 var(--margen); }
 .horizontal .pista{ --cap:4.2vh; }
 .horizontal .bloque:not(.presenta){ align-self:end; padding-bottom:calc(var(--cap) - .4em); }
 .horizontal .cuadro{ align-self:end; display:flex; flex-direction:column; }
-.horizontal .cuadro .foto{ width:min(calc(var(--fh) * var(--r)), var(--maxw)); height:auto; aspect-ratio:var(--r); }
+.horizontal .cuadro .foto{ width:calc(var(--fh) * var(--r)); height:auto; aspect-ratio:var(--r); }
 .horizontal .cuadro figcaption{ height:var(--cap); padding:1.3vh 0 0; font-size:clamp(11px,.7vw,13px); letter-spacing:.06em; white-space:nowrap; }
-.horizontal .g{ --fh:calc(var(--h) - var(--cap) - 3vh); --maxw:64vw; }
-.horizontal .m{ --fh:calc(var(--h) * .64); --maxw:46vw; }
-.horizontal .p{ --fh:calc(var(--h) * .4); --maxw:32vw; }
+.horizontal .g{ --fh:calc((var(--h) - var(--cap) - 3vh) * var(--k, 1)); }
+.horizontal .m.rect{ --fh:calc(var(--h) * var(--mr)); }
+.horizontal .m.cuad{ --fh:calc(var(--h) * var(--ms)); }
 .horizontal .pila{ align-self:end; display:flex; flex-direction:column; gap:2.4vh; }
-.horizontal .pila .p .foto{ width:min(calc((var(--h) - 2 * var(--cap) - 2.4vh - 6vh) * var(--pk)), 44vw); }
-/* Párrafo encima de una imagen mediana o pequeña, apoyado en la misma línea inferior */
-.horizontal .combo{ align-self:end; display:flex; flex-direction:column; justify-content:flex-end; gap:3.2vh; height:calc(var(--h) - 2vh); width:max(28vw, min(calc(var(--fh) * var(--r)), var(--maxw))); }
-.horizontal .combo.m{ --fh:calc(var(--h) * .46); }
-.horizontal .combo.p{ --fh:calc(var(--h) * .36); }
-.horizontal .combo .bloque{ flex:none; width:auto; padding:0; }
-/* La imagen toma el alto que deje el texto, sin recortarse, asentada abajo a la izquierda */
-.horizontal .combo .cuadro{ flex:0 1 auto; min-height:0; height:calc(var(--fh) + var(--cap)); align-self:stretch; }
-.horizontal .combo .cuadro .foto{ flex:1 1 auto; min-height:0; width:100%; height:auto; aspect-ratio:auto; }
-.horizontal .combo .cuadro img{ object-fit:contain; object-position:left bottom; }
+.horizontal .pila .p .foto{ width:min(calc((var(--h) - var(--n) * var(--cap) - (var(--n) - 1) * 2.4vh - 6vh) * var(--pk)), 46vw); }
 .horizontal .siguiente{ display:flex; align-items:center; gap:4vw; }
 .horizontal .sig-texto{ width:27vw; padding:0; }
 .horizontal .sig-aviso{ font-size:var(--t-nav); margin-bottom:1vh; }
