@@ -33,6 +33,10 @@ def cabeza(titulo, desc, b, extra=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
+<link rel="icon" href="{b}favicon.ico" sizes="48x48">
+<link rel="icon" href="{b}img/icono-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{b}apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="preload" href="{b}fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{b}fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{b}{ver('css/v3.css')}">
