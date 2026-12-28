@@ -2,173 +2,123 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jerónimo Nene Toro — Portafolio de Arquitectura</title>
-<meta name="description" content="Portafolio de arquitectura de Jerónimo Nene Toro. Proyectos residenciales, institucionales y de visualización arquitectónica.">
-<link rel="stylesheet" href="css/style.css?v=portfolio-imagenes-20261204">
+<meta name="description" content="Portafolio de arquitectura y visualización de Jerónimo Nene Toro.">
+<link rel="preload" href="fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/v3.css?v=0f458d9e">
+<script>
+(function (d) {
+  var c = d.classList, q = function (m) { return matchMedia(m).matches; };
+  c.add('js');
+  if (q('(prefers-reduced-motion: reduce)')) c.add('quieto');
+  else if (q('(min-width: 900px) and (min-height: 560px)')) c.add('horizontal');
+  // La carga se ve al llegar y al recargar; no al volver desde otra página del sitio
+  var visto = false, tipo = '';
+  try { visto = sessionStorage.getItem('jnt-dentro') === '1'; } catch (e) {}
+  try { tipo = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
+  if (!c.contains('quieto')) c.add(tipo === 'reload' || (!visto && !location.hash && tipo !== 'back_forward') ? 'con-intro' : 'con-entrada');
+})(document.documentElement);
+</script>
 </head>
 <body class="home">
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio" data-ir="inicio" aria-label="Jerónimo Nene Toro, inicio"><span class="mascara"><span data-ui><b>JERÓNIMO</b> NENE TORO</span></span></a>
+  <nav class="barra-nav" aria-label="Principal">
+    <a class="enlace enlace-centro" href="#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="PROYECTOS" data-en="PROJECTS">PROYECTOS</span></span></a>
+    <a class="enlace" href="#contacto" data-contacto><span class="mascara"><span data-ui class="rodillo" data-texto="CONTACTO" data-en="CONTACT">CONTACTO</span></span></a>
+  </nav>
+</header>
 
-<!-- Nav flotante: franja completa de lado a lado, vidrio líquido -->
-<nav class="floating-nav visible home-navigation" id="floatingNav" aria-label="Navegación principal"><span class="fn-language" lang="es" aria-label="Idioma: español">ES</span><a class="fn-section-brand" href="#inicio" aria-label="Jerónimo Nene Toro, volver al inicio"><img src="img/logo-nene.png" alt="Jerónimo Nene Toro" class="fn-logo" decoding="async"></a><span class="fn-section-title" aria-hidden="true">Visualización</span><a href="contacto.html" class="fn-contact">Contacto</a><button class="fn-toggle" id="fnToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="portfolioMenu"><span class="fn-toggle-mark" aria-hidden="true">+</span></button></nav>
-<div class="portfolio-menu" id="portfolioMenu" hidden role="dialog" aria-modal="true" aria-labelledby="portfolioMenuTitle">
-  <svg class="menu-blueprint" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-80 190 130 70 318 112 498 42 650 95 852 28 1048 82 1270 20 1510 120M-70 220 140 100 328 142 508 72 660 125 862 58 1058 112 1280 50 1520 150M85 860 135 645 245 568 225 418 316 310 292 200 385 115M115 880 165 665 275 588 255 438 346 330 322 220 415 135M510 920 578 755 710 690 760 538 875 490 918 342 1070 290 1140 155M550 930 618 785 750 720 800 568 915 520 958 372 1110 320 1180 185M880 625h110v-78h104v78h105v104H880zM990 547V420h104v127M1094 651v-92h105M190 264v92m-46-46h92m-59-33 66 66m0-66-66 66"/><circle cx="202" cy="310" r="46"/><circle cx="202" cy="310" r="36"/><circle cx="285" cy="258" r="18"/><circle cx="285" cy="258" r="10"/><path d="M60 480h150v92H60zM80 500h110v52H80zM340 440h78v128h-78zM360 460h38v88h-38zM1190 440h160v160h-160zM1210 460h120v120h-120zM1250 460v120m40-120v120m-80-80h120m-120 40h120"/></g></svg>
-  <div class="portfolio-menu-inner"><header class="portfolio-menu-header"><a href="index.html" class="menu-wordmark" aria-label="Jerónimo Nene Toro — Main"><span>JERÓNIMO</span><small>NENE TORO</small></a><div class="portfolio-menu-actions"><a href="contacto.html" class="menu-contact">Contacto</a><button class="menu-close" id="menuClose" type="button" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button></div></header>
-  <div class="portfolio-menu-content"><h2 class="visually-hidden" id="portfolioMenuTitle">Menú principal</h2><nav class="menu-primary" aria-label="Secciones"><a href="trabajo/visualizacion.html" class="menu-primary-link" data-menu-reveal><span>Visualización</span><span aria-hidden="true">+</span></a><a href="trabajo/diseno.html" class="menu-primary-link" data-menu-reveal><span>Diseño</span><span aria-hidden="true">+</span></a><a href="index.html#flipbook" class="menu-primary-link" data-menu-reveal><span>Flipbook</span><span aria-hidden="true">+</span></a></nav><div class="menu-projects" aria-label="Proyectos destacados"><a href="proyectos/tayrona.html" class="menu-project-card" data-menu-reveal><img src="img/d5-tayrona-ilustracion.jpg" alt="Pabellón Tayrona" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Pabellón Tayrona</span><span aria-hidden="true">↗</span></span></a><a href="proyectos/interwind.html" class="menu-project-card" data-menu-reveal><img src="img/interwind-hero.jpg" alt="Pabellón Interwind" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Interwind</span><span aria-hidden="true">↗</span></span></a><a href="proyectos/sol-fernandez.html" class="menu-project-card" data-menu-reveal><img src="img/d3-sol-fernandez-salon.jpg" alt="Proyecto Sol Fernández" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Sol Fernández</span><span aria-hidden="true">↗</span></span></a></div></div><footer class="portfolio-menu-footer"><span>© 2026 Jerónimo Nene Toro</span><div class="menu-social-links"><a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:jernen302@gmail.com">Correo</a></div><span>Colombia</span></footer></div>
-</div>
+<main id="principal">
+  <h1 class="solo-lector" data-en="Jerónimo Nene Toro, architect">Jerónimo Nene Toro, arquitecto</h1>
+  <div class="recorrido" id="recorrido"><div class="escenario" id="inicio">
 
-<main>
-
-  <!-- ============ HERO INMERSIVO ============ -->
-  <section class="hero-immersive" id="inicio" aria-label="Presentación de Jerónimo Nene Toro">
-    <div class="hero-backgrounds" id="heroBackgrounds" aria-hidden="true">
-      <img class="hi-bg is-active" src="img/d1-restaurante-bahia-aerea.jpg" alt="" decoding="async" fetchpriority="high">
-      <img class="hi-bg" src="img/d2-studio.jpg" alt="" decoding="async">
-    </div>
-
-    <div class="hi-content">
-      <span class="hi-sub">Arquitecto</span>
-      <h1 class="hi-name">Jerónimo</h1>
-      <span class="hi-last">Nene Toro</span>
-    </div>
-
-    <p class="hero-project-title" id="heroProjectTitle">Restaurante Bahía</p>
-    <nav class="hero-bottom-bar" aria-label="Explorar proyectos">
-      <a class="hero-category-link" href="#servicios-diseno">Diseño</a>
-      <a class="hero-explore-link" href="#servicios" aria-label="Desplazarse a los proyectos">
-        <svg viewBox="0 0 88 32" aria-hidden="true" focusable="false"><path d="M4 5 44 27 84 5"/></svg>
+    <div class="escena" id="escena">
+      <a class="hero" id="hero" href="proyectos/tayrona.html" aria-labelledby="rotuloCat rotuloProy">
+        <span class="marco" id="marco">
+          <span class="rafaga" id="rafaga" aria-hidden="true"></span>
+      <span class="lamina es-activa" data-cat="ARQUITECTURA" data-cat-en="ARCHITECTURE" data-proyecto="CENTRO ARQUEOLÓGICO TAYRONA, SANTA MARTA" data-proyecto-en="TAYRONA ARCHAEOLOGICAL CENTER, SANTA MARTA" data-href="proyectos/tayrona.html"><span class="lamina-int"><img src="img/p/tayronafachada-hero-1900.webp" srcset="img/p/tayronafachada-hero-900.webp 900w, img/p/tayronafachada-hero-1900.webp 1900w" sizes="(max-width:900px) 180vw, 92vw" width="2000" height="1125" alt="" fetchpriority="high"></span></span>
+      <span class="lamina" data-cat="INTERIORISMO" data-cat-en="INTERIOR DESIGN" data-proyecto="SILHOUETTE ESTUDIO DE PILATES, LAGOS" data-proyecto-en="SILHOUETTE WELLNESS STUDIO, LAGOS" data-href="proyectos/studio-pilates.html"><span class="lamina-int"><img src="img/p/sil-6-1900.webp" srcset="img/p/sil-6-900.webp 900w, img/p/sil-6-1900.webp 1900w" sizes="(max-width:900px) 180vw, 92vw" width="2400" height="1350" alt="" fetchpriority="low"></span></span>
+      <span class="lamina" data-cat="ARQUITECTURA" data-cat-en="ARCHITECTURE" data-proyecto="RESTAURANTE GASTRO-BAHÍA, NUQUÍ" data-proyecto-en="GASTRO-BAHÍA RESTAURANT, NUQUÍ" data-href="proyectos/restaurante-bahia.html"><span class="lamina-int"><img src="img/p/d1-restaurante-bahia-aerea-1900.webp" srcset="img/p/d1-restaurante-bahia-aerea-900.webp 900w, img/p/d1-restaurante-bahia-aerea-1900.webp 1900w" sizes="(max-width:900px) 180vw, 92vw" width="2000" height="1125" alt="" fetchpriority="low"></span></span>
+      <span class="lamina" data-cat="VISUALIZACIÓN" data-cat-en="VISUALIZATION" data-proyecto="VIVIENDA PETRUCCELLI, AUSTRALIA" data-proyecto-en="PETRUCCELLI HOUSE, AUSTRALIA" data-href="proyectos/renovacion-vivienda.html"><span class="lamina-int"><img src="img/p/pet-2-1900.webp" srcset="img/p/pet-2-900.webp 900w, img/p/pet-2-1900.webp 1900w" sizes="(max-width:900px) 180vw, 92vw" width="2400" height="1688" alt="" fetchpriority="low"></span></span>
+      <span class="lamina" data-cat="ARQUITECTURA" data-cat-en="ARCHITECTURE" data-proyecto="ESCUELA SECUNDARIA SOL FERNÁNDEZ, MANIZALES" data-proyecto-en="SOL FERNÁNDEZ SECONDARY SCHOOL, MANIZALES" data-href="proyectos/sol-fernandez.html"><span class="lamina-int"><img src="img/p/d3-sol-fernandez-salon-1900.webp" srcset="img/p/d3-sol-fernandez-salon-900.webp 900w, img/p/d3-sol-fernandez-salon-1900.webp 1900w" sizes="(max-width:900px) 180vw, 92vw" width="2000" height="1125" alt="" fetchpriority="low"></span></span>
+          <span class="velo" data-velo></span><span class="sombra"></span>
+        </span>
+        <span class="rotulo" id=rotulo><span class="mascara"><span class="rotulo-cat" id="rotuloCat" data-ui data-en="ARCHITECTURE">ARQUITECTURA</span></span><span class="mascara"><span class="rotulo-proy" id="rotuloProy" data-ui data-en="TAYRONA ARCHAEOLOGICAL CENTER, SANTA MARTA">CENTRO ARQUEOLÓGICO TAYRONA, SANTA MARTA</span></span></span>
+        <span class="nombre" id="nombreHero" aria-hidden="true"><span class="mascara"><span class="nombre-proy" data-en="TAYRONA ARCHAEOLOGICAL CENTER">CENTRO ARQUEOLÓGICO TAYRONA</span></span><span class="mascara"><span class="nombre-lugar" data-en="Santa Marta">Santa Marta</span></span></span>
       </a>
-      <a class="hero-category-link" href="#visualizacion">Visualización</a>
-    </nav>
-  </section>
-
-  <!-- ============ TRANSICIÓN BREVE A VISUALIZACIÓN ============ -->
-  <section id="servicios" class="visualization-transition" aria-label="Transición a Visualización">
-    <div class="transition-frames" aria-hidden="true">
-      <img src="img/d5-planta-3.jpg" alt="">
-      <img src="img/d3-sol-fernandez-salon.jpg" alt="">
-      <img src="img/interwind-hero.jpg" alt="">
-      <img src="img/d5-planta-1.jpg" alt="">
-      <img src="img/d3-sol-fernandez-salon.jpg" alt="">
-      <img src="img/d5-planta-2.jpg" alt="">
-    </div>
-    <h2>Visualización</h2>
-  </section>
-
-  <!-- ============ GALERÍA EDITORIAL DE VISUALIZACIÓN ============ -->
-  <section id="visualizacion" class="visualization-gallery" aria-labelledby="visualizationTitle"><div class="visualization-heading"><h2 id="visualizationTitle">Visualización</h2><span>Dos proyectos · Colombia</span></div><div class="visualization-grid"><a class="visualization-card" href="proyectos/renovacion-vivienda.html"><img src="img/v1-renovacion-vivienda-sala.jpg" alt="Renovación de vivienda" loading="lazy" decoding="async"><span class="visualization-caption"><strong>Renovación de vivienda</strong><span>Visualización arquitectónica · Sala</span></span></a>
-<a class="visualization-card" href="proyectos/vivienda-rural.html"><img src="img/v2-vivienda-rural-fachada.jpg" alt="Vivienda rural" loading="lazy" decoding="async"><span class="visualization-caption"><strong>Vivienda rural</strong><span>Visualización arquitectónica · Fachada</span></span></a></div><a class="visualization-all-link" href="trabajo/visualizacion.html">Ver todas las imágenes <span aria-hidden="true">↗</span></a></section>
-
-  <!-- ============ TRANSICIÓN BREVE A DISEÑO ============ -->
-  <section id="servicios-diseno" class="visualization-transition design-transition" aria-label="Transición a Diseño">
-    <div class="transition-frames" aria-hidden="true">
-      <img src="img/d5-tayrona-ilustracion.jpg" alt="">
-      <img src="img/d3-sol-fernandez-salon.jpg" alt="">
-      <img src="img/entre-main.jpg" alt="">
-      <img src="img/tg-main.jpg" alt="">
-      <img src="img/d4-enea-habitaciones.jpg" alt="">
-      <img src="img/P7-MAIN.jpg" alt="">
-    </div>
-    <h2>Diseño</h2>
-  </section>
-
-  <!-- ============ GALERÍA EDITORIAL DE DISEÑO ============ -->
-  <section id="proyectos" class="design-gallery" aria-labelledby="designTitle"><div class="design-heading"><span>Proyectos arquitectónicos</span><span>Colombia · 2024—2026</span></div><h2 id="designTitle" class="visually-hidden">Diseño</h2><div class="design-grid"><a class="design-card" href="proyectos/restaurante-bahia.html"><img src="img/d1-restaurante-bahia-aerea.jpg" alt="Restaurante Bahía" loading="lazy" decoding="async"><span class="design-caption"><strong>Restaurante Bahía</strong><span>Diseño de espacios para recibir y alojarse junto a la bahía.</span></span></a>
-<a class="design-card" href="proyectos/studio-pilates.html"><img src="img/d2-studio.jpg" alt="Studio Pilates" loading="lazy" decoding="async"><span class="design-caption"><strong>Studio Pilates</strong><span>Estudio, lounge y áreas de apoyo para un espacio de pilates.</span></span></a>
-<a class="design-card" href="proyectos/sol-fernandez.html"><img src="img/d3-sol-fernandez-salon.jpg" alt="Sol Fernández" loading="lazy" decoding="async"><span class="design-caption"><strong>Sol Fernández</strong><span>Proyecto educativo y renovación de una institución escolar.</span></span></a>
-<a class="design-card" href="proyectos/eneas-complex.html"><img src="img/d4-enea-habitaciones.jpg" alt="Complejo residencial La Enea" loading="lazy" decoding="async"><span class="design-caption"><strong>Complejo residencial La Enea</strong><span>Propuesta residencial en Manizales.</span></span></a>
-<a class="design-card" href="proyectos/tayrona.html"><img src="img/d5-planta-1.jpg" alt="Pabellón Tayrona" loading="lazy" decoding="async"><span class="design-caption"><strong>Pabellón Tayrona</strong><span>Equipamiento cultural y desarrollo arquitectónico.</span></span></a>
-<a class="design-card" href="proyectos/interwind.html"><img src="img/entre-main.jpg" alt="Interwind" loading="lazy" decoding="async"><span class="design-caption"><strong>Interwind</strong><span>Pabellón temporal en Ciudad de México.</span></span></a>
-<a class="design-card" href="proyectos/genova.html"><img src="img/tg-main.jpg" alt="Habitabilidad en Génova" loading="lazy" decoding="async"><span class="design-caption"><strong>Habitabilidad en Génova</strong><span>Investigación sobre el espacio público de Génova.</span></span></a>
-<a class="design-card" href="proyectos/malicia-la-paz.html"><img src="img/P7-MAIN.jpg" alt="Malicia La Paz" loading="lazy" decoding="async"><span class="design-caption"><strong>Malicia La Paz</strong><span>Plan parcial en Cerritos, Pereira.</span></span></a></div><a class="visualization-all-link design-all-link" href="trabajo/diseno.html">Ver todos los proyectos <span aria-hidden="true">↗</span></a></section>
-
-  <!-- ============ FLIPBOOK — visor propio ============ -->
-  <section id="flipbook" class="flipbook-section">
-    <div class="wrap">
-      <div class="corner-head corner-head--nobar reveal">
-        <h2 class="ch-title">Flipbook</h2>
-      </div>
-
-      <div class="fb-wrap reveal">
-        <div class="fb-toolbar" aria-label="Controles del flipbook">
-          <button class="fb-control" id="fbHome" type="button" aria-label="Volver al inicio" title="Volver al inicio">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg>
-          </button>
-          <button class="fb-control" id="fbEnd" type="button" aria-label="Ir al final" title="Ir al final">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7"/><path d="M18 5v14"/></svg>
-          </button>
-          <span class="fb-toolbar-divider" aria-hidden="true"></span>
-          <button class="fb-control" id="fbFullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
-          </button>
-        </div>
-
-        <div class="fb-book-row">
-          <button class="fb-side-arrow fb-side-arrow--prev" id="fbSidePrev" type="button" aria-label="Página anterior">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
-          </button>
-
-          <div id="flipbookBook" class="fb-book" aria-label="Portafolio interactivo"></div>
-
-          <button class="fb-side-arrow fb-side-arrow--next" id="fbSideNext" type="button" aria-label="Página siguiente">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
-          </button>
-        </div>
-
-        <div class="fb-progress-wrap">
-          <div class="fb-progress-track" aria-hidden="true">
-            <div class="fb-progress-fill"></div>
-            <div class="fb-progress-thumb"></div>
-          </div>
-          <input id="fbProgress" class="fb-progress-input" type="range" min="0" max="26" step="1" value="0" aria-label="Avanzar por el portafolio">
-        </div>
-        <div class="fb-meta">
-          <span id="fbIndicator">1 / 27</span>
-        </div>
+      <div class="firma" id="firma" aria-hidden="true">
+        <div class="mascara firma-1"><span id="firmaNombre">JERÓNIMO</span></div>
+        <div class="mascara firma-2"><span id="firmaApellido">NENE TORO</span></div>
       </div>
     </div>
-  </section>
 
+    <div class="galeria" id="galeria">
+      <div class="pestanas" id="pestanas">
+        <button type="button" class="pestana es-activa" data-grupo="diseno"><span class="mascara"><span data-en="DESIGN">DISEÑO</span></span></button>
+        <button type="button" class="pestana" data-grupo="visualizacion"><span class="mascara"><span data-en="VISUALIZATION">VISUALIZACIÓN</span></span></button>
+      </div>
+      <ul class="tira" id="tira">
+      <li class="ficha hueco" data-cat="diseno" id="p-tayrona" style="--r:1.45"><a class="tarjeta" href="proyectos/tayrona.html" aria-label="Centro Arqueológico Tayrona"><span class="foto"><img src="img/p/tayronafachada-hero-1900.webp" srcset="img/p/tayronafachada-hero-900.webp 900w, img/p/tayronafachada-hero-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2000" height="1125" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="TAYRONA ARCHAEOLOGICAL CENTER">CENTRO ARQUEOLÓGICO TAYRONA</span></span><span class="mascara"><span class="nombre-lugar" data-en="Santa Marta">Santa Marta</span></span></span></a></li>
+      <li class="ficha" data-cat="diseno" id="p-studio-pilates" style="--r:1.31"><a class="tarjeta" href="proyectos/studio-pilates.html" aria-label="Silhouette Estudio de Pilates"><span class="foto"><img src="img/p/sil-6-1900.webp" srcset="img/p/sil-6-900.webp 900w, img/p/sil-6-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2400" height="1350" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="SILHOUETTE WELLNESS STUDIO">SILHOUETTE ESTUDIO DE PILATES</span></span><span class="mascara"><span class="nombre-lugar" data-en="Lagos">Lagos</span></span></span></a></li>
+      <li class="ficha" data-cat="diseno" id="p-restaurante-bahia" style="--r:1.22"><a class="tarjeta" href="proyectos/restaurante-bahia.html" aria-label="Restaurante Gastro-Bahía"><span class="foto"><img src="img/p/d1-restaurante-bahia-aerea-1900.webp" srcset="img/p/d1-restaurante-bahia-aerea-900.webp 900w, img/p/d1-restaurante-bahia-aerea-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2000" height="1125" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="GASTRO-BAHÍA RESTAURANT">RESTAURANTE GASTRO-BAHÍA</span></span><span class="mascara"><span class="nombre-lugar" data-en="Nuquí">Nuquí</span></span></span></a></li>
+      <li class="ficha" data-cat="diseno" id="p-sol-fernandez" style="--r:1.25"><a class="tarjeta" href="proyectos/sol-fernandez.html" aria-label="Escuela Secundaria Sol Fernández"><span class="foto"><img src="img/p/d3-sol-fernandez-salon-1900.webp" srcset="img/p/d3-sol-fernandez-salon-900.webp 900w, img/p/d3-sol-fernandez-salon-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2000" height="1125" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="SOL FERNÁNDEZ SECONDARY SCHOOL">ESCUELA SECUNDARIA SOL FERNÁNDEZ</span></span><span class="mascara"><span class="nombre-lugar" data-en="Manizales">Manizales</span></span></span></a></li>
+      <li class="ficha" data-cat="diseno" id="p-eneas-complex" style="--r:1.35"><a class="tarjeta" href="proyectos/eneas-complex.html" aria-label="Complejo Residencial Enea"><span class="foto"><img src="img/p/d4-enea-habitaciones-1900.webp" srcset="img/p/d4-enea-habitaciones-900.webp 900w, img/p/d4-enea-habitaciones-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2000" height="1125" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="ENEA RESIDENTIAL COMPLEX">COMPLEJO RESIDENCIAL ENEA</span></span><span class="mascara"><span class="nombre-lugar" data-en="Manizales">Manizales</span></span></span></a></li>
+      <li class="ficha" data-cat="diseno" id="p-interwind" style="--r:1.22"><a class="tarjeta" href="proyectos/interwind.html" aria-label="Pabellón Entrelazar(se)"><span class="foto"><img src="img/p/entre-main-1900.webp" srcset="img/p/entre-main-900.webp 900w, img/p/entre-main-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2000" height="1102" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="INTERWIN(ED) PAVILION">PABELLÓN ENTRELAZAR(SE)</span></span><span class="mascara"><span class="nombre-lugar" data-en="Mexico City">Ciudad de México</span></span></span></a></li>
+      <li class="ficha" data-cat="diseno" id="p-genova" style="--r:1.31"><a class="tarjeta" href="proyectos/genova.html" aria-label="Habitabilidad del Espacio Público"><span class="foto"><img src="img/p/tg-main-1900.webp" srcset="img/p/tg-main-900.webp 900w, img/p/tg-main-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2000" height="1509" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="PUBLIC SPACE HABITABILITY">HABITABILIDAD DEL ESPACIO PÚBLICO</span></span><span class="mascara"><span class="nombre-lugar" data-en="Génova">Génova</span></span></span></a></li>
+      <li class="ficha" data-cat="diseno" id="p-malicia-la-paz" style="--r:1.4"><a class="tarjeta" href="proyectos/malicia-la-paz.html" aria-label="Plan Parcial Malicia La Paz"><span class="foto"><img src="img/p/P7-MAIN-1900.webp" srcset="img/p/P7-MAIN-900.webp 900w, img/p/P7-MAIN-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2000" height="1000" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="MALICIA LA PAZ PARTIAL PLAN">PLAN PARCIAL MALICIA LA PAZ</span></span><span class="mascara"><span class="nombre-lugar" data-en="Pereira">Pereira</span></span></span></a></li>
+      <li class="ficha" data-cat="visualizacion" id="p-renovacion-vivienda" style="--r:1.31"><a class="tarjeta" href="proyectos/renovacion-vivienda.html" aria-label="Vivienda Petruccelli"><span class="foto"><img src="img/p/pet-2-1900.webp" srcset="img/p/pet-2-900.webp 900w, img/p/pet-2-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2400" height="1688" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="PETRUCCELLI HOUSE">VIVIENDA PETRUCCELLI</span></span><span class="mascara"><span class="nombre-lugar" data-en="Australia">Australia</span></span></span></a></li>
+      <li class="ficha" data-cat="visualizacion" id="p-miscelanea" style="--r:1.38"><a class="tarjeta" href="proyectos/miscelanea.html" aria-label="Miscelánea"><span class="foto"><img src="img/p/v2-vivienda-rural-fachada-1900.webp" srcset="img/p/v2-vivienda-rural-fachada-900.webp 900w, img/p/v2-vivienda-rural-fachada-1900.webp 1900w" sizes="(max-width:900px) 100vw, 45vw" width="2000" height="1409" alt="" loading="lazy" decoding="async"></span><span class="sombra"></span><span class="nombre"><span class="mascara"><span class="nombre-proy" data-en="MISCELLANY">MISCELÁNEA</span></span><span class="mascara"><span class="nombre-lugar" data-en="Various">Varios</span></span></span></a></li>
+      <li class="ficha fin" id="fin"><a class="tarjeta" href="#contacto" data-contacto aria-label="Contacto" data-en-label="Contact"></a></li>
+      </ul>
+    </div>
+    <span class="avance" id="avance" aria-hidden="true"></span>
+  </div></div>
 </main>
-
-<footer class="site-footer home-editorial-footer">
-  <div class="footer-image-grid" aria-hidden="true">
-    <img class="footer-image--one" src="img/d5-planta-3.jpg" alt="" loading="lazy" decoding="async">
-    <img class="footer-image--two" src="img/interwind-hero.jpg" alt="" loading="lazy" decoding="async">
-    <img class="footer-image--three" src="img/d3-sol-fernandez-salon.jpg" alt="" loading="lazy" decoding="async">
-    <img class="footer-image--four" src="img/d5-planta-1.jpg" alt="" loading="lazy" decoding="async">
-  </div>
-  <div class="footer-editorial-content">
-    <nav class="footer-page-links" aria-label="Explorar el portafolio">
-      <span class="footer-side-label">Explorar</span>
-      <a href="#inicio">Main</a>
-      <a href="trabajo/visualizacion.html">Visualización</a>
-      <a href="trabajo/diseno.html">Diseño</a>
-    </nav>
-    <div class="footer-message">
-      <span class="footer-eyebrow">Jerónimo Nene Toro · Arquitectura y visualización</span>
-      <h2>Trabajemos<br><em>juntos.</em></h2>
-      <a class="footer-contact-link" href="contacto.html">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
-    </div>
-    <nav class="footer-contact-links" aria-label="Contacto y redes">
-      <span class="footer-side-label">Contacto</span>
-      <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a href="mailto:jernen302@gmail.com">Correo <span aria-hidden="true">↗</span></a>
-    </nav>
-  </div>
-  <div class="footer-bottom-band">
-    <span>© 2026 Jerónimo Nene Toro</span>
-    <span>Manizales, Colombia</span>
-    <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
-  </div>
+<footer class="pie" id="pie">
+  <span class="mascara pie-izq"><span data-ui>© 2026 <a class="enlace-legal" href="legal.html">LEGAL</a></span></span>
+  <nav class="pie-nav" aria-label="Secciones">
+    <a class="enlace" href="#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="GALERÍA" data-en="GALLERY">GALERÍA</span></span></a>
+    <a class="enlace" href="flipbook.html"><span class="mascara"><span data-ui class="rodillo" data-texto="FLIPBOOK" data-en="FLIPBOOK">FLIPBOOK</span></span></a>
+  </nav>
+  <span class="idiomas mascara"><span data-ui><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></span>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="js/main.js?v=portfolio-imagenes-20261204" defer></script>
+<section class="contacto" id="contacto" aria-labelledby="contactoTitulo">
+  <div class="c-barra">
+    <button class="c-marca" type="button" id="marcaContacto" aria-label="Volver" data-en-label="Back"><b>JERÓNIMO</b> NENE TORO</button>
+    <span class="c-lamina" aria-hidden="true" data-en="SHEET 01/01 — CONTACT">LÁMINA 01/01 — CONTACTO</span>
+    <button class="cerrar enlace" type="button" id="cerrarContacto"><span class="mascara"><span class="rodillo" data-texto="CERRAR" data-en="CLOSE">CERRAR</span></span></button>
+  </div>
+  <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
+  <div class="c-cuerpo">
+    <div class="c-info">
+      <p class="c-dato" style="--i:1"><span data-en="Architect">Arquitecto</span><br><a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a></p>
+      <ul class="c-dato" style="--i:2"><li><a class="c-link" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a class="c-link" href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="c-link" href="https://www.behance.net/jernimonenetoro" target="_blank" rel="noopener">Behance</a></li></ul>
+      <p class="c-dato" style="--i:3">Colombia</p>
+    </div>
+    <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
+      <div class="celda c-campo c-mitad" style="--i:4"><label for="c-nombre" data-en="NAME">NOMBRE</label><input id="c-nombre" name="name" type="text" autocomplete="name" required></div>
+      <div class="celda c-campo c-mitad" style="--i:5"><label for="c-correo" data-en="EMAIL">CORREO</label><input id="c-correo" name="email" type="email" autocomplete="email" required></div>
+      <fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
+      <div class="celda c-rotulo" style="--i:6"><span data-en="SERVICE">SERVICIO</span><small data-en="Optional">Opcional</small></div>
+      <label class="celda c-opcion" style="--i:1"><input type="checkbox" name="servicio" value="Diseño"><span class="marca-x" aria-hidden="true"></span><span data-en="DESIGN">DISEÑO</span></label>
+      <label class="celda c-opcion" style="--i:2"><input type="checkbox" name="servicio" value="Planimetría"><span class="marca-x" aria-hidden="true"></span><span data-en="DRAWINGS">PLANIMETRÍA</span></label>
+      <label class="celda c-opcion" style="--i:3"><input type="checkbox" name="servicio" value="Visualización"><span class="marca-x" aria-hidden="true"></span><span data-en="VISUALIZATION">VISUALIZACIÓN</span></label>
+      </fieldset>
+      <div class="celda c-campo c-mensaje" style="--i:7"><label for="c-mensaje" data-en="TELL ME ABOUT YOUR PROJECT">CUÉNTAME TU PROYECTO</label><textarea id="c-mensaje" name="message" rows="3" required></textarea></div>
+      <button class="celda c-enviar" style="--i:8" type="submit"><span id="enviarTexto" data-en="SEND">ENVIAR</span><span aria-hidden="true">→</span></button>
+      <p class="c-nota" style="--i:9"><span data-en="By sending you accept the processing of your data under the">Al enviar aceptas el tratamiento de tus datos según la</span> <a href="legal.html"><span data-en="privacy policy">política de privacidad</span></a>.</p><input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+  </div>
+  <div class="c-pie"><span>© 2026 <a class="enlace-legal" href="legal.html">LEGAL</a></span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
+</section>
+
+<script src="js/vendor/gsap.min.js?v=ff86cb55"></script>
+<script src="js/vendor/lenis.min.js?v=7d08d526"></script>
+<script src="js/comun.js?v=d5497741"></script>
+<script src="js/home.js?v=0dc786b7"></script>
 </body>
 </html>
-
-

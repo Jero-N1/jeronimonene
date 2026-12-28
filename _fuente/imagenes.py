@@ -1,8 +1,8 @@
-"""Optimiza las fotos de los proyectos: img/*.jpg -> v3/img/p/*-{900,1900}.webp
-Uso: python3 v3/_fuente/imagenes.py   (solo procesa las que faltan)"""
+"""Optimiza las fotos de los proyectos: img/*.jpg -> img/p/*-{900,1900}.webp
+Uso: python3 _fuente/imagenes.py   (solo procesa las que faltan)"""
 import json, os
 from PIL import Image
-AQUI = os.path.dirname(os.path.abspath(__file__)); V3 = os.path.dirname(AQUI); ORIGEN = os.path.join(os.path.dirname(V3), 'img')
+AQUI = os.path.dirname(os.path.abspath(__file__)); V3 = os.path.dirname(AQUI); ORIGEN = os.path.join(V3, 'img')
 # nombre nuevo: (archivo, recorte en fracciones izq, arr, der, aba)
 RECORTES = {'interwind-plaza': ('interwind-hero', (.12, 0, 1, 1)), 'interwind-interior': ('interwind-photos', (.004, .01, .352, .99))}
 nombres = []

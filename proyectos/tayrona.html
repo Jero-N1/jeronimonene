@@ -2,189 +2,95 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pabellón Tayrona — Jerónimo Nene Toro</title>
-<meta name="description" content="Pabellón Arqueológico Tayrona — proyecto de arquitectura de Jerónimo Nene Toro.">
-<link rel="stylesheet" href="../css/style.css?v=menu-fullscreen-04">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro Arqueológico Tayrona — Jerónimo Nene Toro</title>
+<meta name="description" content="El pabellón se posa sobre la bahía, entre dos formaciones montañosas. Su ubicación central y elevada sobre una topografía escarpada permite que el ecosiste">
+<link rel="preload" href="../fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/v3.css?v=0f458d9e">
+<script>
+(function (d) {
+  var c = d.classList, q = function (m) { return matchMedia(m).matches; };
+  c.add('js');
+  if (q('(prefers-reduced-motion: reduce)')) c.add('quieto');
+  else if (q('(min-width: 900px) and (min-height: 560px)')) c.add('horizontal');
+  try { if (sessionStorage.getItem('jnt-paso') === location.pathname.split('/').pop()) c.add('desde-foto'); sessionStorage.removeItem('jnt-paso'); } catch (e) {}
+  if (!c.contains('quieto')) c.add('con-entrada');
+})(document.documentElement);
+</script>
 </head>
-<body class="project-page work-menu-page project-detail-page">
+<body class="pagina-proyecto">
+<header class="barra" id="barra">
+  <a class="marca" href="../index.html" data-ir="inicio" aria-label="Jerónimo Nene Toro, inicio"><span class="mascara"><span data-ui><b>JERÓNIMO</b> NENE TORO</span></span></a>
+  <nav class="barra-nav" aria-label="Principal">
+    <a class="enlace enlace-centro" href="../index.html#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="PROYECTOS" data-en="PROJECTS">PROYECTOS</span></span></a>
+    <a class="enlace" href="#contacto" data-contacto><span class="mascara"><span data-ui class="rodillo" data-texto="CONTACTO" data-en="CONTACT">CONTACTO</span></span></a>
+  </nav>
+</header>
 
-<!-- Nav flotante — igual que en inicio, visible desde el arranque en páginas interiores -->
-<nav class="floating-nav visible" id="floatingNav" aria-label="Navegación principal"><a href="../index.html" class="fn-logo-link" aria-label="Jerónimo Nene Toro — Main"><img src="../img/logo-nene.png" alt="Jerónimo Nene Toro" class="fn-logo" decoding="async"></a><button class="fn-toggle" id="fnToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="portfolioMenu"><span class="fn-toggle-mark" aria-hidden="true">+</span></button></nav>
-<div class="portfolio-menu" id="portfolioMenu" hidden role="dialog" aria-modal="true" aria-labelledby="portfolioMenuTitle">
-  <svg class="menu-blueprint" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-80 190 130 70 318 112 498 42 650 95 852 28 1048 82 1270 20 1510 120M-70 220 140 100 328 142 508 72 660 125 862 58 1058 112 1280 50 1520 150M85 860 135 645 245 568 225 418 316 310 292 200 385 115M115 880 165 665 275 588 255 438 346 330 322 220 415 135M510 920 578 755 710 690 760 538 875 490 918 342 1070 290 1140 155M550 930 618 785 750 720 800 568 915 520 958 372 1110 320 1180 185M880 625h110v-78h104v78h105v104H880zM990 547V420h104v127M1094 651v-92h105M190 264v92m-46-46h92m-59-33 66 66m0-66-66 66"/><circle cx="202" cy="310" r="46"/><circle cx="202" cy="310" r="36"/><circle cx="285" cy="258" r="18"/><circle cx="285" cy="258" r="10"/><path d="M60 480h150v92H60zM80 500h110v52H80zM340 440h78v128h-78zM360 460h38v88h-38zM1190 440h160v160h-160zM1210 460h120v120h-120zM1250 460v120m40-120v120m-80-80h120m-120 40h120"/></g></svg>
-  <div class="portfolio-menu-inner"><header class="portfolio-menu-header"><a href="../index.html" class="menu-wordmark" aria-label="Jerónimo Nene Toro — Main"><span>JERÓNIMO</span><small>NENE TORO</small></a><div class="portfolio-menu-actions"><a href="../contacto.html" class="menu-contact">Contacto</a><button class="menu-close" id="menuClose" type="button" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button></div></header>
-  <div class="portfolio-menu-content"><h2 class="visually-hidden" id="portfolioMenuTitle">Menú principal</h2><nav class="menu-primary" aria-label="Secciones"><a href="../trabajo/visualizacion.html" class="menu-primary-link" data-menu-reveal><span>Visualización</span><span aria-hidden="true">+</span></a><a href="../trabajo/diseno.html" class="menu-primary-link" data-menu-reveal><span>Diseño</span><span aria-hidden="true">+</span></a><a href="../index.html#flipbook" class="menu-primary-link" data-menu-reveal><span>Flipbook</span><span aria-hidden="true">+</span></a></nav><div class="menu-projects" aria-label="Proyectos destacados"><a href="../proyectos/tayrona.html" class="menu-project-card" data-menu-reveal><img src="../img/d5-tayrona-ilustracion.jpg" alt="Pabellón Tayrona" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Pabellón Tayrona</span><span aria-hidden="true">↗</span></span></a><a href="../proyectos/interwind.html" class="menu-project-card" data-menu-reveal><img src="../img/interwind-hero.jpg" alt="Pabellón Interwind" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Interwind</span><span aria-hidden="true">↗</span></span></a><a href="../proyectos/sol-fernandez.html" class="menu-project-card" data-menu-reveal><img src="../img/funcion-main.jpg" alt="Proyecto Sol Fernández" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Sol Fernández</span><span aria-hidden="true">↗</span></span></a></div></div><footer class="portfolio-menu-footer"><span>© 2026 Jerónimo Nene Toro</span><div class="menu-social-links"><a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:jernen302@gmail.com">Correo</a></div><span>Colombia</span></footer></div>
-</div>
-
-
-<main>
-
-  <!-- ============ HERO DE PROYECTO ============ -->
-  <section class="pd-hero" id="pdHero">
-    <img class="pd-hero-bg" src="../img/d5-tayrona-ilustracion.jpg" alt="Pabellón Tayrona — vista exterior al atardecer">
-    <div class="pd-hero-overlay"></div>
-
-    <div class="pd-hero-content">
-      <h1 class="pd-title pd-title--sans pd-title--mobile-fit-short">Pabellón Tayrona</h1>
-      <div class="pd-meta-row">
-        <div class="pd-meta-item">
-          <span class="pd-meta-label">Tipo</span>
-          <span class="pd-meta-value">Trabajo grupal</span>
-        </div>
-        <div class="pd-meta-item">
-          <span class="pd-meta-label">Institución</span>
-          <span class="pd-meta-value">Universidad Nacional de Colombia</span>
-        </div>
-        <div class="pd-meta-item">
-          <span class="pd-meta-label">Ubicación</span>
-          <span class="pd-meta-value">Santa Marta, Colombia</span>
-        </div>
-        <div class="pd-meta-item">
-          <span class="pd-meta-label">Año</span>
-          <span class="pd-meta-value">2025</span>
-        </div>
-      </div>
+<main id="principal">
+  <div class="recorrido" id="recorrido"><div class="escenario">
+    <div class="pista" id="pista" style="--mr:0.5;--ms:0.82">
+      <div class="portada" id="portada"><span class="portada-int"><img src="../img/p/tayronafachada-hero-1900.webp" srcset="../img/p/tayronafachada-hero-900.webp 900w, ../img/p/tayronafachada-hero-1900.webp 1900w" sizes="(max-width:900px) 180vw, 100vw" width="2000" height="1125" alt="Centro Arqueológico Tayrona" fetchpriority="high" decoding="sync"></span><span class="velo"></span><span class="rotulo"><span class="mascara"><span data-ui class="rotulo-cat" data-en="ARCHITECTURE">ARQUITECTURA</span></span><span class="mascara"><span data-ui class="rotulo-proy" data-en="TAYRONA ARCHAEOLOGICAL CENTER, SANTA MARTA">CENTRO ARQUEOLÓGICO TAYRONA, SANTA MARTA</span></span></span></div>
+<section class="bloque presenta"><h1 data-en="TAYRONA ARCHAEOLOGICAL CENTER">CENTRO ARQUEOLÓGICO TAYRONA</h1><dl class="datos"><div><dt data-en="Type">Tipo</dt><dd data-en="Cultural facility">Equipamiento cultural</dd></div><div><dt data-en="Discipline">Disciplina</dt><dd data-en="Architectural design">Diseño arquitectónico</dd></div><div><dt data-en="Program">Programa</dt><dd data-en="Archaeological and anthropological research center">Centro de investigación arqueológica y antropológica</dd></div><div><dt data-en="Team">Equipo</dt><dd data-en="Group project">Trabajo grupal</dd></div><div><dt data-en="Institution">Institución</dt><dd data-en="Universidad Nacional de Colombia">Universidad Nacional de Colombia</dd></div><div><dt data-en="Location">Ubicación</dt><dd data-en="Playa Chengue, Tayrona Park, Santa Marta, Colombia">Playa Chengue, Parque Tayrona, Santa Marta, Colombia</dd></div><div><dt data-en="Year">Año</dt><dd data-en="2025">2025</dd></div></dl><p data-en="The pavilion rests on the bay between two mountain formations. Its central, elevated position on rugged topography allows the Tayrona ecosystem to flow beneath it and maintain its continuity. The building adopts extended forms: its horizontal volume never exceeds two levels in height, thus avoiding dominance over the landscape and adapting to the curves of the terrain through modules that stretch like arms to anchor themselves without altering it.">El pabellón se posa sobre la bahía, entre dos formaciones montañosas. Su ubicación central y elevada sobre una topografía escarpada permite que el ecosistema del Tayrona fluya bajo él y conserve su continuidad. El edificio adopta formas extendidas: su volumen horizontal no supera en ningún punto dos niveles de altura, con lo que evita imponerse sobre el paisaje y se adapta a las curvas del terreno mediante módulos que se extienden como brazos para anclarse a él sin modificarlo.</p></section>
+<figure class="cuadro g" style="--r:1.7778"><span class="foto"><img src="../img/p/tayrona-main-1900.webp" srcset="../img/p/tayrona-main-900.webp 900w, ../img/p/tayrona-main-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2000" height="1125" alt="Vista nocturna" loading=lazy decoding=async></span><figcaption data-en="NIGHT VIEW">VISTA NOCTURNA</figcaption></figure>
+<figure class="cuadro g" style="--r:2.1429"><span class="foto"><img src="../img/p/tay-ilustracion-1900.webp" srcset="../img/p/tay-ilustracion-900.webp 900w, ../img/p/tay-ilustracion-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="1120" alt="Terraza sobre la bahía" loading=lazy decoding=async></span><figcaption data-en="TERRACE OVER THE BAY">TERRAZA SOBRE LA BAHÍA</figcaption></figure>
+<figure class="cuadro g" style="--r:2.5000"><span class="foto"><img src="../img/p/tay-corte-topografico-1900.webp" srcset="../img/p/tay-corte-topografico-900.webp 900w, ../img/p/tay-corte-topografico-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="960" alt="Corte topográfico" loading=lazy decoding=async></span><figcaption data-en="TOPOGRAPHIC SECTION">CORTE TOPOGRÁFICO</figcaption></figure>
+<section class="bloque"><p data-en="Conceived as a modular fabric, the building unfolds its internal structure following a mat-building logic, in which horizontal and multidirectional extension is articulated through the arrangement of courtyards. Besides introducing light and ventilation, these courtyards allow the architecture to fragment and reconfigure without losing coherence.">Concebido como un tejido modular, el edificio despliega su estructura interna según una lógica de mat building, en la que la extensión horizontal y multidireccional se articula mediante la disposición de patios. Además de introducir luz y ventilación, estos patios permiten que la arquitectura se fragmente y se reconfigure sin perder coherencia.</p><p data-en="These voids act as the living cores of the project, regulating the thermal conditions of the warm climate and promoting a gradual transition between interior and exterior. Based on this logic, the programme is organised around static service cores that emerge from articulating vestibules and connect through lateral circulations.">Estos vacíos actúan como núcleos vivos del proyecto: regulan las condiciones térmicas del clima cálido y promueven una transición gradual entre interior y exterior. A partir de esta lógica, la organización programática se define por núcleos de servicio fijos que surgen de vestíbulos articuladores y se conectan mediante circulaciones laterales.</p></section>
+<figure class="cuadro g" style="--r:1.0000"><span class="foto"><img src="../img/p/tay-isometria-1900.webp" srcset="../img/p/tay-isometria-900.webp 900w, ../img/p/tay-isometria-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="2400" alt="Isometría del conjunto" loading=lazy decoding=async></span><figcaption data-en="SITE ISOMETRIC">ISOMETRÍA DEL CONJUNTO</figcaption></figure>
+<figure class="cuadro g" style="--r:1.0000"><span class="foto"><img src="../img/p/tay-planta-1-1900.webp" srcset="../img/p/tay-planta-1-900.webp 900w, ../img/p/tay-planta-1-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="2400" alt="Primera planta" loading=lazy decoding=async></span><figcaption data-en="FIRST FLOOR">PRIMERA PLANTA</figcaption></figure>
+<figure class="cuadro g" style="--r:1.0000"><span class="foto"><img src="../img/p/tay-planta-2-1900.webp" srcset="../img/p/tay-planta-2-900.webp 900w, ../img/p/tay-planta-2-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="2400" alt="Segunda planta" loading=lazy decoding=async></span><figcaption data-en="SECOND FLOOR">SEGUNDA PLANTA</figcaption></figure>
+<section class="bloque"><p data-en="The spatial layout is formed by two areas. The public area, comprising the exhibition zone, workshops, restaurant and recreational spaces, serves as the economic support for the private area, which consists of the archaeological research and restoration laboratories and the professionals&#x27; residence.">La distribución espacial se compone de dos áreas. El área pública, que reúne la zona de exposiciones, los talleres, el restaurante y los espacios recreativos, sirve de soporte económico al área privada, formada por los laboratorios de investigación y restauración arqueológica y la residencia de los profesionales.</p><p data-en="The structural depth is composed of three vertical planks. Composite side planks combined with intermediate spacers create a box-girder section that enhances strength and rigidity. Two-way box beams interlock with the column to ensure effective load transfer and structural continuity.">El canto estructural se compone de tres tablones verticales. Los tablones laterales compuestos, combinados con separadores intermedios, forman una sección de viga cajón que aumenta la resistencia y la rigidez. Las vigas cajón bidireccionales se ensamblan con la columna para garantizar una transferencia de carga eficaz y la continuidad estructural.</p></section>
+<figure class="cuadro g" style="--r:1.0000"><span class="foto"><img src="../img/p/tay-planta-3-1900.webp" srcset="../img/p/tay-planta-3-900.webp 900w, ../img/p/tay-planta-3-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="2400" alt="Tercera planta" loading=lazy decoding=async></span><figcaption data-en="THIRD FLOOR">TERCERA PLANTA</figcaption></figure>
+<figure class="cuadro g" style="--r:1.4286"><span class="foto"><img src="../img/p/tay-corte-1900.webp" srcset="../img/p/tay-corte-900.webp 900w, ../img/p/tay-corte-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="1680" alt="Corte típico" loading=lazy decoding=async></span><figcaption data-en="TYPICAL SECTION">CORTE TÍPICO</figcaption></figure>
+<figure class="cuadro g" style="--r:1.7778"><span class="foto"><img src="../img/p/tay-interior-1900.webp" srcset="../img/p/tay-interior-900.webp 900w, ../img/p/tay-interior-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1080" alt="Talleres de investigación" loading=lazy decoding=async></span><figcaption data-en="RESEARCH WORKSHOPS">TALLERES DE INVESTIGACIÓN</figcaption></figure>
+      <a class="siguiente" href="studio-pilates.html"><span class="sig-texto"><span class="sig-aviso" data-en="NEXT">SIGUIENTE</span><span class="sig-nombre" data-en="SILHOUETTE WELLNESS STUDIO">SILHOUETTE ESTUDIO DE PILATES</span></span><span class="foto"><img src="../img/p/sil-6-1900.webp" srcset="../img/p/sil-6-900.webp 900w, ../img/p/sil-6-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="1350" alt="" loading="lazy" decoding="async"></span></a>
     </div>
-
-    <a href="#explicacion" class="hi-scroll" aria-label="Desplazarse hacia abajo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 9l7 7 7-7"/></svg>
-    </a>
-  </section>
-
-  <!-- ============ EXPLICACIÓN ============ -->
-  <section class="pd-block" id="explicacion">
-    <div class="wrap">
-      <div class="pd-text reveal">
-        <p>El proyecto se posa sobre una bahía entre dos formaciones montañosas, donde su ubicación central y elevada sobre una topografía escarpada permite que el ecosistema del Tayrona fluya bajo el pabellón y conserve su continuidad. Por esto, adopta formas extendidas, donde el volumen apaisado no supera en ningún punto más de dos niveles de altura, y así evita imponerse sobre el paisaje y se adapta a las curvas del terreno, mediante módulos que se extienden como brazos para anclarse a la topografía sin modificarla. Esta operación se refuerza mediante una estrategia palafítica, que no eleva sobre pilotes de concreto al regularizar el suelo sin alterarlo y garantizar la permeabilidad visual y ecológica.</p>
-        <p>Concebido como un tejido modular, el edificio despliega su estructura interna desde una lógica de mat building, donde la extensión horizontal y multidireccional es articulada por la disposición de patios que, además de introducir luz y ventilación, permiten que la arquitectura se fragmente y se reconfigure sin perder coherencia. Estos vacíos actúan como núcleos vivos del proyecto, al regular las condiciones térmicas del clima cálido y promover una transición gradual entre interior y exterior. A partir de esta lógica, la organización programática se define mediante núcleos de servicios dispuestos en esvástica, que surgen desde vestíbulos articuladores y se conectan a través de circulaciones laterales.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GALERÍA MOSAICO ============ -->
-  <section class="pd-block" id="galeria-mosaico" style="padding-top:20px">
-    <div class="wrap">
-
-      <div class="pd-gallery-row reveal">
-        <figure class="g-tall" id="galeria-1">
-          <img src="../img/d5-planta-3.jpg" alt="Fachada principal — Pabellón Tayrona">
-          <figcaption class="g-cap">Fachada principal</figcaption>
-        </figure>
-        <div class="pd-textcard">
-          <span class="tc-label">Textos cortos</span>
-          <p>La estructura está compuesta por tres tablones verticales. Los tablones laterales compuestos, combinados con separadores intermedios, forman una sección de viga cajón que aumenta la resistencia y la rigidez. Las vigas cajón bidireccionales se ensamblan con la columna para garantizar una transferencia de carga eficaz, así como continuidad estructural.</p>
-          <figure class="g-wide" id="galeria-2">
-            <img src="../img/d5-planta-1.jpg" alt="Axonometría — Pabellón Tayrona">
-            <figcaption class="g-cap">Axonometría</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="pd-gallery-row2 reveal">
-        <figure class="g-big" id="galeria-3">
-          <img src="../img/d5-planta-3.jpg" alt="Vista interior — Pabellón Tayrona">
-          <figcaption class="g-cap">Vista interior</figcaption>
-        </figure>
-        <div class="pd-stack">
-          <figure id="galeria-4">
-            <img src="../img/d5-planta-1.jpg" alt="Corte — Pabellón Tayrona">
-            <figcaption class="g-cap">Corte</figcaption>
-          </figure>
-          <figure id="galeria-5">
-            <img src="../img/d5-planta-3.jpg" alt="Detalle constructivo — Pabellón Tayrona">
-            <figcaption class="g-cap">Detalle constructivo</figcaption>
-          </figure>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ IMAGEN FINAL DE CIERRE (a pantalla completa) ============ -->
-  <section class="pd-final-hero">
-    <img src="../img/d5-planta-2.jpg" alt="Pabellón Tayrona — vista de cierre">
-  </section>
-
-  <!-- ============ TODOS LOS PROYECTOS (franja compacta) ============ -->
-  <section class="pd-block" id="otros" style="padding-bottom:36px">
-    <div class="wrap">
-      <div class="pd-mini-strip reveal">
-        <a href="tayrona.html" class="pd-mini-item">
-          <span class="pd-mini-logo">T</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Pabellón Tayrona</span>
-            <span class="pd-mini-loc">Manizales, Colombia</span>
-          </span>
-        </a>
-        <a href="sol-fernandez.html" class="pd-mini-item">
-          <span class="pd-mini-logo">SF</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Sol Fernández</span>
-            <span class="pd-mini-loc">[Ciudad, Colombia]</span>
-          </span>
-        </a>
-        <a href="interwind.html" class="pd-mini-item">
-          <span class="pd-mini-logo">IW</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Interwind</span>
-            <span class="pd-mini-loc">[Ciudad, Colombia]</span>
-          </span>
-        </a>
-        <a href="genova.html" class="pd-mini-item">
-          <span class="pd-mini-logo">GH</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Habitabilidad del Espacio Público</span>
-            <span class="pd-mini-loc">Génova, Quindío</span>
-          </span>
-        </a>
-        <a href="eneas-complex.html" class="pd-mini-item">
-          <span class="pd-mini-logo">EC</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Enea's Complex</span>
-            <span class="pd-mini-loc">[Ciudad, Colombia]</span>
-          </span>
-        </a>
-        <a href="malicia-la-paz.html" class="pd-mini-item">
-          <span class="pd-mini-logo">MP</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Malicia La Paz</span>
-            <span class="pd-mini-loc">Cerritos, Pereira</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
+    <span class="avance" id="avance" aria-hidden="true"></span>
+  </div></div>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-inner reveal">
-      <div class="footer-top">
-        <h3><a href="../contacto.html">¿Hablamos de tu próximo proyecto?</a></h3>
-        <div class="footer-icons">
-          <a href="https://instagram.com/" target="_blank" rel="noopener" class="ficon" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-          </a>
-          <a href="mailto:jernen302@gmail.com" class="ficon" aria-label="Correo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 6l8 7 8-7"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener" class="ficon" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="7.5" y1="10.5" x2="7.5" y2="16.5"/><circle cx="7.5" cy="7.3" r="0.6" fill="currentColor"/><path d="M11.5 16.5v-4a2 2 0 0 1 4 0v4"/><line x1="11.5" y1="10.5" x2="11.5" y2="16.5"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="foot-meta">
-        <span>© 2026 Jerónimo Nene Toro</span>
-        <span>Colombia</span>
-      </div>
-    </div>
-  </div>
+<footer class="pie" id="pie">
+  <span class="mascara pie-izq"><span data-ui>© 2026 <a class="enlace-legal" href="../legal.html">LEGAL</a></span></span>
+  <nav class="pie-nav" aria-label="Secciones">
+    <a class="enlace" href="../index.html#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="GALERÍA" data-en="GALLERY">GALERÍA</span></span></a>
+    <a class="enlace" href="../flipbook.html"><span class="mascara"><span data-ui class="rodillo" data-texto="FLIPBOOK" data-en="FLIPBOOK">FLIPBOOK</span></span></a>
+  </nav>
+  <span class="idiomas mascara"><span data-ui><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="../js/main.js?v=menu-fullscreen-04" defer></script>
+<section class="contacto" id="contacto" aria-labelledby="contactoTitulo">
+  <div class="c-barra">
+    <button class="c-marca" type="button" id="marcaContacto" aria-label="Volver" data-en-label="Back"><b>JERÓNIMO</b> NENE TORO</button>
+    <span class="c-lamina" aria-hidden="true" data-en="SHEET 01/01 — CONTACT">LÁMINA 01/01 — CONTACTO</span>
+    <button class="cerrar enlace" type="button" id="cerrarContacto"><span class="mascara"><span class="rodillo" data-texto="CERRAR" data-en="CLOSE">CERRAR</span></span></button>
+  </div>
+  <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
+  <div class="c-cuerpo">
+    <div class="c-info">
+      <p class="c-dato" style="--i:1"><span data-en="Architect">Arquitecto</span><br><a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a></p>
+      <ul class="c-dato" style="--i:2"><li><a class="c-link" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a class="c-link" href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="c-link" href="https://www.behance.net/jernimonenetoro" target="_blank" rel="noopener">Behance</a></li></ul>
+      <p class="c-dato" style="--i:3">Colombia</p>
+    </div>
+    <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
+      <div class="celda c-campo c-mitad" style="--i:4"><label for="c-nombre" data-en="NAME">NOMBRE</label><input id="c-nombre" name="name" type="text" autocomplete="name" required></div>
+      <div class="celda c-campo c-mitad" style="--i:5"><label for="c-correo" data-en="EMAIL">CORREO</label><input id="c-correo" name="email" type="email" autocomplete="email" required></div>
+      <fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
+      <div class="celda c-rotulo" style="--i:6"><span data-en="SERVICE">SERVICIO</span><small data-en="Optional">Opcional</small></div>
+      <label class="celda c-opcion" style="--i:1"><input type="checkbox" name="servicio" value="Diseño"><span class="marca-x" aria-hidden="true"></span><span data-en="DESIGN">DISEÑO</span></label>
+      <label class="celda c-opcion" style="--i:2"><input type="checkbox" name="servicio" value="Planimetría"><span class="marca-x" aria-hidden="true"></span><span data-en="DRAWINGS">PLANIMETRÍA</span></label>
+      <label class="celda c-opcion" style="--i:3"><input type="checkbox" name="servicio" value="Visualización"><span class="marca-x" aria-hidden="true"></span><span data-en="VISUALIZATION">VISUALIZACIÓN</span></label>
+      </fieldset>
+      <div class="celda c-campo c-mensaje" style="--i:7"><label for="c-mensaje" data-en="TELL ME ABOUT YOUR PROJECT">CUÉNTAME TU PROYECTO</label><textarea id="c-mensaje" name="message" rows="3" required></textarea></div>
+      <button class="celda c-enviar" style="--i:8" type="submit"><span id="enviarTexto" data-en="SEND">ENVIAR</span><span aria-hidden="true">→</span></button>
+      <p class="c-nota" style="--i:9"><span data-en="By sending you accept the processing of your data under the">Al enviar aceptas el tratamiento de tus datos según la</span> <a href="../legal.html"><span data-en="privacy policy">política de privacidad</span></a>.</p><input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+  </div>
+  <div class="c-pie"><span>© 2026 <a class="enlace-legal" href="../legal.html">LEGAL</a></span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
+</section>
+
+<script src="../js/vendor/gsap.min.js?v=ff86cb55"></script>
+<script src="../js/vendor/lenis.min.js?v=7d08d526"></script>
+<script src="../js/comun.js?v=d5497741"></script>
+<script src="../js/proyecto.js?v=7d110dc4"></script>
 </body>
 </html>
-

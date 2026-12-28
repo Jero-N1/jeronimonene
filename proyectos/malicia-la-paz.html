@@ -2,189 +2,93 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan Parcial Malicia La Paz — Jerónimo Nene Toro</title>
-<meta name="description" content="Plan Parcial Malicia La Paz — Cerritos, Pereira — proyecto de urbanismo de Jerónimo Nene Toro.">
-<link rel="stylesheet" href="../css/style.css?v=menu-fullscreen-04">
+<meta name="description" content="A medida que las ciudades se consolidan, las nuevas zonas de expansión urbana adquieren características singulares. Tal es el caso del sector de Cerritos, ">
+<link rel="preload" href="../fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/v3.css?v=0f458d9e">
+<script>
+(function (d) {
+  var c = d.classList, q = function (m) { return matchMedia(m).matches; };
+  c.add('js');
+  if (q('(prefers-reduced-motion: reduce)')) c.add('quieto');
+  else if (q('(min-width: 900px) and (min-height: 560px)')) c.add('horizontal');
+  try { if (sessionStorage.getItem('jnt-paso') === location.pathname.split('/').pop()) c.add('desde-foto'); sessionStorage.removeItem('jnt-paso'); } catch (e) {}
+  if (!c.contains('quieto')) c.add('con-entrada');
+})(document.documentElement);
+</script>
 </head>
-<body class="project-page work-menu-page project-detail-page">
+<body class="pagina-proyecto">
+<header class="barra" id="barra">
+  <a class="marca" href="../index.html" data-ir="inicio" aria-label="Jerónimo Nene Toro, inicio"><span class="mascara"><span data-ui><b>JERÓNIMO</b> NENE TORO</span></span></a>
+  <nav class="barra-nav" aria-label="Principal">
+    <a class="enlace enlace-centro" href="../index.html#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="PROYECTOS" data-en="PROJECTS">PROYECTOS</span></span></a>
+    <a class="enlace" href="#contacto" data-contacto><span class="mascara"><span data-ui class="rodillo" data-texto="CONTACTO" data-en="CONTACT">CONTACTO</span></span></a>
+  </nav>
+</header>
 
-<!-- Nav flotante — igual que en inicio, visible desde el arranque en páginas interiores -->
-<nav class="floating-nav visible" id="floatingNav" aria-label="Navegación principal"><a href="../index.html" class="fn-logo-link" aria-label="Jerónimo Nene Toro — Main"><img src="../img/logo-nene.png" alt="Jerónimo Nene Toro" class="fn-logo" decoding="async"></a><button class="fn-toggle" id="fnToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="portfolioMenu"><span class="fn-toggle-mark" aria-hidden="true">+</span></button></nav>
-<div class="portfolio-menu" id="portfolioMenu" hidden role="dialog" aria-modal="true" aria-labelledby="portfolioMenuTitle">
-  <svg class="menu-blueprint" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-80 190 130 70 318 112 498 42 650 95 852 28 1048 82 1270 20 1510 120M-70 220 140 100 328 142 508 72 660 125 862 58 1058 112 1280 50 1520 150M85 860 135 645 245 568 225 418 316 310 292 200 385 115M115 880 165 665 275 588 255 438 346 330 322 220 415 135M510 920 578 755 710 690 760 538 875 490 918 342 1070 290 1140 155M550 930 618 785 750 720 800 568 915 520 958 372 1110 320 1180 185M880 625h110v-78h104v78h105v104H880zM990 547V420h104v127M1094 651v-92h105M190 264v92m-46-46h92m-59-33 66 66m0-66-66 66"/><circle cx="202" cy="310" r="46"/><circle cx="202" cy="310" r="36"/><circle cx="285" cy="258" r="18"/><circle cx="285" cy="258" r="10"/><path d="M60 480h150v92H60zM80 500h110v52H80zM340 440h78v128h-78zM360 460h38v88h-38zM1190 440h160v160h-160zM1210 460h120v120h-120zM1250 460v120m40-120v120m-80-80h120m-120 40h120"/></g></svg>
-  <div class="portfolio-menu-inner"><header class="portfolio-menu-header"><a href="../index.html" class="menu-wordmark" aria-label="Jerónimo Nene Toro — Main"><span>JERÓNIMO</span><small>NENE TORO</small></a><div class="portfolio-menu-actions"><a href="../contacto.html" class="menu-contact">Contacto</a><button class="menu-close" id="menuClose" type="button" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button></div></header>
-  <div class="portfolio-menu-content"><h2 class="visually-hidden" id="portfolioMenuTitle">Menú principal</h2><nav class="menu-primary" aria-label="Secciones"><a href="../trabajo/visualizacion.html" class="menu-primary-link" data-menu-reveal><span>Visualización</span><span aria-hidden="true">+</span></a><a href="../trabajo/diseno.html" class="menu-primary-link" data-menu-reveal><span>Diseño</span><span aria-hidden="true">+</span></a><a href="../index.html#flipbook" class="menu-primary-link" data-menu-reveal><span>Flipbook</span><span aria-hidden="true">+</span></a></nav><div class="menu-projects" aria-label="Proyectos destacados"><a href="../proyectos/tayrona.html" class="menu-project-card" data-menu-reveal><img src="../img/tayrona-main.jpg" alt="Pabellón Tayrona" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Pabellón Tayrona</span><span aria-hidden="true">↗</span></span></a><a href="../proyectos/interwind.html" class="menu-project-card" data-menu-reveal><img src="../img/interwind-hero.jpg" alt="Pabellón Interwind" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Interwind</span><span aria-hidden="true">↗</span></span></a><a href="../proyectos/sol-fernandez.html" class="menu-project-card" data-menu-reveal><img src="../img/funcion-main.jpg" alt="Proyecto Sol Fernández" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Sol Fernández</span><span aria-hidden="true">↗</span></span></a></div></div><footer class="portfolio-menu-footer"><span>© 2026 Jerónimo Nene Toro</span><div class="menu-social-links"><a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:jernen302@gmail.com">Correo</a></div><span>Colombia</span></footer></div>
-</div>
-
-
-<main>
-
-  <!-- ============ HERO DE PROYECTO ============ -->
-  <section class="pd-hero" id="pdHero">
-    <img class="pd-hero-bg" src="../img/P7-MAIN.jpg" alt="Plan Parcial Malicia La Paz — Cerritos, Pereira">
-    <div class="pd-hero-overlay"></div>
-
-    <div class="pd-hero-content">
-      <h1 class="pd-title pd-title--sans pd-title--mobile-fit">Plan Parcial Malicia La Paz</h1>
-      <div class="pd-meta-row">
-        <div class="pd-meta-item">
-          <span class="pd-meta-label">Tipo</span>
-          <span class="pd-meta-value">Desarrollo Urbano</span>
-        </div>
-        <div class="pd-meta-item">
-          <span class="pd-meta-label">Institución</span>
-          <span class="pd-meta-value">Universidad Nacional de Colombia</span>
-        </div>
-        <div class="pd-meta-item">
-          <span class="pd-meta-label">Ubicación</span>
-          <span class="pd-meta-value">Cerritos, Pereira, Colombia</span>
-        </div>
-        <div class="pd-meta-item">
-          <span class="pd-meta-label">Año</span>
-          <span class="pd-meta-value">2024</span>
-        </div>
-      </div>
+<main id="principal">
+  <div class="recorrido" id="recorrido"><div class="escenario">
+    <div class="pista" id="pista" style="--mr:0.5;--ms:0.7">
+      <div class="portada" id="portada"><span class="portada-int"><img src="../img/p/P7-MAIN-1900.webp" srcset="../img/p/P7-MAIN-900.webp 900w, ../img/p/P7-MAIN-1900.webp 1900w" sizes="(max-width:900px) 180vw, 100vw" width="2000" height="1000" alt="Plan Parcial Malicia La Paz" fetchpriority="high" decoding="sync"></span><span class="velo"></span><span class="rotulo"><span class="mascara"><span data-ui class="rotulo-cat" data-en="URBAN DESIGN">URBANISMO</span></span><span class="mascara"><span data-ui class="rotulo-proy" data-en="MALICIA LA PAZ PARTIAL PLAN, PEREIRA">PLAN PARCIAL MALICIA LA PAZ, PEREIRA</span></span></span></div>
+<section class="bloque presenta"><h1 data-en="MALICIA LA PAZ PARTIAL PLAN">PLAN PARCIAL MALICIA LA PAZ</h1><dl class="datos"><div><dt data-en="Type">Tipo</dt><dd data-en="Urban plan">Plan urbano</dd></div><div><dt data-en="Discipline">Disciplina</dt><dd data-en="Urban design">Urbanismo</dd></div><div><dt data-en="Team">Equipo</dt><dd data-en="Group project">Trabajo grupal</dd></div><div><dt data-en="Institution">Institución</dt><dd data-en="Universidad Nacional de Colombia">Universidad Nacional de Colombia</dd></div><div><dt data-en="Location">Ubicación</dt><dd data-en="Cerritos, Pereira, Colombia">Cerritos, Pereira, Colombia</dd></div><div><dt data-en="Year">Año</dt><dd data-en="2024">2024</dd></div></dl><p data-en="As cities consolidate, new urban expansion zones take on unique characteristics. This is the case of the Cerritos sector in Pereira, where a large area was proposed to integrate new partial urban plans. Among them is Malicia La Paz, situated next to the main avenue and a future inter-municipal connection, which is emerging as a future urban hub: both a key transport link and a strategic location for large-scale public facilities and major commercial centres.">A medida que las ciudades se consolidan, las nuevas zonas de expansión urbana adquieren características singulares. Tal es el caso del sector de Cerritos, en Pereira, donde se propuso una amplia área para integrar nuevos planes parciales. Entre ellos está Malicia La Paz, situado junto a la avenida principal y a una futura conexión intermunicipal, que se perfila como un futuro centro urbano: un nodo clave de transporte y una ubicación estratégica para grandes equipamientos públicos y centros comerciales.</p></section>
+<div class="pila" style="--pk:1.0690;--n:2"><figure class="cuadro p" style="--r:1.7778"><span class="foto"><img src="../img/p/mal-localizacion-1900.webp" srcset="../img/p/mal-localizacion-900.webp 900w, ../img/p/mal-localizacion-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1080" alt="Localización" loading=lazy decoding=async></span><figcaption data-en="LOCATION">LOCALIZACIÓN</figcaption></figure><figure class="cuadro p" style="--r:2.6816"><span class="foto"><img src="../img/p/mal-perfil-1-1900.webp" srcset="../img/p/mal-perfil-1-900.webp 900w, ../img/p/mal-perfil-1-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="895" alt="Perfil urbano" loading=lazy decoding=async></span><figcaption data-en="URBAN PROFILE">PERFIL URBANO</figcaption></figure></div>
+<figure class="cuadro g" style="--r:1.7768"><span class="foto"><img src="../img/p/mal-usos-1900.webp" srcset="../img/p/mal-usos-900.webp 900w, ../img/p/mal-usos-1900.webp 1775w" sizes="(max-width:900px) 100vw, 60vw" width="1775" height="999" alt="Plan de usos del suelo" loading=lazy decoding=async></span><figcaption data-en="LAND-USE PLAN">PLAN DE USOS DEL SUELO</figcaption></figure>
+<div class="pila" style="--pk:0.8884;--n:2"><figure class="cuadro p" style="--r:1.7768"><span class="foto"><img src="../img/p/mal-mapa-3-1900.webp" srcset="../img/p/mal-mapa-3-900.webp 900w, ../img/p/mal-mapa-3-1900.webp 1775w" sizes="(max-width:900px) 100vw, 60vw" width="1775" height="999" alt="Recorrido de espacio público" loading=lazy decoding=async></span><figcaption data-en="PUBLIC SPACE ROUTE">RECORRIDO DE ESPACIO PÚBLICO</figcaption></figure><figure class="cuadro p" style="--r:1.7768"><span class="foto"><img src="../img/p/mal-mapa-2-1900.webp" srcset="../img/p/mal-mapa-2-900.webp 900w, ../img/p/mal-mapa-2-1900.webp 1775w" sizes="(max-width:900px) 100vw, 60vw" width="1775" height="999" alt="Recorrido de equipamientos" loading=lazy decoding=async></span><figcaption data-en="FACILITIES ROUTE">RECORRIDO DE EQUIPAMIENTOS</figcaption></figure></div>
+<div class="pila" style="--pk:0.8884;--n:2"><figure class="cuadro p" style="--r:1.7768"><span class="foto"><img src="../img/p/mal-mapa-4-1900.webp" srcset="../img/p/mal-mapa-4-900.webp 900w, ../img/p/mal-mapa-4-1900.webp 1775w" sizes="(max-width:900px) 100vw, 60vw" width="1775" height="999" alt="Frentes comerciales" loading=lazy decoding=async></span><figcaption data-en="COMMERCIAL FRONTAGES">FRENTES COMERCIALES</figcaption></figure><figure class="cuadro p" style="--r:1.7768"><span class="foto"><img src="../img/p/mal-mapa-5-1900.webp" srcset="../img/p/mal-mapa-5-900.webp 900w, ../img/p/mal-mapa-5-1900.webp 1775w" sizes="(max-width:900px) 100vw, 60vw" width="1775" height="999" alt="Red de zonas verdes" loading=lazy decoding=async></span><figcaption data-en="GREEN SPACE NETWORK">RED DE ZONAS VERDES</figcaption></figure></div>
+<section class="bloque"><p data-en="Key regulatory factors include environmental protection zones and the allocation of social housing (VIS) to relocate the informal settlements previously located along the old railway line. This process culminates in defined land-use areas and a formal master plan for real estate development, organised into urban action units (UAU) accompanied by their respective financial analyses.">Entre los factores normativos clave están las zonas de protección ambiental y la asignación de vivienda de interés social (VIS) para reubicar los asentamientos informales que antes se ubicaban a lo largo de la antigua línea férrea. Este proceso culmina en la definición de áreas de uso del suelo y en un plan maestro formal para el desarrollo inmobiliario, organizado en unidades de actuación urbanística (UAU) acompañadas de sus respectivos análisis financieros.</p></section>
+<figure class="cuadro g" style="--r:1.0561"><span class="foto"><img src="../img/p/mal-zonificacion-1900.webp" srcset="../img/p/mal-zonificacion-900.webp 900w, ../img/p/mal-zonificacion-1900.webp 1787w" sizes="(max-width:900px) 100vw, 60vw" width="1787" height="1692" alt="Esquema de zonificación" loading=lazy decoding=async></span><figcaption data-en="ZONING DIAGRAM">ESQUEMA DE ZONIFICACIÓN</figcaption></figure>
+<figure class="cuadro g" style="--r:1.0000"><span class="foto"><img src="../img/p/mal-isometria-1900.webp" srcset="../img/p/mal-isometria-900.webp 900w, ../img/p/mal-isometria-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="2400" alt="Isometría de la UAU" loading=lazy decoding=async></span><figcaption data-en="UAU ISOMETRIC">ISOMETRÍA DE LA UAU</figcaption></figure>
+<div class="pila" style="--pk:1.3531;--n:2"><figure class="cuadro p" style="--r:2.9035"><span class="foto"><img src="../img/p/mal-via-vehicular-1900.webp" srcset="../img/p/mal-via-vehicular-900.webp 900w, ../img/p/mal-via-vehicular-1900.webp 1475w" sizes="(max-width:900px) 100vw, 60vw" width="1475" height="508" alt="Perfil vial vehicular" loading=lazy decoding=async></span><figcaption data-en="VEHICULAR STREET SECTION">PERFIL VIAL VEHICULAR</figcaption></figure><figure class="cuadro p" style="--r:2.5341"><span class="foto"><img src="../img/p/mal-via-peatonal-1900.webp" srcset="../img/p/mal-via-peatonal-900.webp 900w, ../img/p/mal-via-peatonal-1900.webp 1523w" sizes="(max-width:900px) 100vw, 60vw" width="1523" height="601" alt="Perfil vial peatonal" loading=lazy decoding=async></span><figcaption data-en="PEDESTRIAN STREET SECTION">PERFIL VIAL PEATONAL</figcaption></figure></div>
+<figure class="cuadro g" style="--r:2.7714"><span class="foto"><img src="../img/p/mal-perfil-2-1900.webp" srcset="../img/p/mal-perfil-2-900.webp 900w, ../img/p/mal-perfil-2-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="866" alt="Perfil urbano" loading=lazy decoding=async></span><figcaption data-en="URBAN PROFILE">PERFIL URBANO</figcaption></figure>
+      <a class="siguiente" href="renovacion-vivienda.html"><span class="sig-texto"><span class="sig-aviso" data-en="NEXT">SIGUIENTE</span><span class="sig-nombre" data-en="PETRUCCELLI HOUSE">VIVIENDA PETRUCCELLI</span></span><span class="foto"><img src="../img/p/pet-2-1900.webp" srcset="../img/p/pet-2-900.webp 900w, ../img/p/pet-2-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="1688" alt="" loading="lazy" decoding="async"></span></a>
     </div>
-
-    <a href="#explicacion" class="hi-scroll" aria-label="Desplazarse hacia abajo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 9l7 7 7-7"/></svg>
-    </a>
-  </section>
-
-  <!-- ============ EXPLICACIÓN ============ -->
-  <section class="pd-block" id="explicacion">
-    <div class="wrap">
-      <div class="pd-text reveal">
-        <p>A medida que las ciudades se consolidan, las nuevas zonas de expansión urbana adquieren características singulares; tal es el caso del sector de Cerritos en Pereira, donde se propuso una amplia área para integrar nuevos planes parciales de urbanización. Entre ellos destaca «Malicia la Paz», situado junto a la avenida principal y a una futura conexión intermunicipal; este sector se perfila como un futuro nodo urbano, actuando tanto como un enlace de transporte clave como una ubicación estratégica para equipamientos públicos de gran escala y grandes centros comerciales.</p>
-        <p>Entre los factores regulatorios clave se incluyen las zonas de protección ambiental y la asignación de vivienda de interés social (VIS) para reubicar los asentamientos informales situados anteriormente a lo largo de la antigua línea ferroviaria. Este proceso culmina en áreas de uso del suelo definidas y en un plan maestro formal para el desarrollo inmobiliario, organizado en unidades de actuación urbanística (UAU) acompañadas de sus respectivos análisis financieros.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GALERÍA MOSAICO ============ -->
-  <section class="pd-block" id="galeria-mosaico" style="padding-top:20px">
-    <div class="wrap">
-
-      <div class="pd-gallery-row reveal">
-        <figure class="g-tall" id="galeria-1">
-          <img src="../img/tayrona-hero.jpg" alt="Vista general — Plan Parcial Malicia La Paz">
-          <figcaption class="g-cap">Vista general</figcaption>
-        </figure>
-        <div class="pd-textcard">
-          <span class="tc-label">Textos cortos</span>
-          <p>[Nota breve — un dato del proceso, la materialidad o una cita corta sobre el proyecto.]</p>
-          <figure class="g-wide" id="galeria-2">
-            <img src="../img/tayrona-hero.jpg" alt="Planta — Plan Parcial Malicia La Paz">
-            <figcaption class="g-cap">Planta</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="pd-gallery-row2 reveal">
-        <figure class="g-big" id="galeria-3">
-          <img src="../img/tayrona-hero.jpg" alt="Corte — Plan Parcial Malicia La Paz">
-          <figcaption class="g-cap">Corte</figcaption>
-        </figure>
-        <div class="pd-stack">
-          <figure id="galeria-4">
-            <img src="../img/tayrona-hero.jpg" alt="Fachada — Plan Parcial Malicia La Paz">
-            <figcaption class="g-cap">Fachada</figcaption>
-          </figure>
-          <figure id="galeria-5">
-            <img src="../img/tayrona-hero.jpg" alt="Detalle constructivo — Plan Parcial Malicia La Paz">
-            <figcaption class="g-cap">Detalle constructivo</figcaption>
-          </figure>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ IMAGEN FINAL DE CIERRE (a pantalla completa) ============ -->
-  <section class="pd-final-hero">
-    <img src="../img/tayrona-hero.jpg" alt="Plan Parcial Malicia La Paz — vista de cierre">
-  </section>
-
-  <!-- ============ TODOS LOS PROYECTOS (franja compacta) ============ -->
-  <section class="pd-block" id="otros" style="padding-bottom:36px">
-    <div class="wrap">
-      <div class="pd-mini-strip reveal">
-        <a href="tayrona.html" class="pd-mini-item">
-          <span class="pd-mini-logo">T</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Pabellón Tayrona</span>
-            <span class="pd-mini-loc">Manizales, Colombia</span>
-          </span>
-        </a>
-        <a href="sol-fernandez.html" class="pd-mini-item">
-          <span class="pd-mini-logo">SF</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Sol Fernández</span>
-            <span class="pd-mini-loc">[Ciudad, Colombia]</span>
-          </span>
-        </a>
-        <a href="interwind.html" class="pd-mini-item">
-          <span class="pd-mini-logo">IW</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Interwind</span>
-            <span class="pd-mini-loc">[Ciudad, Colombia]</span>
-          </span>
-        </a>
-        <a href="genova.html" class="pd-mini-item">
-          <span class="pd-mini-logo">GH</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Habitabilidad del Espacio Público</span>
-            <span class="pd-mini-loc">Génova, Quindío</span>
-          </span>
-        </a>
-        <a href="eneas-complex.html" class="pd-mini-item">
-          <span class="pd-mini-logo">EC</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Enea's Complex</span>
-            <span class="pd-mini-loc">[Ciudad, Colombia]</span>
-          </span>
-        </a>
-        <a href="malicia-la-paz.html" class="pd-mini-item">
-          <span class="pd-mini-logo">MP</span>
-          <span class="pd-mini-text">
-            <span class="pd-mini-name">Malicia La Paz</span>
-            <span class="pd-mini-loc">Cerritos, Pereira</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
+    <span class="avance" id="avance" aria-hidden="true"></span>
+  </div></div>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-inner reveal">
-      <div class="footer-top">
-        <h3><a href="../contacto.html">¿Hablamos de tu próximo proyecto?</a></h3>
-        <div class="footer-icons">
-          <a href="https://instagram.com/" target="_blank" rel="noopener" class="ficon" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-          </a>
-          <a href="mailto:jernen302@gmail.com" class="ficon" aria-label="Correo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 6l8 7 8-7"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener" class="ficon" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="7.5" y1="10.5" x2="7.5" y2="16.5"/><circle cx="7.5" cy="7.3" r="0.6" fill="currentColor"/><path d="M11.5 16.5v-4a2 2 0 0 1 4 0v4"/><line x1="11.5" y1="10.5" x2="11.5" y2="16.5"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="foot-meta">
-        <span>© 2026 Jerónimo Nene Toro</span>
-        <span>Colombia</span>
-      </div>
-    </div>
-  </div>
+<footer class="pie" id="pie">
+  <span class="mascara pie-izq"><span data-ui>© 2026 <a class="enlace-legal" href="../legal.html">LEGAL</a></span></span>
+  <nav class="pie-nav" aria-label="Secciones">
+    <a class="enlace" href="../index.html#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="GALERÍA" data-en="GALLERY">GALERÍA</span></span></a>
+    <a class="enlace" href="../flipbook.html"><span class="mascara"><span data-ui class="rodillo" data-texto="FLIPBOOK" data-en="FLIPBOOK">FLIPBOOK</span></span></a>
+  </nav>
+  <span class="idiomas mascara"><span data-ui><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="../js/main.js?v=menu-fullscreen-04" defer></script>
+<section class="contacto" id="contacto" aria-labelledby="contactoTitulo">
+  <div class="c-barra">
+    <button class="c-marca" type="button" id="marcaContacto" aria-label="Volver" data-en-label="Back"><b>JERÓNIMO</b> NENE TORO</button>
+    <span class="c-lamina" aria-hidden="true" data-en="SHEET 01/01 — CONTACT">LÁMINA 01/01 — CONTACTO</span>
+    <button class="cerrar enlace" type="button" id="cerrarContacto"><span class="mascara"><span class="rodillo" data-texto="CERRAR" data-en="CLOSE">CERRAR</span></span></button>
+  </div>
+  <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
+  <div class="c-cuerpo">
+    <div class="c-info">
+      <p class="c-dato" style="--i:1"><span data-en="Architect">Arquitecto</span><br><a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a></p>
+      <ul class="c-dato" style="--i:2"><li><a class="c-link" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a class="c-link" href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="c-link" href="https://www.behance.net/jernimonenetoro" target="_blank" rel="noopener">Behance</a></li></ul>
+      <p class="c-dato" style="--i:3">Colombia</p>
+    </div>
+    <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
+      <div class="celda c-campo c-mitad" style="--i:4"><label for="c-nombre" data-en="NAME">NOMBRE</label><input id="c-nombre" name="name" type="text" autocomplete="name" required></div>
+      <div class="celda c-campo c-mitad" style="--i:5"><label for="c-correo" data-en="EMAIL">CORREO</label><input id="c-correo" name="email" type="email" autocomplete="email" required></div>
+      <fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
+      <div class="celda c-rotulo" style="--i:6"><span data-en="SERVICE">SERVICIO</span><small data-en="Optional">Opcional</small></div>
+      <label class="celda c-opcion" style="--i:1"><input type="checkbox" name="servicio" value="Diseño"><span class="marca-x" aria-hidden="true"></span><span data-en="DESIGN">DISEÑO</span></label>
+      <label class="celda c-opcion" style="--i:2"><input type="checkbox" name="servicio" value="Planimetría"><span class="marca-x" aria-hidden="true"></span><span data-en="DRAWINGS">PLANIMETRÍA</span></label>
+      <label class="celda c-opcion" style="--i:3"><input type="checkbox" name="servicio" value="Visualización"><span class="marca-x" aria-hidden="true"></span><span data-en="VISUALIZATION">VISUALIZACIÓN</span></label>
+      </fieldset>
+      <div class="celda c-campo c-mensaje" style="--i:7"><label for="c-mensaje" data-en="TELL ME ABOUT YOUR PROJECT">CUÉNTAME TU PROYECTO</label><textarea id="c-mensaje" name="message" rows="3" required></textarea></div>
+      <button class="celda c-enviar" style="--i:8" type="submit"><span id="enviarTexto" data-en="SEND">ENVIAR</span><span aria-hidden="true">→</span></button>
+      <p class="c-nota" style="--i:9"><span data-en="By sending you accept the processing of your data under the">Al enviar aceptas el tratamiento de tus datos según la</span> <a href="../legal.html"><span data-en="privacy policy">política de privacidad</span></a>.</p><input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+  </div>
+  <div class="c-pie"><span>© 2026 <a class="enlace-legal" href="../legal.html">LEGAL</a></span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
+</section>
+
+<script src="../js/vendor/gsap.min.js?v=ff86cb55"></script>
+<script src="../js/vendor/lenis.min.js?v=7d08d526"></script>
+<script src="../js/comun.js?v=d5497741"></script>
+<script src="../js/proyecto.js?v=7d110dc4"></script>
 </body>
 </html>
-

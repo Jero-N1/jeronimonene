@@ -1,5 +1,5 @@
-"""Genera las páginas HTML de la v3 a partir de proyectos.json.
-Uso: python3 v3/_fuente/imagenes.py && python3 v3/_fuente/generar.py
+"""Genera las páginas HTML del sitio a partir de proyectos.json.
+Uso: python3 _fuente/imagenes.py && python3 _fuente/generar.py
 Orden de proyectos.json = orden de la galería (primero Diseño, luego Visualización)."""
 import json, os, hashlib
 from html import escape as e
@@ -9,6 +9,8 @@ M = json.load(open(os.path.join(AQUI, 'medidas.json')))
 CAT = {'diseno': ('ARQUITECTURA', 'ARCHITECTURE'), 'visualizacion': ('VISUALIZACIÓN', 'VISUALIZATION')}
 HERO = ['tayrona', 'studio-pilates', 'restaurante-bahia', 'renovacion-vivienda', 'sol-fernandez']   # el primero es siempre el primer proyecto de la galería
 por = {p['slug']: p for p in P}
+# El correo de contacto no va escrito aquí: se toma de la variable de entorno CORREO_CONTACTO
+CORREO = os.environ.get('CORREO_CONTACTO') or exit('Falta CORREO_CONTACTO: ejecuta  CORREO_CONTACTO=tu@correo python3 _fuente/generar.py')
 
 def ver(ruta):
     return ruta + '?v=' + hashlib.md5(open(os.path.join(V3, ruta), 'rb').read()).hexdigest()[:8]
@@ -31,7 +33,6 @@ def cabeza(titulo, desc, b, extra=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="noindex"><!-- quitar al reemplazar el sitio actual -->
 <link rel="preload" href="{b}fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{b}fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{b}{ver('css/v3.css')}">
@@ -90,11 +91,11 @@ def contacto(B=''):
   <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
   <div class="c-cuerpo">
     <div class="c-info">
-      <p class="c-dato" style="--i:1">{t(('Arquitecto', 'Architect'))}<br><a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a></p>
+      <p class="c-dato" style="--i:1">{t(('Arquitecto', 'Architect'))}<br><a class="c-link" href="mailto:§CORREO§">§CORREO§</a></p>
       <ul class="c-dato" style="--i:2">{redes}</ul>
       <p class="c-dato" style="--i:3">Colombia</p>
     </div>
-    <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
+    <form class="cajetin" id="formulario" action="https://formsubmit.co/§CORREO§" method="post">
       {celda('c-campo c-mitad', lab('nombre', 'NOMBRE', 'NAME') + '<input id="c-nombre" name="name" type="text" autocomplete="name" required>')}{celda('c-campo c-mitad', lab('correo', 'CORREO', 'EMAIL') + '<input id="c-correo" name="email" type="email" autocomplete="email" required>')}<fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
       {celda('c-rotulo', t(('SERVICIO', 'SERVICE')) + t(('Opcional', 'Optional'), 'small'))}{serv}</fieldset>
       {celda('c-campo c-mensaje', lab('mensaje', 'CUÉNTAME TU PROYECTO', 'TELL ME ABOUT YOUR PROJECT') + '<textarea id="c-mensaje" name="message" rows="3" required></textarea>')}{celda('c-enviar', t(('ENVIAR', 'SEND'), 'span', 'id="enviarTexto"') + '<span aria-hidden="true">→</span>', 'button', 'type="submit"')}<p class="c-nota" style="--i:{n[0] + 1}">{t(('Al enviar aceptas el tratamiento de tus datos según la', 'By sending you accept the processing of your data under the'))} <a href="{B}legal.html">{t(('política de privacidad', 'privacy policy'))}</a>.</p><input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -172,7 +173,7 @@ def home():
 ''' + scripts('', 'js/home.js')
 
 def parrafos(p):
-    return p['textos'][0], p['textos'][1:]
+    return (p['textos'][0], p['textos'][1:]) if p['textos'] else (None, [])
 
 # Tamaño de cada imagen en la página de proyecto: g (grande), m (mediano), p (esquema pequeño, se apila de a dos)
 ESQUEMA = ('esquema', 'mapa', 'zonas de', 'perfil', 'localización', 'recorrido', 'frentes', 'red de', 'detalles', 'unidades',
@@ -196,11 +197,11 @@ def proyecto(i, p):
     ficha = ''.join(f'<div>{t((x[0], x[1]), "dt")}{t((x[2], x[3]), "dd")}</div>' for x in p['ficha'])
     # Texto corto: una foto debajo, como en el Canva
     apoyo = ''
-    if len(prim[0]) < 220 and len(ims) > 1:
+    if (prim is None or len(prim[0]) < 220) and len(ims) > 1:
         n, es, en = ims.pop()[:3]
         apoyo = f'<span class="foto apoyo">{img(n, b, "(max-width:900px) 100vw, 45vw", es, "loading=lazy decoding=async")}</span>'
-    largo = ' largo' if sum(len(x[2]) for x in p['ficha']) + len(prim[0]) > 760 else ''
-    cuerpo = f'<section class="bloque presenta{largo}">{t([n.upper() for n in p["nombre"]], "h1")}<dl class="datos">{ficha}</dl>{t(prim, "p")}{apoyo}</section>\n'
+    largo = ' largo' if sum(len(x[2]) for x in p['ficha']) + len(prim[0] if prim else '') > 760 else ''
+    cuerpo = f'<section class="bloque presenta{largo}">{t([n.upper() for n in p["nombre"]], "h1")}<dl class="datos">{ficha}</dl>{t(prim, "p") if prim else ""}{apoyo}</section>\n'
     # Dos tamaños: g (todo el alto) y m (alto fijo del proyecto: uno para rectangulares y otro para cuadradas).
     # Las marcadas con "+" se apilan con la siguiente, todas con el mismo ancho.
     grupos, k = [], 0
@@ -243,7 +244,7 @@ def proyecto(i, p):
   if (!c.contains('quieto')) c.add('con-entrada');
 '''
     c = CAT[p['cat']]
-    return cabeza(f"{p['nombre'][0]} — Jerónimo Nene Toro", p['textos'][0][0][:155], b, extra) + f'''<body class="pagina-proyecto">
+    return cabeza(f"{p['nombre'][0]} — Jerónimo Nene Toro", (p['textos'][0][0][:155] if p['textos'] else ', '.join(i[1] for i in p['imagenes'][:4]) + '. Jerónimo Nene Toro.'), b, extra) + f'''<body class="pagina-proyecto">
 {barra(b)}
 <main id="principal">
   <div class="recorrido" id="recorrido"><div class="escenario">
@@ -267,7 +268,7 @@ def flipbook():
   <div class="libro-escena">
     <p class="libro-cuenta mascara"><span data-ui id="cuenta" aria-live="polite">1 / 27</span></p>
     <button class="libro-paso" id="anterior" type="button"><span class="mascara">{t(('ANTERIOR', 'PREVIOUS'), 'span', 'data-ui')}</span></button>
-    <div class="libro-caja" id="caja"><div id="libro" data-img="../img/flipbook/" aria-label="Portafolio, 52 páginas"></div></div>
+    <div class="libro-caja" id="caja"><div id="libro" data-img="img/flipbook/" aria-label="Portafolio, 52 páginas"></div></div>
     <button class="libro-paso" id="siguiente" type="button"><span class="mascara">{t(('SIGUIENTE', 'NEXT'), 'span', 'data-ui')}</span></button>
   </div>
   <span class="avance" id="avance" aria-hidden="true"></span>
@@ -279,7 +280,7 @@ def flipbook():
 LEGAL = [
  (('Titular', 'Owner'), [
   ('Este sitio pertenece a Jerónimo Nene Toro, arquitecto con base en Colombia, responsable de los datos que envías a través de él.', 'This website belongs to Jerónimo Nene Toro, an architect based in Colombia, who is responsible for the data you send through it.'),
-  ('Contacto: jernen302@gmail.com · Sitio: jeronimonenetoro.com', 'Contact: jernen302@gmail.com · Website: jeronimonenetoro.com')]),
+  ('Contacto: §CORREO§ · Sitio: jeronimonenetoro.com', 'Contact: §CORREO§ · Website: jeronimonenetoro.com')]),
  (('Propiedad intelectual', 'Copyright'), [
   ('© 2026 Jerónimo Nene Toro. Todos los derechos reservados. Los proyectos, imágenes, renders, planos, textos y el diseño de este sitio son obra de su autor, salvo que se indique otra cosa.', '© 2026 Jerónimo Nene Toro. All rights reserved. The projects, images, renderings, drawings, texts and design of this website are the work of its author, unless stated otherwise.'),
   ('No está permitido copiar, reproducir, distribuir, modificar ni usar este contenido con fines comerciales, incluido el entrenamiento de modelos de inteligencia artificial, sin autorización escrita. Puedes enlazar y citar el sitio mencionando al autor.', 'You may not copy, reproduce, distribute, modify or use this content for commercial purposes, including training artificial intelligence models, without written permission. You may link to and quote the site with credit to the author.'),
@@ -294,7 +295,7 @@ LEGAL = [
  (('Cuánto tiempo', 'How long'), [
   ('Se conservan mientras dure la conversación y hasta dos años después del último contacto, salvo que una relación profesional obligue a guardarlos más tiempo.', 'It is kept for as long as the conversation lasts and up to two years after the last contact, unless a professional relationship requires keeping it longer.')]),
  (('Tus derechos', 'Your rights'), [
-  ('Puedes pedir acceso, corrección, borrado, oposición, limitación o portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a jernen302@gmail.com.', 'You can ask to access, correct, delete, object to, restrict or port your data, and withdraw your consent at any time, by writing to jernen302@gmail.com.')]),
+  ('Puedes pedir acceso, corrección, borrado, oposición, limitación o portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a §CORREO§.', 'You can ask to access, correct, delete, object to, restrict or port your data, and withdraw your consent at any time, by writing to §CORREO§.')]),
  (('Cambios', 'Changes'), [
   ('Este texto puede actualizarse. Última actualización: 22 de diciembre de 2026.', 'This text may be updated. Last updated: December 22, 2026.')]),
 ]
@@ -317,7 +318,27 @@ def legal():
 {contacto()}
 ''' + scripts('', 'js/legal.js')
 
-def escribir(r, s): open(os.path.join(V3, r), 'w').write(s)
+def escribir(r, s): open(os.path.join(V3, r), 'w').write(s.replace('§CORREO§', CORREO))
+# Direcciones antiguas (sitio anterior y vista previa /v3/) que ahora llevan a su página nueva
+def redireccion(destino):
+    return f'''<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Jerónimo Nene Toro</title><meta name="robots" content="noindex">
+<link rel="canonical" href="{destino}"><meta http-equiv="refresh" content="0; url={destino}">
+<script>location.replace({json.dumps(destino)}{'' if '#' in destino else ' + location.hash'})</script></head>
+<body><a href="{destino}">Jerónimo Nene Toro</a></body></html>
+'''
+SITIO = 'https://jeronimonenetoro.com/'
+REDIRECCIONES = {'contacto.html': 'index.html#contacto', 'proyectos/vivienda-rural.html': 'proyectos/miscelanea.html',
+                 **{f'trabajo/{x}.html': 'index.html#galeria' for x in ('diseno', 'diseno-interior', 'planos', 'visualizacion')},
+                 'v3/index.html': 'index.html', 'v3/flipbook.html': 'flipbook.html', 'v3/legal.html': 'legal.html',
+                 **{f'v3/proyectos/{p["slug"]}.html': f'proyectos/{p["slug"]}.html' for p in P}}
 escribir('index.html', home()); escribir('flipbook.html', flipbook()); escribir('legal.html', legal())
+for viejo, nuevo in REDIRECCIONES.items():
+    os.makedirs(os.path.join(V3, os.path.dirname(viejo)), exist_ok=True)
+    escribir(viejo, redireccion(SITIO + nuevo))
+paginas = ['', 'flipbook.html', 'legal.html'] + [f"proyectos/{p['slug']}.html" for p in P]
+escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+         + ''.join(f'  <url><loc>{SITIO}{x}</loc></url>\n' for x in paginas) + '</urlset>\n')
+escribir('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITIO}sitemap.xml\n')
 for i, p in enumerate(P): escribir(f"proyectos/{p['slug']}.html", proyecto(i, p))
 print(len(P) + 3, 'páginas')

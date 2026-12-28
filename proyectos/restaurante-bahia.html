@@ -2,58 +2,92 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Restaurante Bahía — Jerónimo Nene Toro</title>
-<meta name="description" content="Diseño de espacios para el Restaurante Bahía. La galería reúne vistas de cabañas, habitación y vista aérea.">
-<link rel="stylesheet" href="../css/style.css?v=menu-fullscreen-04">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurante Gastro-Bahía — Jerónimo Nene Toro</title>
+<meta name="description" content="Ubicado en la bahía Morromico, en Nuquí (Chocó), el proyecto busca integrarse armónicamente con el entorno local, respetando y adaptándose a las caracterís">
+<link rel="preload" href="../fonts/archivo-expanded-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/v3.css?v=0f458d9e">
+<script>
+(function (d) {
+  var c = d.classList, q = function (m) { return matchMedia(m).matches; };
+  c.add('js');
+  if (q('(prefers-reduced-motion: reduce)')) c.add('quieto');
+  else if (q('(min-width: 900px) and (min-height: 560px)')) c.add('horizontal');
+  try { if (sessionStorage.getItem('jnt-paso') === location.pathname.split('/').pop()) c.add('desde-foto'); sessionStorage.removeItem('jnt-paso'); } catch (e) {}
+  if (!c.contains('quieto')) c.add('con-entrada');
+})(document.documentElement);
+</script>
 </head>
-<body class="project-page work-menu-page project-detail-page">
+<body class="pagina-proyecto">
+<header class="barra" id="barra">
+  <a class="marca" href="../index.html" data-ir="inicio" aria-label="Jerónimo Nene Toro, inicio"><span class="mascara"><span data-ui><b>JERÓNIMO</b> NENE TORO</span></span></a>
+  <nav class="barra-nav" aria-label="Principal">
+    <a class="enlace enlace-centro" href="../index.html#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="PROYECTOS" data-en="PROJECTS">PROYECTOS</span></span></a>
+    <a class="enlace" href="#contacto" data-contacto><span class="mascara"><span data-ui class="rodillo" data-texto="CONTACTO" data-en="CONTACT">CONTACTO</span></span></a>
+  </nav>
+</header>
 
-<!-- Nav flotante — igual que en inicio, visible desde el arranque en páginas interiores -->
-<nav class="floating-nav visible" id="floatingNav" aria-label="Navegación principal"><a href="../index.html" class="fn-logo-link" aria-label="Jerónimo Nene Toro — Main"><img src="../img/logo-nene.png" alt="Jerónimo Nene Toro" class="fn-logo" decoding="async"></a><button class="fn-toggle" id="fnToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="portfolioMenu"><span class="fn-toggle-mark" aria-hidden="true">+</span></button></nav>
-<div class="portfolio-menu" id="portfolioMenu" hidden role="dialog" aria-modal="true" aria-labelledby="portfolioMenuTitle">
-  <svg class="menu-blueprint" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-80 190 130 70 318 112 498 42 650 95 852 28 1048 82 1270 20 1510 120M-70 220 140 100 328 142 508 72 660 125 862 58 1058 112 1280 50 1520 150M85 860 135 645 245 568 225 418 316 310 292 200 385 115M115 880 165 665 275 588 255 438 346 330 322 220 415 135M510 920 578 755 710 690 760 538 875 490 918 342 1070 290 1140 155M550 930 618 785 750 720 800 568 915 520 958 372 1110 320 1180 185M880 625h110v-78h104v78h105v104H880zM990 547V420h104v127M1094 651v-92h105M190 264v92m-46-46h92m-59-33 66 66m0-66-66 66"/><circle cx="202" cy="310" r="46"/><circle cx="202" cy="310" r="36"/><circle cx="285" cy="258" r="18"/><circle cx="285" cy="258" r="10"/><path d="M60 480h150v92H60zM80 500h110v52H80zM340 440h78v128h-78zM360 460h38v88h-38zM1190 440h160v160h-160zM1210 460h120v120h-120zM1250 460v120m40-120v120m-80-80h120m-120 40h120"/></g></svg>
-  <div class="portfolio-menu-inner"><header class="portfolio-menu-header"><a href="../index.html" class="menu-wordmark" aria-label="Jerónimo Nene Toro — Main"><span>JERÓNIMO</span><small>NENE TORO</small></a><div class="portfolio-menu-actions"><a href="../contacto.html" class="menu-contact">Contacto</a><button class="menu-close" id="menuClose" type="button" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button></div></header>
-  <div class="portfolio-menu-content"><h2 class="visually-hidden" id="portfolioMenuTitle">Menú principal</h2><nav class="menu-primary" aria-label="Secciones"><a href="../trabajo/visualizacion.html" class="menu-primary-link" data-menu-reveal><span>Visualización</span><span aria-hidden="true">+</span></a><a href="../trabajo/diseno.html" class="menu-primary-link" data-menu-reveal><span>Diseño</span><span aria-hidden="true">+</span></a><a href="../index.html#flipbook" class="menu-primary-link" data-menu-reveal><span>Flipbook</span><span aria-hidden="true">+</span></a></nav><div class="menu-projects" aria-label="Proyectos destacados"><a href="../proyectos/tayrona.html" class="menu-project-card" data-menu-reveal><img src="../img/tayrona-main.jpg" alt="Pabellón Tayrona" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Pabellón Tayrona</span><span aria-hidden="true">↗</span></span></a><a href="../proyectos/interwind.html" class="menu-project-card" data-menu-reveal><img src="../img/interwind-hero.jpg" alt="Pabellón Interwind" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Interwind</span><span aria-hidden="true">↗</span></span></a><a href="../proyectos/sol-fernandez.html" class="menu-project-card" data-menu-reveal><img src="../img/funcion-main.jpg" alt="Proyecto Sol Fernández" loading="lazy" decoding="async"><span class="menu-project-caption"><span>Sol Fernández</span><span aria-hidden="true">↗</span></span></a></div></div><footer class="portfolio-menu-footer"><span>© 2026 Jerónimo Nene Toro</span><div class="menu-social-links"><a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="mailto:jernen302@gmail.com">Correo</a></div><span>Colombia</span></footer></div>
-</div>
-
-
-<main>
-<section class="pd-hero" id="pdHero"><img class="pd-hero-bg" src="../img/d1-restaurante-bahia-aerea.jpg" alt="Restaurante Bahía" fetchpriority="high"><div class="pd-hero-overlay"></div><div class="pd-hero-content"><h1 class="pd-title pd-title--sans">Restaurante Bahía</h1><div class="pd-meta-row"><div class="pd-meta-item"><span class="pd-meta-label">Tipo</span><span class="pd-meta-value">Diseño arquitectónico</span></div><div class="pd-meta-item"><span class="pd-meta-label">Proyecto</span><span class="pd-meta-value">Restaurante Bahía</span></div></div></div><a href="#explicacion" class="hi-scroll" aria-label="Desplazarse hacia abajo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a></section>
-<section class="pd-block" id="explicacion"><div class="wrap"><div class="pd-text reveal"><p>Diseño de espacios para el Restaurante Bahía. La galería reúne vistas de cabañas, habitación y vista aérea.</p></div></div></section>
-<section class="pd-block project-new-gallery" id="galeria"><div class="wrap"><div class="project-image-grid">
-<figure><img src="../img/d1-cabanas.jpg" alt="Restaurante Bahía — Cabañas" loading="lazy" decoding="async"><figcaption>Cabañas</figcaption></figure>
-<figure><img src="../img/d1-habitacion.jpg" alt="Restaurante Bahía — Habitación" loading="lazy" decoding="async"><figcaption>Habitación</figcaption></figure>
-<figure><img src="../img/d1-restaurante-bahia-aerea.jpg" alt="Restaurante Bahía — Vista aérea" loading="lazy" decoding="async"><figcaption>Vista aérea</figcaption></figure>
-</div></div></section>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-inner reveal">
-      <div class="footer-top">
-        <h3><a href="../contacto.html">¿Hablamos de tu próximo proyecto?</a></h3>
-        <div class="footer-icons">
-          <a href="https://instagram.com/" target="_blank" rel="noopener" class="ficon" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-          </a>
-          <a href="mailto:jernen302@gmail.com" class="ficon" aria-label="Correo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 6l8 7 8-7"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener" class="ficon" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="7.5" y1="10.5" x2="7.5" y2="16.5"/><circle cx="7.5" cy="7.3" r="0.6" fill="currentColor"/><path d="M11.5 16.5v-4a2 2 0 0 1 4 0v4"/><line x1="11.5" y1="10.5" x2="11.5" y2="16.5"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="foot-meta">
-        <span>© 2026 Jerónimo Nene Toro</span>
-        <span>Colombia</span>
-      </div>
+<main id="principal">
+  <div class="recorrido" id="recorrido"><div class="escenario">
+    <div class="pista" id="pista" style="--mr:0.5;--ms:0.7">
+      <div class="portada" id="portada"><span class="portada-int"><img src="../img/p/d1-restaurante-bahia-aerea-1900.webp" srcset="../img/p/d1-restaurante-bahia-aerea-900.webp 900w, ../img/p/d1-restaurante-bahia-aerea-1900.webp 1900w" sizes="(max-width:900px) 180vw, 100vw" width="2000" height="1125" alt="Restaurante Gastro-Bahía" fetchpriority="high" decoding="sync"></span><span class="velo"></span><span class="rotulo"><span class="mascara"><span data-ui class="rotulo-cat" data-en="ARCHITECTURE">ARQUITECTURA</span></span><span class="mascara"><span data-ui class="rotulo-proy" data-en="GASTRO-BAHÍA RESTAURANT, NUQUÍ">RESTAURANTE GASTRO-BAHÍA, NUQUÍ</span></span></span></div>
+<section class="bloque presenta"><h1 data-en="GASTRO-BAHÍA RESTAURANT">RESTAURANTE GASTRO-BAHÍA</h1><dl class="datos"><div><dt data-en="Discipline">Disciplina</dt><dd data-en="Architectural design">Diseño arquitectónico</dd></div><div><dt data-en="Location">Ubicación</dt><dd data-en="Morromico Bay, Nuquí, Chocó, Colombia">Bahía Morromico, Nuquí, Chocó, Colombia</dd></div><div><dt data-en="Year">Año</dt><dd data-en="2024">2024</dd></div></dl><p data-en="Located in Morromico Bay, in Nuquí (Chocó), the project seeks to blend harmoniously with its local surroundings, respecting and adapting to the unique characteristics of the surrounding vegetation and organically following the natural shape of the bay. To this end, the ground level was left open to allow fluid, open circulation that fosters a barrier-free connection between users and the landscape.">Ubicado en la bahía Morromico, en Nuquí (Chocó), el proyecto busca integrarse armónicamente con el entorno local, respetando y adaptándose a las características únicas de la vegetación circundante y siguiendo de manera orgánica la forma natural de la bahía. En este sentido, se liberó el primer nivel para permitir una circulación fluida y abierta, que favorece una conexión sin barreras entre los usuarios y el paisaje.</p></section>
+<figure class="cuadro g" style="--r:1.7778"><span class="foto"><img src="../img/p/bah-restaurante-1900.webp" srcset="../img/p/bah-restaurante-900.webp 900w, ../img/p/bah-restaurante-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1080" alt="Restaurante" loading=lazy decoding=async></span><figcaption data-en="RESTAURANT">RESTAURANTE</figcaption></figure>
+<figure class="cuadro g" style="--k:0.75;--r:3.8156"><span class="foto"><img src="../img/p/bah-fachadas-1900.webp" srcset="../img/p/bah-fachadas-900.webp 900w, ../img/p/bah-fachadas-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2400" height="629" alt="Corte del conjunto" loading=lazy decoding=async></span><figcaption data-en="COMPLEX SECTION">CORTE DEL CONJUNTO</figcaption></figure>
+<figure class="cuadro g" style="--r:1.7778"><span class="foto"><img src="../img/p/bah-terraza-1900.webp" srcset="../img/p/bah-terraza-900.webp 900w, ../img/p/bah-terraza-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1080" alt="Terraza del restaurante" loading=lazy decoding=async></span><figcaption data-en="RESTAURANT TERRACE">TERRAZA DEL RESTAURANTE</figcaption></figure>
+<figure class="cuadro g" style="--r:1.7778"><span class="foto"><img src="../img/p/bah-mirador-1900.webp" srcset="../img/p/bah-mirador-900.webp 900w, ../img/p/bah-mirador-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1080" alt="Mirador sobre la bahía" loading=lazy decoding=async></span><figcaption data-en="LOOKOUT OVER THE BAY">MIRADOR SOBRE LA BAHÍA</figcaption></figure>
+<section class="bloque"><p data-en="Dining and lodging are the main activities of the project, an eco-gastronomic restaurant that seeks to integrate not only with the natural setting but also with the culture of the region. The integration of the local fishing culture stands out in particular, as it plays a fundamental role in local identity and brings authenticity to the restaurant&#x27;s culinary offer.">La alimentación y la estadía son las actividades principales del proyecto, un restaurante ecogastronómico que busca integrarse no solo con el entorno natural, sino también con la cultura de la región. Se destaca especialmente la integración de la cultura pesquera, que cumple un papel fundamental en la identidad local y aporta autenticidad a la propuesta gastronómica del restaurante.</p></section>
+<figure class="cuadro g" style="--r:1.7778"><span class="foto"><img src="../img/p/bah-cabanas-1900.webp" srcset="../img/p/bah-cabanas-900.webp 900w, ../img/p/bah-cabanas-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1080" alt="Cabañas" loading=lazy decoding=async></span><figcaption data-en="CABINS">CABAÑAS</figcaption></figure>
+<figure class="cuadro g" style="--r:1.7778"><span class="foto"><img src="../img/p/bah-habitacion-1900.webp" srcset="../img/p/bah-habitacion-900.webp 900w, ../img/p/bah-habitacion-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1080" alt="Habitación" loading=lazy decoding=async></span><figcaption data-en="ROOM">HABITACIÓN</figcaption></figure>
+<figure class="cuadro g" style="--r:1.7778"><span class="foto"><img src="../img/p/bah-aerea-playa-1900.webp" srcset="../img/p/bah-aerea-playa-900.webp 900w, ../img/p/bah-aerea-playa-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="1920" height="1080" alt="Vista aérea de la playa" loading=lazy decoding=async></span><figcaption data-en="AERIAL VIEW OF THE BEACH">VISTA AÉREA DE LA PLAYA</figcaption></figure>
+      <a class="siguiente" href="sol-fernandez.html"><span class="sig-texto"><span class="sig-aviso" data-en="NEXT">SIGUIENTE</span><span class="sig-nombre" data-en="SOL FERNÁNDEZ SECONDARY SCHOOL">ESCUELA SECUNDARIA SOL FERNÁNDEZ</span></span><span class="foto"><img src="../img/p/d3-sol-fernandez-salon-1900.webp" srcset="../img/p/d3-sol-fernandez-salon-900.webp 900w, ../img/p/d3-sol-fernandez-salon-1900.webp 1900w" sizes="(max-width:900px) 100vw, 60vw" width="2000" height="1125" alt="" loading="lazy" decoding="async"></span></a>
     </div>
-  </div>
+    <span class="avance" id="avance" aria-hidden="true"></span>
+  </div></div>
+</main>
+<footer class="pie" id="pie">
+  <span class="mascara pie-izq"><span data-ui>© 2026 <a class="enlace-legal" href="../legal.html">LEGAL</a></span></span>
+  <nav class="pie-nav" aria-label="Secciones">
+    <a class="enlace" href="../index.html#galeria" data-ir="galeria"><span class="mascara"><span data-ui class="rodillo" data-texto="GALERÍA" data-en="GALLERY">GALERÍA</span></span></a>
+    <a class="enlace" href="../flipbook.html"><span class="mascara"><span data-ui class="rodillo" data-texto="FLIPBOOK" data-en="FLIPBOOK">FLIPBOOK</span></span></a>
+  </nav>
+  <span class="idiomas mascara"><span data-ui><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="../js/main.js?v=menu-fullscreen-04" defer></script>
+<section class="contacto" id="contacto" aria-labelledby="contactoTitulo">
+  <div class="c-barra">
+    <button class="c-marca" type="button" id="marcaContacto" aria-label="Volver" data-en-label="Back"><b>JERÓNIMO</b> NENE TORO</button>
+    <span class="c-lamina" aria-hidden="true" data-en="SHEET 01/01 — CONTACT">LÁMINA 01/01 — CONTACTO</span>
+    <button class="cerrar enlace" type="button" id="cerrarContacto"><span class="mascara"><span class="rodillo" data-texto="CERRAR" data-en="CLOSE">CERRAR</span></span></button>
+  </div>
+  <h2 class="c-titulo" id="contactoTitulo" aria-label="Trabajemos juntos" data-en-label="Let's work together"><span class="mascara c-1" aria-hidden="true"><span data-letras data-en="LET’S WORK">TRABAJEMOS</span></span><span class="mascara c-2" aria-hidden="true"><span data-letras data-en="TOGETHER">JUNTOS</span></span></h2>
+  <div class="c-cuerpo">
+    <div class="c-info">
+      <p class="c-dato" style="--i:1"><span data-en="Architect">Arquitecto</span><br><a class="c-link" href="mailto:jernen302@gmail.com">jernen302@gmail.com</a></p>
+      <ul class="c-dato" style="--i:2"><li><a class="c-link" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a class="c-link" href="https://www.linkedin.com/in/jeronimo-nene" target="_blank" rel="noopener">LinkedIn</a></li><li><a class="c-link" href="https://www.behance.net/jernimonenetoro" target="_blank" rel="noopener">Behance</a></li></ul>
+      <p class="c-dato" style="--i:3">Colombia</p>
+    </div>
+    <form class="cajetin" id="formulario" action="https://formsubmit.co/jernen302@gmail.com" method="post">
+      <div class="celda c-campo c-mitad" style="--i:4"><label for="c-nombre" data-en="NAME">NOMBRE</label><input id="c-nombre" name="name" type="text" autocomplete="name" required></div>
+      <div class="celda c-campo c-mitad" style="--i:5"><label for="c-correo" data-en="EMAIL">CORREO</label><input id="c-correo" name="email" type="email" autocomplete="email" required></div>
+      <fieldset class="c-servicios"><legend class="solo-lector" data-en="Service (optional)">Servicio (opcional)</legend>
+      <div class="celda c-rotulo" style="--i:6"><span data-en="SERVICE">SERVICIO</span><small data-en="Optional">Opcional</small></div>
+      <label class="celda c-opcion" style="--i:1"><input type="checkbox" name="servicio" value="Diseño"><span class="marca-x" aria-hidden="true"></span><span data-en="DESIGN">DISEÑO</span></label>
+      <label class="celda c-opcion" style="--i:2"><input type="checkbox" name="servicio" value="Planimetría"><span class="marca-x" aria-hidden="true"></span><span data-en="DRAWINGS">PLANIMETRÍA</span></label>
+      <label class="celda c-opcion" style="--i:3"><input type="checkbox" name="servicio" value="Visualización"><span class="marca-x" aria-hidden="true"></span><span data-en="VISUALIZATION">VISUALIZACIÓN</span></label>
+      </fieldset>
+      <div class="celda c-campo c-mensaje" style="--i:7"><label for="c-mensaje" data-en="TELL ME ABOUT YOUR PROJECT">CUÉNTAME TU PROYECTO</label><textarea id="c-mensaje" name="message" rows="3" required></textarea></div>
+      <button class="celda c-enviar" style="--i:8" type="submit"><span id="enviarTexto" data-en="SEND">ENVIAR</span><span aria-hidden="true">→</span></button>
+      <p class="c-nota" style="--i:9"><span data-en="By sending you accept the processing of your data under the">Al enviar aceptas el tratamiento de tus datos según la</span> <a href="../legal.html"><span data-en="privacy policy">política de privacidad</span></a>.</p><input class="c-trampa" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+  </div>
+  <div class="c-pie"><span>© 2026 <a class="enlace-legal" href="../legal.html">LEGAL</a></span><p class="c-aviso" id="aviso" role="status"></p><span class="idiomas"><button type="button" data-idioma="en" lang="en" aria-label="English">EN</button> <button type="button" data-idioma="es" aria-label="Español" aria-pressed="true">ES</button></span></div>
+</section>
+
+<script src="../js/vendor/gsap.min.js?v=ff86cb55"></script>
+<script src="../js/vendor/lenis.min.js?v=7d08d526"></script>
+<script src="../js/comun.js?v=d5497741"></script>
+<script src="../js/proyecto.js?v=7d110dc4"></script>
 </body>
 </html>
-
